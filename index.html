@@ -24,12 +24,12 @@
   --separator: rgba(0, 0, 0, 0.06);
   --separator-strong: rgba(0, 0, 0, 0.12);
   --accent: #1d1d1f;
-  --green: #34c759;
   --red: #ff3b30;
   --blue: #007aff;
+  --blue-soft: rgba(0, 122, 255, 0.08);
   --orange: #ff9500;
-  --yellow: #ffcc00;
   --purple: #af52de;
+  --teal: #5ac8fa;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
   --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
@@ -72,7 +72,7 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--surface-2); border-radius: 10px; margin-bottom: 20px;
 }
 .tab {
-  flex: 1; padding: 8px 12px; border: none; background: transparent;
+  flex: 1; padding: 8px 6px; border: none; background: transparent;
   border-radius: 8px; font-size: 13px; font-weight: 500;
   color: var(--text-2); transition: all 0.2s; letter-spacing: -0.005em;
 }
@@ -97,7 +97,7 @@ button { font-family: inherit; cursor: pointer; }
 .day-pill.active {
   background: var(--text); border-color: var(--text); color: var(--surface);
 }
-.day-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+.day-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
 .day-pill.active .dot { background: rgba(255,255,255,0.6); }
 
 .stats {
@@ -124,7 +124,7 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 12px; color: var(--text-2);
   margin-top: 4px; font-feature-settings: "tnum";
 }
-.stat-delta.pos { color: var(--green); }
+.stat-delta.pos { color: var(--blue); }
 .stat-delta.neg { color: var(--red); }
 
 .card {
@@ -150,33 +150,84 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 8px; padding: 0 2px;
 }
 
-.exercise {
+/* === СПИСОК УПРАЖНЕНИЙ НА «СЕГОДНЯ» === */
+.ex-row {
   display: flex; align-items: center; gap: 12px;
-  padding: 12px 4px; border-bottom: 1px solid var(--separator);
+  padding: 11px 2px; border-bottom: 1px solid var(--separator);
   cursor: pointer; user-select: none; transition: opacity 0.15s;
 }
-.exercise:last-child { border-bottom: none; }
-.exercise:active { opacity: 0.5; }
-.exercise.done .exercise-text { text-decoration: line-through; color: var(--text-3); }
-.checkbox {
-  width: 22px; height: 22px; border: 1.5px solid var(--separator-strong);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; transition: all 0.15s; background: var(--surface);
+.ex-row:last-of-type { border-bottom: none; }
+.ex-row:active { opacity: 0.5; }
+.ex-status {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1.5px solid var(--separator-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--blue);
+  flex-shrink: 0; font-feature-settings: "tnum"; letter-spacing: -0.02em;
 }
-.exercise.done .checkbox { background: var(--green); border-color: var(--green); }
-.checkbox::after {
-  content: ''; width: 10px; height: 5px;
-  border-left: 2px solid var(--surface); border-bottom: 2px solid var(--surface);
-  transform: rotate(-45deg) translate(1px, -2px); opacity: 0; transition: opacity 0.15s;
+.ex-status.partial { border-color: var(--blue); }
+.ex-status.done { background: var(--blue); border-color: var(--blue); color: #fff; font-size: 13px; }
+.ex-name { flex: 1; font-size: 15px; letter-spacing: -0.01em; }
+.ex-row.done .ex-name { color: var(--text-3); }
+.ex-sets { font-size: 12px; color: var(--text-2); font-feature-settings: "tnum"; white-space: nowrap; }
+
+/* === РЕЖИМ ТРЕНИРОВКИ === */
+.wo-top {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 44px; margin-bottom: 4px;
 }
-.exercise.done .checkbox::after { opacity: 1; }
-.exercise-text { flex: 1; font-size: 15px; letter-spacing: -0.01em; }
-.exercise-hint {
-  font-size: 12px; color: var(--text-3);
-  margin-top: 3px; line-height: 1.35;
-  letter-spacing: -0.005em;
+.link-btn {
+  background: none; border: none; color: var(--blue);
+  font-size: 17px; font-weight: 500; padding: 0; height: 44px;
 }
-.exercise.done .exercise-hint { color: var(--text-3); opacity: 0.6; }
+.wo-seg { display: flex; gap: 4px; margin-bottom: 14px; }
+.wo-seg div { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); }
+.wo-seg .done { background: var(--blue); }
+.wo-seg .cur { background: var(--blue); opacity: 0.45; }
+.wo-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.wo-meta { font-size: 13px; color: var(--text-2); margin-top: 4px; font-feature-settings: "tnum"; }
+.wo-tools { display: flex; gap: 8px; margin-top: 12px; }
+.wo-tools .input { flex: 1; padding: 10px 12px; font-size: 14px; }
+.wo-hint { font-size: 13px; color: var(--text-2); line-height: 1.45; margin-top: 10px; }
+.set-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; margin: 0 -8px; border-radius: 10px;
+}
+.set-row.active { background: var(--blue-soft); }
+.set-label { flex: 1; font-size: 15px; }
+.set-row.active .set-label { font-weight: 600; }
+.set-row.done .set-label { color: var(--text-3); text-decoration: line-through; }
+.step-btn {
+  width: 44px; height: 44px; border: none; border-radius: 10px;
+  background: var(--surface-2); color: var(--text); font-size: 20px;
+}
+.step-btn:active { opacity: 0.6; }
+.set-reps {
+  width: 40px; text-align: center; font-size: 24px; font-weight: 700;
+  letter-spacing: -0.02em; font-feature-settings: "tnum";
+}
+.check {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--separator-strong); background: transparent;
+  color: transparent; font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.set-row.active .check { border-color: var(--blue); }
+.set-row.done .check { background: var(--blue); border-color: var(--blue); color: #fff; }
+.rest-time {
+  font-size: 44px; font-weight: 700; letter-spacing: -0.03em;
+  line-height: 1.05; font-feature-settings: "tnum";
+}
+.rest-card.finished .rest-time { color: var(--blue); }
+.flash { animation: flash 0.6s 3; }
+@keyframes flash { 50% { background: rgba(0, 122, 255, 0.22); } }
+.wo-next {
+  font-size: 13px; color: var(--text-2);
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 6px 4px 10px;
+}
+.wo-nav { display: flex; gap: 8px; }
+.wo-nav .btn { height: 50px; font-size: 15px; }
 
 .tip {
   background: var(--surface-2); border-radius: 10px;
@@ -224,8 +275,9 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 12px; font-weight: 500; color: var(--text-2);
   cursor: pointer; font-feature-settings: "tnum"; transition: all 0.15s;
 }
-.cal-cell.done { background: var(--green); color: white; }
-.cal-cell.partial { background: rgba(52, 199, 89, 0.2); color: #0e8038; }
+.cal-cell.done { background: var(--blue); color: white; }
+.cal-cell.partial { background: rgba(0, 122, 255, 0.18); color: #0058c6; }
+.cal-cell.rest { background: transparent; border: 1px dashed var(--separator-strong); }
 .cal-cell.today { outline: 2px solid var(--text); outline-offset: -2px; }
 .cal-cell.future { opacity: 0.45; }
 
@@ -238,108 +290,23 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 3px; margin-right: 5px; vertical-align: -1px;
 }
 
-.prog-row {
-  display: flex; justify-content: space-between; align-items: baseline;
-  margin-bottom: 8px; font-size: 12px; color: var(--text-2);
-}
-.prog-row strong {
-  color: var(--text); font-weight: 600; font-feature-settings: "tnum";
-}
-.prog-bar {
-  height: 6px; background: var(--surface-2);
-  border-radius: 3px; overflow: hidden;
-}
-.prog-fill {
-  height: 100%; background: var(--text);
-  border-radius: 3px; transition: width 0.4s ease;
-}
-.prog-fill.green { background: var(--green); }
-.prog-fill.orange { background: var(--orange); }
-.prog-fill.red { background: var(--red); }
-
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 6px; background: var(--text); color: var(--surface);
   border: none; border-radius: 10px; padding: 11px 16px;
   font-size: 14px; font-weight: 600; transition: opacity 0.15s;
+  min-height: 44px;
 }
 .btn:active { opacity: 0.7; }
 .btn-secondary { background: var(--surface-2); color: var(--text); }
 .btn-danger { background: transparent; color: var(--red); border: 1px solid var(--separator); }
 .btn-full { width: 100%; }
-.btn-sm { padding: 8px 12px; font-size: 13px; }
+.btn-sm { padding: 8px 12px; font-size: 13px; min-height: 36px; }
 
 /* MACRO */
 .macro-grid {
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 10px; margin-bottom: 4px;
-}
-
-/* ACTIVITY */
-.act-row {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--separator);
-}
-.act-row:last-child { border-bottom: none; }
-.act-row-head {
-  display: flex; justify-content: space-between;
-  align-items: baseline; margin-bottom: 6px;
-}
-.act-label {
-  font-size: 13px; color: var(--text-2);
-  font-weight: 500; letter-spacing: -0.005em;
-}
-.act-value {
-  font-feature-settings: "tnum"; font-weight: 600;
-  font-size: 14px; color: var(--text);
-}
-.act-value .target {
-  color: var(--text-3); font-weight: 500;
-  font-size: 12px;
-}
-.act-bar {
-  height: 5px; background: var(--surface-2);
-  border-radius: 3px; overflow: hidden; margin-bottom: 8px;
-}
-.act-bar-fill {
-  height: 100%; border-radius: 3px;
-  transition: width 0.4s ease;
-}
-.act-controls {
-  display: flex; gap: 6px; flex-wrap: wrap;
-  margin-top: 6px;
-}
-.act-btn {
-  background: var(--surface-2); border: none;
-  border-radius: 8px; padding: 6px 10px;
-  font-size: 12px; font-weight: 500;
-  color: var(--text); font-feature-settings: "tnum";
-  transition: opacity 0.15s;
-}
-.act-btn:active { opacity: 0.6; }
-.act-btn.danger { color: var(--red); }
-.act-input-inline {
-  background: var(--surface-2); border: 1px solid transparent;
-  border-radius: 8px; padding: 6px 10px;
-  font-size: 13px; font-family: inherit;
-  font-feature-settings: "tnum"; width: 90px;
-  color: var(--text);
-}
-.act-input-inline:focus {
-  outline: none; background: var(--surface);
-  border-color: var(--blue);
-}
-.act-burn {
-  display: flex; justify-content: space-between;
-  align-items: center; padding-top: 8px;
-}
-.act-burn-label {
-  font-size: 13px; color: var(--text-2);
-}
-.act-burn-value {
-  font-size: 18px; font-weight: 700;
-  letter-spacing: -0.02em; font-feature-settings: "tnum";
-  color: var(--orange);
 }
 .macro { text-align: center; }
 .macro-label {
@@ -360,6 +327,79 @@ button { font-family: inherit; cursor: pointer; }
 .macro-bar-fill {
   height: 100%; border-radius: 2px; transition: width 0.4s;
 }
+.remain {
+  background: var(--surface-2); border-radius: 10px;
+  padding: 10px 12px; margin-top: 14px; font-size: 14px;
+  display: flex; justify-content: space-between; gap: 10px;
+  font-feature-settings: "tnum";
+}
+.remain span { color: var(--text-2); }
+.remain strong { font-weight: 600; text-align: right; }
+
+/* ACTIVITY */
+.act-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--separator);
+}
+.act-row:last-child { border-bottom: none; }
+.act-row-head {
+  display: flex; justify-content: space-between;
+  align-items: baseline; margin-bottom: 6px; gap: 10px;
+}
+.act-label {
+  font-size: 13px; color: var(--text-2);
+  font-weight: 500; letter-spacing: -0.005em;
+}
+.act-value {
+  font-feature-settings: "tnum"; font-weight: 600;
+  font-size: 14px; color: var(--text); text-align: right;
+}
+.act-value .target {
+  color: var(--text-3); font-weight: 500;
+  font-size: 12px;
+}
+.act-bar {
+  height: 5px; background: var(--surface-2);
+  border-radius: 3px; overflow: hidden; margin-bottom: 8px;
+}
+.act-bar-fill {
+  height: 100%; border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.act-controls {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-top: 6px;
+}
+.act-btn {
+  background: var(--surface-2); border: none;
+  border-radius: 8px; padding: 0 12px; min-height: 36px;
+  font-size: 13px; font-weight: 500;
+  color: var(--text); font-feature-settings: "tnum";
+  transition: opacity 0.15s;
+}
+.act-btn:active { opacity: 0.6; }
+.act-btn.danger { color: var(--red); }
+.act-input-inline {
+  background: var(--surface-2); border: 1px solid transparent;
+  border-radius: 8px; padding: 0 10px; min-height: 36px;
+  font-size: 13px; font-family: inherit;
+  font-feature-settings: "tnum"; width: 96px;
+  color: var(--text);
+}
+.act-input-inline:focus {
+  outline: none; background: var(--surface);
+  border-color: var(--blue);
+}
+
+/* ENERGY */
+.energy {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--separator);
+  display: flex; justify-content: space-around; text-align: center; gap: 8px;
+}
+.energy-note {
+  font-size: 11px; color: var(--text-3); text-align: center;
+  margin-top: 8px; line-height: 1.4; font-feature-settings: "tnum";
+}
 
 /* MEAL */
 .meal {
@@ -378,9 +418,7 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 12px; color: var(--text-2);
   font-feature-settings: "tnum";
 }
-.meal-items {
-  padding: 4px 0 8px;
-}
+.meal-items { padding: 4px 0 8px; }
 .meal-item {
   display: flex; justify-content: space-between; align-items: baseline;
   padding: 4px 0; font-size: 13px; color: var(--text-2);
@@ -403,7 +441,7 @@ button { font-family: inherit; cursor: pointer; }
 .meal-macros {
   display: flex; gap: 14px; font-size: 12px; color: var(--text-2);
   font-feature-settings: "tnum"; padding-top: 4px;
-  border-top: 1px solid var(--separator);
+  border-top: 1px solid var(--separator); align-items: center;
 }
 .meal-macros span strong { color: var(--text); font-weight: 600; }
 .meal-actions {
@@ -411,7 +449,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .meal-action-btn {
   background: transparent; border: none; color: var(--text-3);
-  font-size: 12px; padding: 4px 8px;
+  font-size: 12px; padding: 6px 8px; min-height: 32px;
 }
 .meal-action-btn:active { color: var(--text); }
 .meal-action-btn.danger:active { color: var(--red); }
@@ -460,23 +498,21 @@ button { font-family: inherit; cursor: pointer; }
 
 /* MILESTONES */
 .milestone-next {
-  background: linear-gradient(135deg, rgba(52, 199, 89, 0.08), rgba(0, 122, 255, 0.06));
-  border-left: 3px solid var(--green);
+  background: linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(90, 200, 250, 0.06));
+  border-left: 3px solid var(--blue);
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 16px;
 }
 .milestone-next-label {
   font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
-  text-transform: uppercase; color: var(--green); margin-bottom: 6px;
+  text-transform: uppercase; color: var(--blue); margin-bottom: 6px;
 }
 .milestone-next-text {
   font-size: 14px; line-height: 1.45;
   color: var(--text); letter-spacing: -0.005em;
 }
-.milestone-list {
-  position: relative;
-}
+.milestone-list { position: relative; }
 .milestone {
   display: flex; gap: 12px;
   padding: 10px 0;
@@ -489,7 +525,7 @@ button { font-family: inherit; cursor: pointer; }
   width: 1px; background: var(--separator);
 }
 .milestone.done:not(:last-child)::before {
-  background: var(--green);
+  background: var(--blue);
   opacity: 0.4;
 }
 .milestone-dot {
@@ -501,8 +537,8 @@ button { font-family: inherit; cursor: pointer; }
   position: relative; z-index: 1;
 }
 .milestone.done .milestone-dot {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--blue);
+  border-color: var(--blue);
 }
 .milestone-body { flex: 1; opacity: 0.5; }
 .milestone.done .milestone-body { opacity: 1; }
@@ -514,7 +550,6 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 12px; color: var(--text-2);
   margin-top: 2px; line-height: 1.4;
 }
-.milestone.done .milestone-desc { color: var(--text-2); }
 .habit-entry {
   display: flex; justify-content: space-between; align-items: center;
   padding: 10px 4px; border-bottom: 1px solid var(--separator); font-size: 14px;
@@ -526,6 +561,35 @@ button { font-family: inherit; cursor: pointer; }
 }
 .habit-entry-detail { flex: 1; margin: 0 10px; }
 .habit-entry-amount { font-weight: 600; font-feature-settings: "tnum"; }
+
+/* PROGRESS */
+.chart { width: 100%; height: auto; display: block; margin-top: 10px; }
+.trow {
+  display: grid; grid-template-columns: minmax(0, 1fr) 48px 54px 40px;
+  gap: 6px; padding: 9px 0; border-top: 1px solid var(--separator);
+  font-size: 14px; font-feature-settings: "tnum"; align-items: baseline;
+}
+.trow.head {
+  border-top: none; padding-top: 0; font-size: 11px; font-weight: 600;
+  color: var(--text-3); text-transform: uppercase; letter-spacing: 0.03em;
+}
+.trow .num { text-align: right; }
+.trow .muted { color: var(--text-3); }
+.trow .up { color: var(--blue); font-weight: 600; }
+.trow .sub { display: block; font-size: 11px; color: var(--text-3); }
+.week-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px; margin-top: 10px;
+}
+.week-cell {
+  background: var(--surface-2); border-radius: 10px; padding: 10px 8px;
+  text-align: center;
+}
+.week-num {
+  font-size: 18px; font-weight: 700; letter-spacing: -0.02em;
+  font-feature-settings: "tnum";
+}
+.week-label { font-size: 10px; color: var(--text-2); margin-top: 2px; line-height: 1.25; }
 
 .empty {
   text-align: center; padding: 24px 16px;
@@ -556,7 +620,7 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 600; box-shadow: var(--shadow-sm);
 }
 
-/* MODAL */
+/* MODAL / SHEET */
 .modal-overlay {
   position: fixed; inset: 0;
   background: rgba(0, 0, 0, 0.4);
@@ -570,6 +634,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 20px 20px 0 0;
   max-height: 90vh; overflow-y: auto;
   animation: slideUp 0.25s;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 @keyframes slideUp {
   from { transform: translateY(100%); }
@@ -585,24 +650,36 @@ button { font-family: inherit; cursor: pointer; }
 .modal-title { font-size: 18px; font-weight: 600; }
 .modal-close {
   background: var(--surface-2); border: none;
-  width: 30px; height: 30px; border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 50%;
   font-size: 16px; color: var(--text-2);
 }
-.modal-body { padding: 16px; }
+.modal-body { padding: 16px 16px 24px; }
+.sheet-text { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.sheet-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.check-line {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; margin: 12px 0 4px; color: var(--text);
+}
+.check-line input { width: 20px; height: 20px; accent-color: var(--blue); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: var(--text); color: var(--surface);
+  padding: 11px 16px; border-radius: 12px; font-size: 14px;
+  z-index: 3000; box-shadow: var(--shadow-lg);
+  max-width: 90%; text-align: center; animation: fadeIn 0.2s;
+}
 
 .food-search-tabs {
   display: flex; gap: 2px; padding: 2px;
   background: var(--surface-2); border-radius: 10px; margin-bottom: 16px;
 }
-
-/* FOOD LIST */
 .food-cat {
   font-size: 11px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--text-3); margin: 16px 0 6px; padding: 0 4px;
 }
 .food-cat:first-child { margin-top: 0; }
-
 .search-row {
   display: flex; gap: 8px; margin-bottom: 12px;
   position: sticky; top: 56px; background: var(--bg);
@@ -622,36 +699,12 @@ button { font-family: inherit; cursor: pointer; }
   margin-top: 2px; font-feature-settings: "tnum";
 }
 .food-item-add {
-  width: 28px; height: 28px; border-radius: 50%;
+  width: 30px; height: 30px; border-radius: 50%;
   background: var(--text); color: var(--surface);
   border: none; font-size: 18px; font-weight: 300;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-
-/* PARSED PREVIEW */
-.parsed-item {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 12px; background: var(--surface);
-  border-radius: 10px; margin-bottom: 6px;
-  border: 1px solid var(--separator);
-}
-.parsed-item.unknown {
-  border-color: var(--orange); background: rgba(255, 149, 0, 0.04);
-}
-.parsed-item-info { flex: 1; }
-.parsed-item-name { font-size: 14px; font-weight: 500; }
-.parsed-item-meta {
-  font-size: 11px; color: var(--text-3);
-  margin-top: 2px; font-feature-settings: "tnum";
-}
-.parsed-item.unknown .parsed-item-meta { color: var(--orange); }
-.parsed-item-kcal {
-  font-size: 13px; font-weight: 600;
-  font-feature-settings: "tnum";
-  text-align: right; min-width: 60px;
-}
-
 .qty-input-row {
   display: flex; gap: 8px; align-items: center; margin: 16px 0;
 }
@@ -661,7 +714,6 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 10px; font-size: 14px; font-weight: 500;
   color: var(--text-2); min-width: 60px; text-align: center;
 }
-
 .preview-box {
   background: var(--surface); border-radius: 12px;
   padding: 14px; margin: 12px 0;
@@ -692,83 +744,61 @@ button { font-family: inherit; cursor: pointer; }
 <div id="modal-root"></div>
 
 <script>
-const STORAGE_KEY = 'transformation_v4';
+const STORAGE_KEY = 'transformation_v4';   // не менять: в этом ключе лежат все данные
+
+// Версия приложения. При каждом обновлении кода — увеличивается.
+// По ней приложение понимает, что на GitHub лежит более свежая сборка.
+const APP_VERSION = '2026.10.31-1';
+
+// ===== СПРИНТ 31.10 – 23.11 =====
+const PROGRAM_ID = 'sprint-2026-11';
+const SPRINT_START = '2026-10-31';
+const HARD_FROM = '2026-11-07';            // с этой даты последний подход — в отказ
+
+const SPRINT_DEFAULTS = {
+  startDate: SPRINT_START,
+  targetDays: 24,
+  startWeight: 74.5,
+  height: 178,
+  age: 30,
+  targetKcal: 2150,
+  targetProtein: 165,
+  targetFat: 60,
+  targetCarbs: 235,
+  targetFiber: 35,
+  targetWater: 3000,
+  targetSteps: 12000,
+  targetSwim: 1500
+};
 
 // ===== БАЗА ПРОДУКТОВ =====
-// КБЖУ записан "per portion" с указанием единицы.
-// per='100г', unit='г' → пользователь вводит граммы
-// per='1 шт', unit='шт' → пользователь вводит штуки
-// per='1 порция (30г)', unit='порция' → пользователь вводит порции
+// per='100', unit='г'/'мл' → пользователь вводит граммы; unit='шт'/'порция'/'ст.л.' → КБЖУ за 1 единицу
 const FOOD_CATEGORIES = [
   { id: 'meat', name: 'Мясо и рыба', emoji: '🍗' },
   { id: 'dairy', name: 'Яйца и молочка', emoji: '🥚' },
   { id: 'grain', name: 'Крупы и хлеб', emoji: '🌾' },
   { id: 'veggies', name: 'Овощи', emoji: '🥬' },
   { id: 'fruits', name: 'Фрукты', emoji: '🍎' },
-  { id: 'fats', name: 'Орехи и масла', emoji: '🥑' },
+  { id: 'fats', name: 'Орехи, семена, масла', emoji: '🥑' },
   { id: 'drinks', name: 'Напитки и сладкое', emoji: '☕' },
   { id: 'supps', name: 'Добавки', emoji: '💊' }
 ];
 
+const WHEY = '7Nutrition Whey 80 (35 г)';
+
 const FOODS = [
   // 💊 ДОБАВКИ
-  { name: 'Yamamoto Iso-Fuji', kcal: 106, p: 24, f: 0.1, c: 0, fib: 0, per: 30, unit: 'порция', cat: 'supps', match: ['iso-fuji', 'isofuji', 'iso fuji', 'fuji', 'ямамото', 'yamamoto', 'протеин', 'коктейль'] },
+  { name: WHEY, kcal: 134, p: 27.3, f: 2.3, c: 2, fib: 0, per: 1, unit: 'порция', cat: 'supps', match: ['7nutrition', 'whey', 'вей', 'протеин', 'коктейль', 'сыворотка'] },
   { name: 'Креатин', kcal: 0, p: 0, f: 0, c: 0, fib: 0, per: 5, unit: 'г', cat: 'supps', match: ['креатин', 'creatine'] },
 
   // 🍗 МЯСО И РЫБА
-  { name: 'Куриная грудка (готовая)', kcal: 165, p: 31, f: 3.6, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['куриная грудка', 'грудка', 'курица', 'куриное филе', 'филе курицы'] },
+  { name: 'Куриная грудка (готовая)', kcal: 165, p: 31, f: 3.6, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['куриная грудка', 'грудка', 'куриное филе', 'филе курицы'] },
+  { name: 'Курица целиком (гриль, с кожей)', kcal: 239, p: 27, f: 14, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['курица', 'курица гриль', 'курица целиком', 'бедро', 'окорочок'] },
   { name: 'Индейка (грудка)', kcal: 135, p: 30, f: 1, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['индейка', 'индюшка'] },
   { name: 'Лосось', kcal: 208, p: 20, f: 13, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['лосось', 'сёмга', 'семга'] },
   { name: 'Треска', kcal: 82, p: 18, f: 0.7, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['треска', 'тилапия'] },
   { name: 'Тунец консервы (в собств. соку)', kcal: 96, p: 22, f: 0.9, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['тунец в соку', 'тунец натуральный', 'тунец собственном'] },
   { name: 'Тунец консервы (в масле)', kcal: 198, p: 25, f: 11, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['тунец', 'тунец в масле', 'тунец консервы'] },
-
-  // 🥚 ЯЙЦА И МОЛОЧКА
-  { name: 'Яйцо (большое)', kcal: 70, p: 6.3, f: 5, c: 0.4, fib: 0, per: 1, unit: 'шт', cat: 'dairy', match: ['яйцо', 'яйца', 'яиц', 'яйцами'] },
-  { name: 'Яичный белок', kcal: 17, p: 3.6, f: 0.1, c: 0.2, fib: 0, per: 1, unit: 'шт', cat: 'dairy', match: ['белок', 'белки', 'яичный белок'] },
-  { name: 'Творог 5%', kcal: 121, p: 17, f: 5, c: 2, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['творог', 'cottage'] },
-  { name: 'Греческий йогурт', kcal: 59, p: 10, f: 0.4, c: 3.6, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['греческий йогурт', 'йогурт', 'греческий'] },
-  { name: 'Молоко 2.5%', kcal: 52, p: 2.8, f: 2.5, c: 4.7, fib: 0, per: 100, unit: 'мл', cat: 'dairy', match: ['молоко'] },
-  { name: 'Кефир 1%', kcal: 40, p: 2.8, f: 1, c: 4, fib: 0, per: 100, unit: 'мл', cat: 'dairy', match: ['кефир'] },
-
-  // 🌾 КРУПЫ И ХЛЕБ
-  { name: 'Рис сухой', kcal: 350, p: 7, f: 1, c: 78, fib: 1.3, per: 100, unit: 'г', cat: 'grain', match: ['рис сухой', 'рис сырой'] },
-  { name: 'Рис варёный', kcal: 130, p: 2.7, f: 0.3, c: 28, fib: 0.4, per: 100, unit: 'г', cat: 'grain', match: ['рис', 'рис варёный', 'рис вареный', 'рис отварной'] },
-  { name: 'Гречка варёная', kcal: 110, p: 4, f: 1, c: 21, fib: 2.7, per: 100, unit: 'г', cat: 'grain', match: ['гречка', 'гречневая каша'] },
-  { name: 'Овсянка сухая', kcal: 380, p: 13, f: 7, c: 67, fib: 10, per: 100, unit: 'г', cat: 'grain', match: ['овсянка сухая', 'хлопья', 'овсяные хлопья'] },
-  { name: 'Овсянка варёная на воде', kcal: 88, p: 3, f: 1.7, c: 14, fib: 1.7, per: 100, unit: 'г', cat: 'grain', match: ['овсянка', 'овсяная каша', 'геркулес'] },
-  { name: 'Картофель варёный', kcal: 87, p: 1.9, f: 0.1, c: 20, fib: 1.8, per: 100, unit: 'г', cat: 'grain', match: ['картофель', 'картошка'] },
-  { name: 'Хлеб цельнозерновой', kcal: 247, p: 8.5, f: 3.4, c: 41, fib: 7, per: 100, unit: 'г', cat: 'grain', match: ['хлеб', 'хлеб цельнозерновой', 'тост'] },
-
-  // 🥬 ОВОЩИ
-  { name: 'Огурец', kcal: 16, p: 0.8, f: 0.1, c: 3.6, fib: 0.7, per: 100, unit: 'г', cat: 'veggies', match: ['огурец', 'огурцы'] },
-  { name: 'Помидор', kcal: 18, p: 0.9, f: 0.2, c: 3.9, fib: 1.2, per: 100, unit: 'г', cat: 'veggies', match: ['помидор', 'помидоры', 'томат', 'томаты'] },
-  { name: 'Брокколи', kcal: 34, p: 2.8, f: 0.4, c: 7, fib: 2.6, per: 100, unit: 'г', cat: 'veggies', match: ['брокколи'] },
-  { name: 'Цветная капуста', kcal: 25, p: 1.9, f: 0.3, c: 5, fib: 2, per: 100, unit: 'г', cat: 'veggies', match: ['цветная капуста'] },
-  { name: 'Шпинат', kcal: 23, p: 2.9, f: 0.4, c: 3.6, fib: 2.2, per: 100, unit: 'г', cat: 'veggies', match: ['шпинат'] },
-  { name: 'Болгарский перец', kcal: 31, p: 1, f: 0.3, c: 6, fib: 1.7, per: 100, unit: 'г', cat: 'veggies', match: ['перец', 'болгарский перец', 'паприка'] },
-  { name: 'Морковь', kcal: 41, p: 0.9, f: 0.2, c: 9.6, fib: 2.8, per: 100, unit: 'г', cat: 'veggies', match: ['морковь', 'морковка'] },
-  { name: 'Салат микс (листья)', kcal: 17, p: 1.4, f: 0.2, c: 3, fib: 1.3, per: 100, unit: 'г', cat: 'veggies', match: ['салат', 'листья салата', 'микс'] },
-  { name: 'Авокадо', kcal: 160, p: 2, f: 15, c: 9, fib: 6.7, per: 100, unit: 'г', cat: 'veggies', match: ['авокадо'] },
-
-  // 🍎 ФРУКТЫ
-  { name: 'Яблоко (среднее)', kcal: 95, p: 0.5, f: 0.3, c: 25, fib: 4.4, per: 1, unit: 'шт', cat: 'fruits', match: ['яблоко', 'яблоки'] },
-  { name: 'Банан (средний)', kcal: 105, p: 1.3, f: 0.4, c: 27, fib: 3.1, per: 1, unit: 'шт', cat: 'fruits', match: ['банан', 'бананы'] },
-  { name: 'Апельсин', kcal: 62, p: 1.2, f: 0.2, c: 15, fib: 3.1, per: 1, unit: 'шт', cat: 'fruits', match: ['апельсин', 'апельсины'] },
-  { name: 'Груша', kcal: 100, p: 0.6, f: 0.2, c: 27, fib: 5.5, per: 1, unit: 'шт', cat: 'fruits', match: ['груша', 'груши'] },
-  { name: 'Ягоды смесь', kcal: 60, p: 1.5, f: 0.5, c: 13, fib: 5, per: 100, unit: 'г', cat: 'fruits', match: ['ягоды', 'ягода', 'малина', 'клубника', 'голубика', 'черника'] },
-
-  // 🥑 ОРЕХИ И МАСЛА
-  { name: 'Орехи грецкие', kcal: 654, p: 15, f: 65, c: 14, fib: 6.7, per: 100, unit: 'г', cat: 'fats', match: ['орехи', 'грецкие орехи', 'грецкие'] },
-  { name: 'Миндаль', kcal: 579, p: 21, f: 50, c: 22, fib: 12.5, per: 100, unit: 'г', cat: 'fats', match: ['миндаль'] },
-  { name: 'Кешью', kcal: 553, p: 18, f: 44, c: 30, fib: 3.3, per: 100, unit: 'г', cat: 'fats', match: ['кешью'] },
-  { name: 'Фундук', kcal: 628, p: 15, f: 61, c: 17, fib: 9.7, per: 100, unit: 'г', cat: 'fats', match: ['фундук', 'лесной орех'] },
-  { name: 'Арахис', kcal: 567, p: 26, f: 49, c: 16, fib: 8.5, per: 100, unit: 'г', cat: 'fats', match: ['арахис'] },
-  { name: 'Оливковое масло', kcal: 120, p: 0, f: 14, c: 0, fib: 0, per: 1, unit: 'ст.л.', cat: 'fats', match: ['оливковое масло', 'масло', 'олив масло'] },
-  { name: 'Сливочное масло', kcal: 102, p: 0.1, f: 11.5, c: 0, fib: 0, per: 1, unit: 'ст.л.', cat: 'fats', match: ['сливочное масло'] },
-  { name: 'Арахисовая паста', kcal: 588, p: 25, f: 50, c: 20, fib: 6, per: 100, unit: 'г', cat: 'fats', match: ['арахисовая паста', 'peanut butter'] },
-
-  // 🍗 МЯСО (расширение)
   { name: 'Шницель куриный (жареный)', kcal: 220, p: 22, f: 12, c: 7, fib: 0.3, per: 100, unit: 'г', cat: 'meat', match: ['шницель куриный', 'шницель из курицы'] },
   { name: 'Шницель свиной (жареный)', kcal: 280, p: 20, f: 20, c: 6, fib: 0.3, per: 100, unit: 'г', cat: 'meat', match: ['шницель', 'шницель свиной'] },
   { name: 'Свинина (вырезка, готовая)', kcal: 210, p: 28, f: 11, c: 0, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['свинина', 'свиная вырезка'] },
@@ -779,356 +809,216 @@ const FOODS = [
   { name: 'Бекон (жареный)', kcal: 540, p: 37, f: 42, c: 1.4, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['бекон'] },
   { name: 'Креветки варёные', kcal: 99, p: 24, f: 0.3, c: 0.2, fib: 0, per: 100, unit: 'г', cat: 'meat', match: ['креветки'] },
 
-  // 🥚 МОЛОЧКА (расширение)
-  { name: 'Сыр твёрдый 45%', kcal: 360, p: 25, f: 28, c: 0, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['сыр', 'сыр твёрдый', 'российский', 'голландский', 'твёрдый сыр'] },
+  // 🥚 ЯЙЦА И МОЛОЧКА
+  { name: 'Яйцо (большое)', kcal: 70, p: 6.3, f: 5, c: 0.4, fib: 0, per: 1, unit: 'шт', cat: 'dairy', match: ['яйцо', 'яйца', 'яиц', 'яйцами'] },
+  { name: 'Яичный белок', kcal: 17, p: 3.6, f: 0.1, c: 0.2, fib: 0, per: 1, unit: 'шт', cat: 'dairy', match: ['белок', 'белки', 'яичный белок'] },
+  { name: 'Ситни сир', kcal: 100, p: 11, f: 5, c: 3, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['ситни сир', 'ситни', 'svjezi sir', 'sitni sir'] },
+  { name: 'Посни сир', kcal: 72, p: 11, f: 1.8, c: 3, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['посни сир', 'посни', 'posni sir'] },
+  { name: 'Творог 5%', kcal: 121, p: 17, f: 5, c: 2, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['творог', 'cottage'] },
+  { name: 'Греческий йогурт', kcal: 59, p: 10, f: 0.4, c: 3.6, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['греческий йогурт', 'йогурт', 'греческий'] },
+  { name: 'Молоко 2.5%', kcal: 52, p: 2.8, f: 2.5, c: 4.7, fib: 0, per: 100, unit: 'мл', cat: 'dairy', match: ['молоко'] },
+  { name: 'Кефир 1%', kcal: 40, p: 2.8, f: 1, c: 4, fib: 0, per: 100, unit: 'мл', cat: 'dairy', match: ['кефир'] },
+  { name: 'Сыр твёрдый 45%', kcal: 360, p: 25, f: 28, c: 0, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['сыр', 'сыр твёрдый', 'твёрдый сыр'] },
   { name: 'Сыр Моцарелла', kcal: 280, p: 22, f: 22, c: 2.2, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['моцарелла', 'mozzarella'] },
-  { name: 'Сыр Сулугуни', kcal: 290, p: 19, f: 24, c: 0.4, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['сулугуни'] },
   { name: 'Сыр Фета', kcal: 264, p: 14, f: 21, c: 4, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['фета', 'feta'] },
   { name: 'Сметана 20%', kcal: 206, p: 2.8, f: 20, c: 3.2, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['сметана'] },
-  { name: 'Йогурт обычный 3.2%', kcal: 87, p: 4.3, f: 3.2, c: 8.5, fib: 0, per: 100, unit: 'г', cat: 'dairy', match: ['йогурт обычный', 'йогурт питьевой'] },
-  { name: 'Творожный сырок', kcal: 280, p: 8, f: 15, c: 30, fib: 0, per: 50, unit: 'шт', cat: 'dairy', match: ['сырок', 'творожный сырок', 'глазированный сырок'] },
 
-  // 🌾 КРУПЫ И ХЛЕБ (расширение)
-  { name: 'Картофель печёный', kcal: 93, p: 2.5, f: 0.1, c: 21, fib: 2.2, per: 100, unit: 'г', cat: 'grain', match: ['картофель печёный', 'картошка печёная', 'печёный картофель'] },
-  { name: 'Картофель жареный', kcal: 220, p: 2.8, f: 14, c: 23, fib: 3, per: 100, unit: 'г', cat: 'grain', match: ['картофель жареный', 'жареная картошка', 'картошка фри'] },
-  { name: 'Картофельное пюре', kcal: 88, p: 2, f: 3.3, c: 13, fib: 1.5, per: 100, unit: 'г', cat: 'grain', match: ['пюре', 'картофельное пюре'] },
+  // 🌾 КРУПЫ И ХЛЕБ
+  { name: 'Рис варёный', kcal: 130, p: 2.7, f: 0.3, c: 28, fib: 0.4, per: 100, unit: 'г', cat: 'grain', match: ['рис', 'рис варёный', 'рис вареный', 'рис отварной'] },
+  { name: 'Рис сухой', kcal: 350, p: 7, f: 1, c: 78, fib: 1.3, per: 100, unit: 'г', cat: 'grain', match: ['рис сухой', 'рис сырой'] },
+  { name: 'Гречка варёная', kcal: 110, p: 4, f: 1, c: 21, fib: 2.7, per: 100, unit: 'г', cat: 'grain', match: ['гречка', 'гречневая каша'] },
+  { name: 'Овсянка сухая', kcal: 380, p: 13, f: 7, c: 67, fib: 10, per: 100, unit: 'г', cat: 'grain', match: ['овсянка', 'овсянка сухая', 'хлопья', 'овсяные хлопья'] },
+  { name: 'Картофель варёный', kcal: 87, p: 1.9, f: 0.1, c: 20, fib: 1.8, per: 100, unit: 'г', cat: 'grain', match: ['картофель', 'картошка'] },
   { name: 'Макароны варёные', kcal: 175, p: 5.5, f: 0.9, c: 35, fib: 1.8, per: 100, unit: 'г', cat: 'grain', match: ['макароны', 'паста', 'спагетти'] },
+  { name: 'Хлеб цельнозерновой', kcal: 247, p: 8.5, f: 3.4, c: 41, fib: 7, per: 100, unit: 'г', cat: 'grain', match: ['хлеб', 'хлеб цельнозерновой', 'тост'] },
   { name: 'Хлеб белый', kcal: 265, p: 8, f: 3.2, c: 50, fib: 2.7, per: 100, unit: 'г', cat: 'grain', match: ['хлеб белый', 'батон', 'белый хлеб'] },
-  { name: 'Хлебцы (1 шт)', kcal: 30, p: 1.1, f: 0.3, c: 5.5, fib: 1.5, per: 1, unit: 'шт', cat: 'grain', match: ['хлебцы', 'хлебец'] },
   { name: 'Лаваш тонкий', kcal: 270, p: 9, f: 1, c: 56, fib: 2.2, per: 100, unit: 'г', cat: 'grain', match: ['лаваш'] },
   { name: 'Булгур варёный', kcal: 83, p: 3, f: 0.2, c: 19, fib: 4.5, per: 100, unit: 'г', cat: 'grain', match: ['булгур'] },
-  { name: 'Киноа варёная', kcal: 120, p: 4.4, f: 1.9, c: 21, fib: 2.8, per: 100, unit: 'г', cat: 'grain', match: ['киноа', 'квиноа'] },
 
-  // 🥬 ОВОЩИ (расширение)
+  // 🥬 ОВОЩИ
+  { name: 'Овощи микс (замороженные)', kcal: 40, p: 2.5, f: 0.4, c: 7, fib: 3, per: 100, unit: 'г', cat: 'veggies', match: ['овощи', 'овощи микс', 'замороженные овощи', 'смесь овощей'] },
+  { name: 'Огурец', kcal: 16, p: 0.8, f: 0.1, c: 3.6, fib: 0.7, per: 100, unit: 'г', cat: 'veggies', match: ['огурец', 'огурцы'] },
+  { name: 'Помидор', kcal: 18, p: 0.9, f: 0.2, c: 3.9, fib: 1.2, per: 100, unit: 'г', cat: 'veggies', match: ['помидор', 'помидоры', 'томат', 'томаты'] },
+  { name: 'Брокколи', kcal: 34, p: 2.8, f: 0.4, c: 7, fib: 2.6, per: 100, unit: 'г', cat: 'veggies', match: ['брокколи'] },
+  { name: 'Цветная капуста', kcal: 25, p: 1.9, f: 0.3, c: 5, fib: 2, per: 100, unit: 'г', cat: 'veggies', match: ['цветная капуста'] },
   { name: 'Капуста белокочанная', kcal: 25, p: 1.3, f: 0.1, c: 5.8, fib: 2.5, per: 100, unit: 'г', cat: 'veggies', match: ['капуста', 'белокочанная'] },
+  { name: 'Шпинат', kcal: 23, p: 2.9, f: 0.4, c: 3.6, fib: 2.2, per: 100, unit: 'г', cat: 'veggies', match: ['шпинат'] },
+  { name: 'Болгарский перец', kcal: 31, p: 1, f: 0.3, c: 6, fib: 1.7, per: 100, unit: 'г', cat: 'veggies', match: ['перец', 'болгарский перец', 'паприка'] },
+  { name: 'Морковь', kcal: 41, p: 0.9, f: 0.2, c: 9.6, fib: 2.8, per: 100, unit: 'г', cat: 'veggies', match: ['морковь', 'морковка'] },
   { name: 'Кабачок', kcal: 17, p: 1.2, f: 0.3, c: 3.1, fib: 1, per: 100, unit: 'г', cat: 'veggies', match: ['кабачок', 'цуккини'] },
-  { name: 'Баклажан', kcal: 25, p: 1, f: 0.2, c: 6, fib: 3, per: 100, unit: 'г', cat: 'veggies', match: ['баклажан'] },
-  { name: 'Лук репчатый', kcal: 41, p: 1.1, f: 0.1, c: 9.3, fib: 1.7, per: 100, unit: 'г', cat: 'veggies', match: ['лук', 'лук репчатый'] },
-  { name: 'Чеснок', kcal: 149, p: 6.4, f: 0.5, c: 30, fib: 2.1, per: 100, unit: 'г', cat: 'veggies', match: ['чеснок'] },
+  { name: 'Салат микс (листья)', kcal: 17, p: 1.4, f: 0.2, c: 3, fib: 1.3, per: 100, unit: 'г', cat: 'veggies', match: ['салат', 'листья салата'] },
   { name: 'Грибы (шампиньоны)', kcal: 22, p: 3.1, f: 0.3, c: 3.3, fib: 1, per: 100, unit: 'г', cat: 'veggies', match: ['грибы', 'шампиньоны'] },
+  { name: 'Авокадо', kcal: 160, p: 2, f: 15, c: 9, fib: 6.7, per: 100, unit: 'г', cat: 'veggies', match: ['авокадо'] },
 
-  // 🍎 ФРУКТЫ (расширение)
+  // 🍎 ФРУКТЫ
+  { name: 'Яблоко (среднее)', kcal: 95, p: 0.5, f: 0.3, c: 25, fib: 4.4, per: 1, unit: 'шт', cat: 'fruits', match: ['яблоко', 'яблоки'] },
+  { name: 'Груша', kcal: 100, p: 0.6, f: 0.2, c: 27, fib: 5.5, per: 1, unit: 'шт', cat: 'fruits', match: ['груша', 'груши'] },
+  { name: 'Банан (средний)', kcal: 105, p: 1.3, f: 0.4, c: 27, fib: 3.1, per: 1, unit: 'шт', cat: 'fruits', match: ['банан', 'бананы'] },
+  { name: 'Апельсин', kcal: 62, p: 1.2, f: 0.2, c: 15, fib: 3.1, per: 1, unit: 'шт', cat: 'fruits', match: ['апельсин', 'апельсины'] },
   { name: 'Мандарин', kcal: 47, p: 0.8, f: 0.3, c: 12, fib: 1.6, per: 1, unit: 'шт', cat: 'fruits', match: ['мандарин', 'мандарины'] },
-  { name: 'Виноград', kcal: 67, p: 0.6, f: 0.4, c: 17, fib: 0.9, per: 100, unit: 'г', cat: 'fruits', match: ['виноград'] },
   { name: 'Хурма', kcal: 67, p: 0.6, f: 0.2, c: 17, fib: 6, per: 1, unit: 'шт', cat: 'fruits', match: ['хурма'] },
-  { name: 'Манго', kcal: 60, p: 0.8, f: 0.4, c: 15, fib: 1.6, per: 100, unit: 'г', cat: 'fruits', match: ['манго'] },
-  { name: 'Арбуз', kcal: 30, p: 0.6, f: 0.2, c: 7.6, fib: 0.4, per: 100, unit: 'г', cat: 'fruits', match: ['арбуз'] },
-  { name: 'Финики', kcal: 277, p: 1.8, f: 0.2, c: 75, fib: 8, per: 100, unit: 'г', cat: 'fruits', match: ['финики'] },
-  { name: 'Курага', kcal: 241, p: 3.4, f: 0.5, c: 63, fib: 7.3, per: 100, unit: 'г', cat: 'fruits', match: ['курага'] },
-  { name: 'Изюм', kcal: 299, p: 3.1, f: 0.5, c: 79, fib: 3.7, per: 100, unit: 'г', cat: 'fruits', match: ['изюм'] },
+  { name: 'Ягоды смесь', kcal: 60, p: 1.5, f: 0.5, c: 13, fib: 5, per: 100, unit: 'г', cat: 'fruits', match: ['ягоды', 'ягода', 'малина', 'клубника', 'голубика', 'черника'] },
+  { name: 'Виноград', kcal: 67, p: 0.6, f: 0.4, c: 17, fib: 0.9, per: 100, unit: 'г', cat: 'fruits', match: ['виноград'] },
+
+  // 🥑 ОРЕХИ, СЕМЕНА, МАСЛА
+  { name: 'Семена льна', kcal: 534, p: 18, f: 42, c: 29, fib: 27, per: 100, unit: 'г', cat: 'fats', match: ['лён', 'лен', 'семена льна', 'льняное семя'] },
+  { name: 'Орехи грецкие', kcal: 654, p: 15, f: 65, c: 14, fib: 6.7, per: 100, unit: 'г', cat: 'fats', match: ['орехи', 'грецкие орехи', 'грецкие'] },
+  { name: 'Миндаль', kcal: 579, p: 21, f: 50, c: 22, fib: 12.5, per: 100, unit: 'г', cat: 'fats', match: ['миндаль'] },
+  { name: 'Арахис', kcal: 567, p: 26, f: 49, c: 16, fib: 8.5, per: 100, unit: 'г', cat: 'fats', match: ['арахис'] },
+  { name: 'Арахисовая паста', kcal: 588, p: 25, f: 50, c: 20, fib: 6, per: 100, unit: 'г', cat: 'fats', match: ['арахисовая паста', 'peanut butter'] },
+  { name: 'Оливковое масло', kcal: 120, p: 0, f: 14, c: 0, fib: 0, per: 1, unit: 'ст.л.', cat: 'fats', match: ['оливковое масло', 'масло', 'олив масло'] },
+  { name: 'Сливочное масло', kcal: 102, p: 0.1, f: 11.5, c: 0, fib: 0, per: 1, unit: 'ст.л.', cat: 'fats', match: ['сливочное масло'] },
 
   // ☕ НАПИТКИ И СЛАДКОЕ
   { name: 'Кофе чёрный', kcal: 2, p: 0.1, f: 0, c: 0, fib: 0, per: 200, unit: 'мл', cat: 'drinks', match: ['кофе', 'эспрессо', 'американо'] },
   { name: 'Кофе с молоком (капучино)', kcal: 60, p: 3, f: 3, c: 5, fib: 0, per: 200, unit: 'мл', cat: 'drinks', match: ['капучино', 'латте', 'кофе с молоком'] },
-  { name: 'Чай', kcal: 1, p: 0, f: 0, c: 0, fib: 0, per: 200, unit: 'мл', cat: 'drinks', match: ['чай'] },
-  { name: 'Сок апельсиновый', kcal: 45, p: 0.7, f: 0.2, c: 10, fib: 0.2, per: 100, unit: 'мл', cat: 'drinks', match: ['сок апельсиновый', 'апельсиновый сок'] },
-  { name: 'Кола / сладкая газировка', kcal: 42, p: 0, f: 0, c: 11, fib: 0, per: 100, unit: 'мл', cat: 'drinks', match: ['кола', 'газировка', 'спрайт', 'фанта'] },
   { name: 'Пиво (5%)', kcal: 43, p: 0.5, f: 0, c: 3.6, fib: 0, per: 100, unit: 'мл', cat: 'drinks', match: ['пиво'] },
   { name: 'Вино сухое (12%)', kcal: 70, p: 0.1, f: 0, c: 0.6, fib: 0, per: 100, unit: 'мл', cat: 'drinks', match: ['вино', 'вино сухое'] },
   { name: 'Водка / крепкий алкоголь', kcal: 235, p: 0, f: 0, c: 0, fib: 0, per: 100, unit: 'мл', cat: 'drinks', match: ['водка', 'виски', 'коньяк', 'ром', 'джин', 'текила'] },
   { name: 'Мёд', kcal: 21, p: 0, f: 0, c: 6, fib: 0, per: 1, unit: 'ч.л.', cat: 'drinks', match: ['мёд', 'мед'] },
-  { name: 'Сахар', kcal: 16, p: 0, f: 0, c: 4, fib: 0, per: 1, unit: 'ч.л.', cat: 'drinks', match: ['сахар'] },
   { name: 'Шоколад горький 70%+', kcal: 540, p: 9, f: 36, c: 46, fib: 11, per: 100, unit: 'г', cat: 'drinks', match: ['шоколад горький', 'тёмный шоколад'] },
   { name: 'Шоколад молочный', kcal: 535, p: 7.7, f: 30, c: 59, fib: 3.4, per: 100, unit: 'г', cat: 'drinks', match: ['шоколад', 'шоколад молочный'] },
   { name: 'Печенье', kcal: 450, p: 6, f: 18, c: 65, fib: 2.5, per: 100, unit: 'г', cat: 'drinks', match: ['печенье', 'бисквит'] },
   { name: 'Мороженое пломбир', kcal: 230, p: 3.6, f: 12, c: 27, fib: 0.5, per: 100, unit: 'г', cat: 'drinks', match: ['мороженое', 'пломбир'] },
   { name: 'Пицца (кусок)', kcal: 270, p: 11, f: 10, c: 33, fib: 2.5, per: 100, unit: 'г', cat: 'drinks', match: ['пицца'] },
   { name: 'Бургер', kcal: 290, p: 14, f: 16, c: 25, fib: 2.8, per: 100, unit: 'г', cat: 'drinks', match: ['бургер', 'гамбургер', 'чизбургер'] },
-  { name: 'Шаурма', kcal: 200, p: 11, f: 9, c: 18, fib: 3, per: 100, unit: 'г', cat: 'drinks', match: ['шаурма'] },
-  { name: 'Пельмени варёные', kcal: 240, p: 11, f: 9, c: 30, fib: 1.5, per: 100, unit: 'г', cat: 'drinks', match: ['пельмени'] }
+  { name: 'Шаурма', kcal: 200, p: 11, f: 9, c: 18, fib: 3, per: 100, unit: 'г', cat: 'drinks', match: ['шаурма'] }
 ];
 
-// Шаблоны быстрого добавления
+// Шаблоны быстрого добавления — под однообразный рацион
 const TEMPLATES = [
-  {
-    emoji: '🍳',
-    name: 'Завтрак: 3 яйца + кофе',
-    time: '08:30',
-    items: [
-      { foodName: 'Яйцо (большое)', qty: 3 },
-      { foodName: 'Кофе чёрный', qty: 1 }
-    ]
-  },
-  {
-    emoji: '🍳',
-    name: 'Завтрак: 4 яйца + овощи',
-    time: '08:30',
-    items: [
-      { foodName: 'Яйцо (большое)', qty: 4 },
-      { foodName: 'Помидор', qty: 150 },
-      { foodName: 'Огурец', qty: 100 }
-    ]
-  },
-  {
-    emoji: '🥤',
-    name: 'Протеиновый коктейль',
-    time: '11:00',
-    items: [
-      { foodName: 'Yamamoto Iso-Fuji', qty: 1 }
-    ]
-  },
-  {
-    emoji: '🥤',
-    name: 'Коктейль + банан',
-    time: '11:00',
-    items: [
-      { foodName: 'Yamamoto Iso-Fuji', qty: 1 },
-      { foodName: 'Банан (средний)', qty: 1 }
-    ]
-  },
-  {
-    emoji: '🍎',
-    name: 'Обед: фрукты + овощи',
-    time: '13:30',
-    items: [
-      { foodName: 'Яблоко (среднее)', qty: 1 },
-      { foodName: 'Банан (средний)', qty: 1 },
-      { foodName: 'Огурец', qty: 200 },
-      { foodName: 'Морковь', qty: 100 }
-    ]
-  },
-  {
-    emoji: '🥤',
-    name: 'Вечерний коктейль',
-    time: '17:00',
-    items: [
-      { foodName: 'Yamamoto Iso-Fuji', qty: 1 }
-    ]
-  },
-  {
-    emoji: '🍗',
-    name: 'Ужин: грудка + овощи',
-    time: '20:00',
-    items: [
-      { foodName: 'Куриная грудка (готовая)', qty: 200 },
-      { foodName: 'Брокколи', qty: 200 },
-      { foodName: 'Оливковое масло', qty: 1 }
-    ]
-  },
-  {
-    emoji: '🍗',
-    name: 'Ужин: грудка + рис + салат',
-    time: '20:00',
-    items: [
-      { foodName: 'Куриная грудка (готовая)', qty: 200 },
-      { foodName: 'Рис варёный', qty: 150 },
-      { foodName: 'Салат микс (листья)', qty: 80 },
-      { foodName: 'Оливковое масло', qty: 1 }
-    ]
-  }
+  { emoji: '🍳', name: 'Завтрак: 4 яйца + ситни сир', time: '08:30', items: [
+    { foodName: 'Яйцо (большое)', qty: 4 },
+    { foodName: 'Ситни сир', qty: 100 },
+    { foodName: 'Помидор', qty: 150 },
+    { foodName: 'Огурец', qty: 100 }
+  ] },
+  { emoji: '🥣', name: 'Завтрак: овсянка + протеин', time: '08:30', items: [
+    { foodName: 'Овсянка сухая', qty: 60 },
+    { foodName: WHEY, qty: 1 },
+    { foodName: 'Семена льна', qty: 10 },
+    { foodName: 'Яблоко (среднее)', qty: 1 }
+  ] },
+  { emoji: '🥤', name: 'Протеин 7Nutrition', time: '11:00', items: [
+    { foodName: WHEY, qty: 1 }
+  ] },
+  { emoji: '💪', name: 'После силовой', time: '13:00', items: [
+    { foodName: WHEY, qty: 1 },
+    { foodName: 'Овсянка сухая', qty: 50 },
+    { foodName: 'Семена льна', qty: 10 },
+    { foodName: 'Банан (средний)', qty: 1 }
+  ] },
+  { emoji: '🍐', name: 'Перекус: фрукт + орехи', time: '17:00', items: [
+    { foodName: 'Груша', qty: 1 },
+    { foodName: 'Орехи грецкие', qty: 15 }
+  ] },
+  { emoji: '🍗', name: 'Ужин: грудка + рис + овощи', time: '20:00', items: [
+    { foodName: 'Куриная грудка (готовая)', qty: 250 },
+    { foodName: 'Рис варёный', qty: 200 },
+    { foodName: 'Овощи микс (замороженные)', qty: 300 }
+  ] },
+  { emoji: '🍗', name: 'Ужин: курица целиком + рис', time: '20:00', items: [
+    { foodName: 'Курица целиком (гриль, с кожей)', qty: 250 },
+    { foodName: 'Рис варёный', qty: 150 },
+    { foodName: 'Овощи микс (замороженные)', qty: 300 }
+  ] }
 ];
 
-// Версия приложения. При каждом обновлении кода — увеличивается.
-// По ней приложение понимает, что на GitHub лежит более свежая сборка.
-const APP_VERSION = '2026.08.07-2';
+// Пресеты алкоголя (калории — на порцию)
+const DRINKS = [
+  { id: 'beer05', label: 'Пиво 0,5 л', drink: 'Пиво', amount: '0,5 л', kcal: 215, p: 2.5, f: 0, c: 18 },
+  { id: 'beer033', label: 'Пиво 0,33 л', drink: 'Пиво', amount: '0,33 л', kcal: 142, p: 1.7, f: 0, c: 12 },
+  { id: 'wine', label: 'Вино, бокал 150 мл', drink: 'Вино', amount: '150 мл', kcal: 105, p: 0.1, f: 0, c: 1 },
+  { id: 'spirit', label: 'Крепкое, 50 мл', drink: 'Крепкое', amount: '50 мл', kcal: 118, p: 0, f: 0, c: 0 },
+  { id: 'other', label: 'Другое', drink: '', amount: '', kcal: 0, p: 0, f: 0, c: 0 }
+];
+
+// ===== ПРОГРАММА ТРЕНИРОВОК =====
+// Каждое упражнение: name, reps (диапазон), rest (сек), hint (техника), key (в таблице силы), def (повторы по умолчанию)
+const EX = {
+  dips:        { name: 'Брусья', reps: '6–15', rest: 120, key: true,
+                 hint: 'Корпус чуть вперёд, опускайся до 90° в локтях — глубже не надо, бережём плечи. Легко — рюкзак с гирей. Нет брусьев — отжимания с ногами на скамье.' },
+  barExt:      { name: 'Разгибания на перекладине', reps: '8–15', rest: 90, key: true,
+                 hint: 'Французский жим своим весом. Перекладина на уровне пояса, руки на ширине плеч, тело прямое. Сгибай только локти, опуская голову под перекладину. Ниже перекладина — тяжелее.' },
+  pullups:     { name: 'Подтягивания', reps: '2–3 в запасе', rest: 120, def: 5,
+                 hint: 'Средний хват. Это поддержка спины — не до отказа. Если 0–2 раза: негативы, запрыгни наверх и опускайся 4–5 секунд.' },
+  legRaise:    { name: 'Подъём ног в висе', reps: '8–15', rest: 60,
+                 hint: 'Без раскачки. Колени к груди, подкручивая таз. Стало легко — прямые ноги.' },
+  deficitPush: { name: 'Отжимания с дефицитом', reps: '8–15', rest: 90, key: true,
+                 hint: 'Руки на двух стульях или стопках книг, грудь уходит ниже кистей. Легко — ноги на возвышение или рюкзак на спину.' },
+  lateral:     { name: 'Махи гирями в стороны', reps: '15–25', rest: 60,
+                 hint: 'Локти чуть согнуты, до уровня плеч, вниз 2–3 секунды. В последнем подходе добивай неполными повторами.' },
+  chinups:     { name: 'Подтягивания обратным хватом', reps: '6–12', rest: 120, key: true,
+                 hint: 'Ладони к себе, на ширине плеч. Подбородок над перекладиной, вниз до прямых рук. Не выходит — негативы по 4–5 секунд.' },
+  barCurl:     { name: 'Сгибания на низкой перекладине', reps: '8–15', rest: 90, key: true,
+                 hint: 'Хват снизу, тело прямое, пятки на земле. Сгибай только локти — лоб к перекладине. Ниже перекладина и горизонтальнее тело — тяжелее.' },
+  pike:        { name: 'Пайк-отжимания', reps: '6–12', rest: 90, key: true,
+                 hint: 'Таз высоко, макушка к полу между кистями. Сложнее — ноги на стул.' },
+  lateralLean: { name: 'Махи в стороны с наклоном', reps: '15–25', rest: 60,
+                 hint: 'Одной рукой держись за дверной косяк, корпус отклонён в сторону. Растяжение внизу сильнее — это и нужно.' },
+  rearDelt:    { name: 'Махи на заднюю дельту', reps: '15–25', rest: 60,
+                 hint: 'Корпус почти параллельно полу, руки разводи в стороны, не раскачивайся.' },
+  diamond:     { name: 'Алмазные отжимания', reps: '8–15', rest: 90,
+                 hint: 'Кисти ромбом под грудью, локти вдоль тела.' },
+  crunch:      { name: 'Скручивания с гирей', reps: '10–20', rest: 60,
+                 hint: 'Гиря на груди, отрывай лопатки, поясница прижата. Вниз медленно.' },
+  bulgarian:   { name: 'Болгарские выпады', reps: '8–15 / ногу', rest: 90,
+                 hint: 'Задняя нога на стуле, гири в руках, колено над стопой.' },
+  slRdl:       { name: 'Румынская тяга на одной ноге', reps: '10–15 / ногу', rest: 60,
+                 hint: 'Две гири, спина прямая, таз назад, колено опорной ноги слегка согнуто.' }
+};
+
+const DAY_A = {
+  code: 'A', name: 'Тренировка A', focus: 'грудь, трицепс, плечи, пресс',
+  blocks: [
+    { id: 'am', title: 'Утро · площадка', time: '~20 мин', items: [['dips', 3], ['barExt', 3], ['pullups', 2], ['legRaise', 3]] },
+    { id: 'pm', title: 'Днём · дома', time: '~20 мин', items: [['deficitPush', 3], ['lateral', 3]] }
+  ]
+};
+const DAY_B = {
+  code: 'B', name: 'Тренировка B', focus: 'руки, плечи, пресс',
+  blocks: [
+    { id: 'am', title: 'Утро · площадка', time: '~20 мин', items: [['chinups', 3], ['barCurl', 3], ['legRaise', 2]] },
+    { id: 'pm', title: 'Днём · дома', time: '~25 мин', items: [['pike', 3], ['lateralLean', 3], ['rearDelt', 3], ['diamond', 2], ['crunch', 2]] }
+  ]
+};
+const LEGS = { id: 'legs', title: 'Ноги · по желанию', time: '~10 мин', optional: true, items: [['bulgarian', 3], ['slRdl', 3]] };
+
+const STRENGTH_KEYS = ['dips', 'deficitPush', 'barExt', 'chinups', 'barCurl', 'pike'];
 
 let state = {
-  config: {
-    startDate: '2026-06-03',
-    startWeight: 76,
-    height: 178,
-    targetDays: 30,
-    targetPullups: 10,
-    targetKcal: 2400,
-    targetProtein: 160,
-    targetFat: 70,
-    targetCarbs: 250,
-    targetFiber: 30,
-    targetWater: 3000,
-    targetSteps: 10000
-  },
+  config: { ...SPRINT_DEFAULTS },
   logs: {},
   habits: { smoking: [], alcohol: [] },
   customFoods: [],
-  ui: { tab: 'workout', selectedDate: null, habitTab: 'smoking', modal: null }
+  ui: { tab: 'today', selectedDate: null, habitTab: 'smoking', modal: null, sheet: null, wo: null, woHint: false }
 };
 
 const DAY_NAMES_FULL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
 const DAY_NAMES_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
-// Медицинские вехи восстановления — на основе данных WHO, NHS и Surgeon General Report
+// Вехи — по данным ВОЗ и NHS, без преувеличений
 const SMOKING_MILESTONES = [
-  { h: 0.014, t: '20 минут', d: 'Пульс возвращается к норме. Давление снижается.' },
-  { h: 8, t: '8 часов', d: 'Уровень угарного газа в крови падает вдвое. Кислород восстанавливается.' },
-  { h: 24, t: '1 день', d: 'CO выведен из крови полностью. Риск инфаркта начинает снижаться.' },
-  { h: 48, t: '2 дня', d: 'Восстанавливается обоняние и вкус. Никотин выведен из организма.' },
-  { h: 72, t: '3 дня', d: 'Бронхи расслабляются — дышать заметно легче. Энергия повышается. Пик никотиновой ломки.' },
-  { h: 168, t: '1 неделя', d: 'Тяга снижается. Сон становится глубже. Кожа выглядит лучше.' },
-  { h: 336, t: '2 недели', d: 'Кровообращение улучшается. Тренировки даются легче.' },
-  { h: 720, t: '1 месяц', d: 'Лёгкие работают на 10% эффективнее. Кашель проходит. Реснички бронхов восстанавливаются.' },
-  { h: 2160, t: '3 месяца', d: 'Лёгочная функция выросла на 30%. Иммунитет окреп. Уменьшается одышка.' },
-  { h: 6480, t: '9 месяцев', d: 'Кашель курильщика и одышка практически исчезли. Энергия как у некурящего.' },
-  { h: 8760, t: '1 год', d: 'Риск ишемической болезни сердца снижается вдвое.' },
-  { h: 43800, t: '5 лет', d: 'Риск инсульта — как у никогда не курившего человека.' }
+  { h: 0.34, t: '20 минут', d: 'Пульс и давление начинают снижаться.' },
+  { h: 8, t: '8 часов', d: 'Угарного газа в крови вдвое меньше, кислород восстанавливается.' },
+  { h: 48, t: '2 дня', d: 'Никотин выведен. Вкус и обоняние начинают возвращаться.' },
+  { h: 72, t: '3 дня', d: 'Дышать легче, больше энергии. Пик тяги — дальше будет проще.' },
+  { h: 336, t: '2 недели', d: 'С этого момента и до 3 месяцев улучшаются кровообращение и функция лёгких.' },
+  { h: 720, t: '1 месяц', d: 'Кашель и одышка начинают уменьшаться (идёт до 9 месяцев). Тренировки даются легче.' },
+  { h: 2160, t: '3 месяца', d: 'Функция лёгких заметно лучше, на кардио это хорошо чувствуется.' },
+  { h: 8760, t: '1 год', d: 'Риск ишемической болезни сердца примерно вдвое ниже, чем у курильщика.' },
+  { h: 43800, t: '5–15 лет', d: 'Риск инсульта снижается до уровня некурящего.' }
 ];
 
 const ALCOHOL_MILESTONES = [
-  { h: 24, t: '1 день', d: 'Восстанавливается гидратация. Сахар в крови стабилизируется.' },
-  { h: 48, t: '2 дня', d: 'Сон становится глубже. Уменьшается воспаление в желудке.' },
-  { h: 72, t: '3 дня', d: 'Печень начинает регенерацию. Может быть пик тяги и раздражительности.' },
-  { h: 168, t: '1 неделя', d: 'Качество сна заметно улучшается. Кожа становится менее обезвоженной. Уходят круги под глазами.' },
-  { h: 336, t: '2 недели', d: 'Снижается давление. Печень продолжает чиститься. Желудок и пищеварение работают лучше.' },
-  { h: 504, t: '3 недели', d: 'Холестерин снижается. Сахар крови нормализуется.' },
-  { h: 720, t: '1 месяц', d: 'Печень в значительной мере восстановилась (если не было цирроза). Тестостерон у мужчин повышается. Чувствительность к инсулину улучшается. Минус 1-3 кг жира — без других усилий.' },
-  { h: 2160, t: '3 месяца', d: 'Значительная регенерация печени. Кровяное давление в норме. Иммунитет окреп.' },
-  { h: 4320, t: '6 месяцев', d: 'Риск ряда онкологий снижается. Когнитивные функции восстановлены.' },
-  { h: 8760, t: '1 год', d: 'Риск болезней сердца снижается на ~40%. Печень полностью регенерировала.' }
+  { h: 24, t: '1 день', d: 'Гидратация восстанавливается, отёки уходят.' },
+  { h: 72, t: '3 дня', d: 'Сон становится глубже, меньше ночных пробуждений.' },
+  { h: 168, t: '1 неделя', d: 'Сон и восстановление после тренировок заметно лучше. Лицо менее отёчное.' },
+  { h: 720, t: '1 месяц', d: 'У умеренно пьющих снижаются давление и инсулинорезистентность, вес обычно уходит на 1–2 кг.' },
+  { h: 2160, t: '3 месяца', d: 'Печень и давление продолжают восстанавливаться, анализы обычно лучше.' },
+  { h: 8760, t: '1 год', d: 'Ниже риски для печени, сердца и ряда онкологий.' }
 ];
-
-function getMilestoneStatus(daysWithout, milestones) {
-  const hours = daysWithout * 24;
-  let current = null;
-  let next = null;
-  let achieved = [];
-  for (const m of milestones) {
-    if (hours >= m.h) {
-      achieved.push(m);
-      current = m;
-    } else if (!next) {
-      next = m;
-    }
-  }
-  return { achieved, current, next };
-}
-
-function renderMilestones(daysWithout, milestones) {
-  const { achieved, next } = getMilestoneStatus(daysWithout, milestones);
-  return `
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">Что происходит с организмом</div>
-        <div class="card-meta">медицинские данные</div>
-      </div>
-      ${next ? `
-        <div class="milestone-next">
-          <div class="milestone-next-label">Следующая веха · ${escapeHtml(next.t)}</div>
-          <div class="milestone-next-text">${escapeHtml(next.d)}</div>
-        </div>
-      ` : ''}
-      <div class="milestone-list">
-        ${milestones.map(m => {
-          const done = achieved.includes(m);
-          return `
-            <div class="milestone ${done ? 'done' : ''}">
-              <div class="milestone-dot"></div>
-              <div class="milestone-body">
-                <div class="milestone-time">${escapeHtml(m.t)}</div>
-                <div class="milestone-desc">${escapeHtml(m.d)}</div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    </div>
-  `;
-}
-
-// Каждое упражнение: { t: текст, h: короткая подсказка по технике }
-// 3-недельный интенсив (старт 22.06): бассейн каждое утро + верх тела 5×/нед + кор каждый день.
-// Прогрессия зашита в подсказки: каждую неделю +1–2 повтора, медленнее негатив или −10 сек отдыха.
-// ===== ПРОГРАММА: только свой вес, 3-недельный интенсив (старт 08.08) =====
-// Утро (20 мин): бег + практика подтягиваний + вакуум.  День (20 мин): силовой фокус + кор.
-// Акцент: грудь, плечи, руки. Ноги — разгрузочный день. Пресс и вакуум — каждый день.
-// Прогрессия зашита в подсказки: свой вес растёт не числом повторов, а сложностью и темпом.
-const RUN = { t: 'Бег 15–20 мин (лёгкий темп)', h: 'Опция: не бежишь — быстрая ходьба или скакалка. Темп такой, чтобы мог говорить. Разгоняет жиросжигание и не мешает силовой.' };
-const PULLUP_PRACTICE = { t: 'Подтягивания — практика: вис 30 сек + негативы 3 × 4', h: 'Учимся подтягиваться. Повисни на прямых руках до 30 сек, затем запрыгни наверх и опускайся 5 сек — 3–4 раза. Важно: НЕ до отказа, делай свежим каждое утро. Частая лёгкая практика даёт первое подтягивание быстрее всего.' };
-const VACUUM = { t: 'Вакуум живота: 5 × 15 сек (натощак)', h: 'Утром до еды. Выдохни весь воздух, втяни живот под рёбра как можно сильнее, держи 15 сек, дыша поверхностно. Подтягивает талию и убирает выпирание живота. Каждую неделю +5 сек.' };
-
-// Утренний блок одинаковый каждый день: кардио + путь к подтягиванию + пресс/талия
-const MORNING = [ RUN, PULLUP_PRACTICE, VACUUM ];
-
-const WORKOUTS = {
-  1: { name: 'Грудь · Трицепс', tip: 'День толчка. Ты жмёшь 25 раз — значит обычные отжимания уже лёгкие, поэтому берём тяжёлые варианты и темп. Прогрессия: неделю 1 освой технику, дальше каждую неделю +2 повтора или медленнее негатив (3 сек вниз). Отдых 60 сек.',
-    blocks: {
-      'Утро · 20 мин': MORNING,
-      'День · до 30 мин': [
-        { t: 'Отжимания с ногами на возвышении: 4 × 12', h: 'Ноги на стул/диван. Смещает нагрузку на верх груди и плечи — визуально самый выгодный участок. Опускайся до касания грудью.' },
-        { t: 'Отжимания с паузой 2 сек внизу: 3 × максимум', h: 'Замри внизу на 2 сек — убирает инерцию, растит грудь. Это твоё базовое движение на объём.' },
-        { t: 'Отжимания «алмазом»: 3 × максимум', h: 'Кисти ромбом под грудью — максимум на трицепс. Локти вдоль тела.' },
-        { t: 'Обратные отжимания от стула: 3 × 15', h: 'Спиной к стулу, руки на край, опускай таз вниз сгибая локти. Трицепс.' },
-        { t: 'Взрывные отжимания (отрыв ладоней): 3 × 8', h: 'Мощно оттолкнись, чтобы ладони оторвались от пола. Развивает силу и верх груди. Не идёт — просто быстрый мощный подъём без отрыва.' },
-        { t: 'Кор: скручивания 3 × 20', h: 'Верхний пресс. Отрывай только лопатки, поясница в полу.' }
-      ]
-    }
-  },
-  2: { name: 'Плечи', tip: 'Твой приоритет №1 на силуэт: широкие плечи делают и руки крупнее, и талию уже. Со своим весом главное движение — pike push-ups с прогрессией к отжиманиям в стойке у стены. Минимум отдыха.',
-    blocks: {
-      'Утро · 20 мин': MORNING,
-      'День · до 30 мин': [
-        { t: 'Pike push-ups: 4 × 10', h: 'Таз высоко вверх («уголок»), отжимайся макушкой к полу. Главное упражнение на плечи без железа. Чем вертикальнее корпус, тем тяжелее.' },
-        { t: 'Pike push-ups с ногами на возвышении: 3 × 8', h: 'Ноги на стул — корпус почти вертикальный, нагрузка ещё ближе к жиму в стойке. Прогрессия следующей ступени.' },
-        { t: 'Отжимания «щучка» с паузой: 3 × максимум', h: 'В нижней точке пауза 1–2 сек. Со временем ведёт к отжиманиям в стойке у стены.' },
-        { t: 'Удержание в стойке у стены (или в pike): 3 × 20–30 сек', h: 'Спиной к стене, руки в пол, ноги вверх по стене (или просто держи pike). Готовит плечи к жиму весом тела.' },
-        { t: 'Y-подъёмы лёжа на животе: 3 × 15', h: 'Лёжа на животе, руки буквой Y, поднимай прямые руки вверх, сводя лопатки. Задняя и средняя дельта, здоровье плеч.' },
-        { t: 'Кор: подъём ног лёжа 3 × 15', h: 'Нижний пресс. Поясницу прижми к полу, опускай ноги медленно.' }
-      ]
-    }
-  },
-  3: { name: 'Спина · Бицепс', tip: 'Спина даёт V-образную форму, а бицепс — объём руки. Всё строится на тягах: горизонтальных (австралийские) и вертикальных (негативы). Каждая тренировка приближает первое подтягивание.',
-    blocks: {
-      'Утро · 20 мин': MORNING,
-      'День · до 30 мин': [
-        { t: 'Австралийские подтягивания: 4 × 12', h: 'Ляг под стол/низкую перекладину, тело прямое, тяни грудь к краю. Горизонтальная тяга — база для спины дома. Чем горизонтальнее тело, тем тяжелее.' },
-        { t: 'Подтягивания — негативы: 4 × 4', h: 'Запрыгни в верхнюю точку, опускайся максимально медленно (5+ сек). Прямой путь к первому чистому подтягиванию, грузит спину и бицепс.' },
-        { t: 'Тяга с полотенцем в двери (обратный хват): 3 × 15', h: 'Полотенце за ручку двери, тяни на себя ладонями вверх — акцент на бицепс.' },
-        { t: 'Супермен: 3 × 15', h: 'Лёжа на животе, одновременно поднимай руки и ноги. Разгибатели спины и поясница.' },
-        { t: 'Вис на согнутых руках (удержание вверху): 3 × максимум', h: 'Подтянись (с прыжком) и держись в верхней точке, подбородок над перекладиной, максимально долго. Изометрия для бицепса и спины — быстро приближает первое подтягивание.' },
-        { t: 'Кор: планка 3 × 45 сек', h: 'Тело прямое от пяток до затылка, таз не роняй. Каждую неделю +10 сек.' }
-      ]
-    }
-  },
-  4: { name: 'Ноги (разгрузка верха)', tip: 'Один день ног, пока верх отдыхает. Держим форму, не убиваемся. Объём и одноногие движения компенсируют отсутствие веса.',
-    blocks: {
-      'Утро · 20 мин': MORNING,
-      'День · до 30 мин': [
-        { t: 'Приседания: 4 × 20', h: 'Глубоко, ниже параллели, колени по направлению носков, спина прямая.' },
-        { t: 'Выпады: 3 × 12 на ногу', h: 'Шаг вперёд, заднее колено почти касается пола.' },
-        { t: 'Болгарские приседания: 3 × 10 на ногу', h: 'Задняя нога на стуле/диване. Вся работа на переднюю — самое тяжёлое для ног без веса.' },
-        { t: 'Ягодичный мостик: 3 × 20', h: 'Лёжа, отрывай таз вверх, сжимай ягодицы в верхней точке.' },
-        { t: 'Подъём на носки: 3 × 25', h: 'Икры. Поднимайся максимально высоко, пауза вверху 1 сек. Сложнее — на одной ноге.' },
-        { t: 'Кор: боковая планка 3 × 30 сек на сторону', h: 'Косые мышцы. Локоть под плечом, бедро не провисает.' }
-      ]
-    }
-  },
-  5: { name: 'Грудь · Плечи', tip: 'Вторая толчковая сессия за неделю, акцент на грудь и плечи — твои приоритетные зоны. Больше объёма, медленные негативы 3 сек. Последние подходы доводи до отказа.',
-    blocks: {
-      'Утро · 20 мин': MORNING,
-      'День · до 30 мин': [
-        { t: 'Отжимания с ногами на возвышении: 4 × 12', h: 'Верх груди. Медленно опускайся (3 сек), мощно вверх.' },
-        { t: 'Pike push-ups: 4 × 10', h: 'Плечи. Таз вверх, макушка к полу.' },
-        { t: 'Широкие отжимания: 3 × максимум', h: 'Кисти шире плеч — акцент на ширину груди. Полная амплитуда.' },
-        { t: 'Отжимания «человек-паук»: 3 × 8 на сторону', h: 'На спуске подтягивай колено к локтю той же стороны. Грудь + кор одновременно.' },
-        { t: 'Обратные отжимания от стула: 3 × 15', h: 'Трицепс. Спиной к стулу, опускай таз глубоко, локти назад.' },
-        { t: 'Кор: велосипед 3 × 40 сек', h: 'Косые. Локоть к противоположному колену поочерёдно, темп быстрый.' }
-      ]
-    }
-  },
-  6: { name: 'Руки (бицепс · трицепс)', tip: 'Отдельный день на руки — раз это твой приоритет. Трицепс это две трети объёма руки, поэтому его больше. Плюс подтягивания добивают бицепс. Минимум отдыха, много суперсетов.',
-    blocks: {
-      'Утро · 20 мин': MORNING,
-      'День · до 30 мин': [
-        { t: 'Подтягивания / негативы: 4 × максимум (или 4 × 4 негатива)', h: 'Обратный хват (ладони к себе) сильнее грузит бицепс. Если чистых нет — медленные негативы.' },
-        { t: 'Обратные отжимания от стула: 4 × 15', h: 'Трицепс. Опускай таз глубоко, локти назад, не в стороны.' },
-        { t: 'Отжимания «алмазом»: 3 × максимум', h: 'Трицепс. Кисти ромбом, локти прижаты к телу.' },
-        { t: 'Тяга с полотенцем обратным хватом: 3 × 15', h: 'Бицепс. Тяни на себя ладонями вверх, локти у тела.' },
-        { t: 'Отжимания узким хватом с паузой 2 сек: 3 × максимум', h: 'Кисти под плечами, локти вдоль тела, пауза внизу. Добивка трицепса.' },
-        { t: 'Кор: подъём ног 3 × 15', h: 'Нижний пресс. Медленно опускай, поясница прижата.' }
-      ]
-    }
-  },
-  0: { name: 'Отдых · восстановление', tip: 'Полный выходной. Мышцы растут именно сейчас, а не на тренировке. Лёгкая ходьба, растяжка и вакуум — чтобы не рвать цепочку.',
-    blocks: {
-      'Утро · 20 мин': [
-        { t: 'Ходьба 30–40 мин или лёгкий бег', h: 'Спокойный темп, восстановительное кардио. Помогает жиросжиганию без нагрузки на мышцы.' },
-        VACUUM
-      ],
-      'Растяжка': [
-        { t: 'Растяжка всего тела: 15 мин', h: 'Грудь, плечи, спина, ноги. Каждое положение 30–60 сек, тянись на выдохе.' },
-        { t: 'Тестовый замер недели: отжимания максимум + вис на турнике на время', h: 'Запиши результат. Через неделю сравнишь — это твой честный прогресс, виднее чем зеркало.' }
-      ]
-    }
-  }
-};
 
 // ===== UTILS =====
 function todayStr() { return dateStr(new Date()); }
@@ -1142,52 +1032,48 @@ function parseDate(s) {
   const [y, m, d] = s.split('-').map(Number);
   return new Date(y, m - 1, d);
 }
+function addDays(ds, n) {
+  const d = parseDate(ds);
+  d.setDate(d.getDate() + n);
+  return dateStr(d);
+}
 function daysBetween(from, to) {
   return Math.round((parseDate(to) - parseDate(from)) / 86400000);
 }
 function formatShortDate(ds) {
   const d = parseDate(ds);
-  return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`;
+  return `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+function formatLongDate(ds) {
+  const d = parseDate(ds);
+  return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
 }
 function escapeHtml(s) {
   if (s == null) return '';
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-function round(n, d=0) {
+function round(n, d = 0) {
   const f = Math.pow(10, d);
   return Math.round(n * f) / f;
 }
+function fmtNum(n, d = 1) {
+  return String(round(n, d)).replace('.', ',');
+}
+function fmtSec(s) {
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+}
+function newId() { return 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); }
 
 // ===== FOOD =====
-function findFood(text) {
-  if (!text) return null;
-  text = text.toLowerCase().trim();
-  const all = getAllFoods();
-  // Сначала точное совпадение
-  for (const f of all) {
-    if (f.name.toLowerCase() === text) return f;
-    for (const m of (f.match || [])) {
-      if (m === text) return f;
-    }
-  }
-  // Потом подстрока
-  for (const f of all) {
-    for (const m of (f.match || [])) {
-      if (text.includes(m) || m.includes(text)) return f;
-    }
-  }
-  return null;
-}
-
 function calcItem(food, qty) {
-  // Для unit='г' или 'мл': qty это граммы/мл, кбжу за `per` единиц
-  // Для unit='шт', 'порция', 'ст.л.', 'ч.л.': qty это штуки/порции, кбжу за 1
-  let scale;
-  if (food.unit === 'г' || food.unit === 'мл') {
-    scale = qty / food.per;
-  } else {
-    scale = qty; // qty штук/порций × кбжу_за_единицу
-  }
+  const scale = (food.unit === 'г' || food.unit === 'мл') ? qty / food.per : qty;
   return {
     foodName: food.name,
     qty: qty,
@@ -1200,35 +1086,15 @@ function calcItem(food, qty) {
   };
 }
 
-function parseFreeText(text) {
-  const segments = text.split(/[,\n;]+/).map(s => s.trim()).filter(Boolean);
-  const results = [];
-  for (const seg of segments) {
-    // Ищем число с дробью
-    const numMatch = seg.match(/(\d+(?:[.,]\d+)?)/);
-    if (!numMatch) {
-      const food = findFood(seg);
-      if (food) {
-        // qty по умолчанию — 1 для штучных, 100 для граммовых
-        const qty = (food.unit === 'г' || food.unit === 'мл') ? 100 : 1;
-        results.push({ status: 'ok', item: calcItem(food, qty), rawText: seg });
-      } else {
-        results.push({ status: 'unknown', rawText: seg });
-      }
-      continue;
-    }
-    const qty = parseFloat(numMatch[1].replace(',', '.'));
-    const remaining = seg.replace(numMatch[0], '')
-      .replace(/(грамм(ов|а)?|гр\.?|г\.?|мл|шт(ук[аиов]?)?|порц[ийя]+|ст\.?\s*л\.?|ч\.?\s*л\.?|кусоч[ек]+|ломтик[аов]?|stuk|штуки)/gi, '')
-      .trim();
-    const food = findFood(remaining);
-    if (food) {
-      results.push({ status: 'ok', item: calcItem(food, qty), rawText: seg });
-    } else {
-      results.push({ status: 'unknown', rawText: seg, qty });
-    }
-  }
-  return results;
+function getAllFoods() {
+  return [...(state.customFoods || []).map(f => ({ ...f, custom: true })), ...FOODS];
+}
+
+function templateItems(t) {
+  return t.items.map(it => {
+    const f = FOODS.find(ff => ff.name === it.foodName);
+    return f ? calcItem(f, it.qty) : null;
+  }).filter(Boolean);
 }
 
 // ===== STORAGE =====
@@ -1256,56 +1122,161 @@ function saveState() {
   } catch (e) {}
 }
 
-function getAllFoods() {
-  // Кастомные продукты идут в начало для удобства
-  return [...(state.customFoods || []).map(f => ({...f, custom: true})), ...FOODS];
+// Переход на спринт: новые цели и даты, история не трогается
+function migrate() {
+  if (state.config.programId === PROGRAM_ID) return;
+  Object.assign(state.config, SPRINT_DEFAULTS, { programId: PROGRAM_ID });
+  const sm = state.habits.smoking || (state.habits.smoking = []);
+  if (!sm.some(e => e.date === '2026-10-31')) sm.push({ date: '2026-10-31', count: 1 });
+  saveState();
 }
 
-// ===== HELPERS =====
+// ===== LOG HELPERS =====
 function getLog(date) {
-  if (!state.logs[date]) {
-    state.logs[date] = { exercises: {}, weight: null, pullups: null, notes: '', meals: [], water: 0, steps: null, swim: null, cardio: null };
-  }
-  if (!state.logs[date].meals) state.logs[date].meals = [];
-  if (state.logs[date].water == null) state.logs[date].water = 0;
-  if (state.logs[date].steps === undefined) state.logs[date].steps = null;
-  if (state.logs[date].swim === undefined) state.logs[date].swim = null;
-  if (state.logs[date].cardio === undefined) state.logs[date].cardio = null;
-  return state.logs[date];
+  if (!state.logs[date]) state.logs[date] = {};
+  const l = state.logs[date];
+  if (!l.exercises) l.exercises = {};
+  if (!l.sets) l.sets = {};
+  if (!l.variants) l.variants = {};
+  if (!l.meals) l.meals = [];
+  if (l.water == null) l.water = 0;
+  if (l.steps === undefined) l.steps = null;
+  if (l.swim === undefined) l.swim = null;
+  if (l.weight === undefined) l.weight = null;
+  if (l.waist === undefined) l.waist = null;
+  if (l.notes === undefined) l.notes = '';
+  return l;
 }
 
-function getLastWeight() {
-  const dates = Object.keys(state.logs).sort().reverse();
+function getLastWeight(upTo) {
+  const dates = Object.keys(state.logs).filter(d => !upTo || d <= upTo).sort().reverse();
   for (const d of dates) {
     if (state.logs[d].weight != null) return state.logs[d].weight;
   }
-  return state.config.startWeight;
+  return null;
 }
 
-function getMaxPullups() {
-  let max = 0;
-  for (const d in state.logs) {
-    const v = state.logs[d].pullups;
-    if (v != null && v > max) max = v;
+function weightAvg(ds) {
+  const vals = [];
+  for (let i = 0; i < 7; i++) {
+    const l = state.logs[addDays(ds, -i)];
+    if (l && l.weight != null) vals.push(l.weight);
   }
-  return max;
+  if (!vals.length) return { avg: null, count: 0 };
+  return { avg: vals.reduce((a, b) => a + b, 0) / vals.length, count: vals.length };
 }
 
-function getDayCompletion(date) {
-  const log = state.logs[date];
-  if (!log) return { done: 0, total: 0, pct: 0 };
-  const total = Object.keys(log.exercises).length;
-  const done = Object.values(log.exercises).filter(v => v).length;
-  return { done, total, pct: total === 0 ? 0 : done / total };
+function waistEntries(upTo) {
+  return Object.keys(state.logs).filter(d => (!upTo || d <= upTo) && state.logs[d].waist != null)
+    .sort().map(d => ({ date: d, v: state.logs[d].waist }));
 }
 
-function getTotalExercisesForDay(date) {
-  const d = parseDate(date).getDay();
-  let total = 0;
-  for (const block in WORKOUTS[d].blocks) total += WORKOUTS[d].blocks[block].length;
-  return total;
+// ===== ПРОГРАММА =====
+function isSprintDate(ds) { return ds >= state.config.startDate; }
+
+function mkItem(blockId, exId, n) {
+  return { key: blockId + ':' + exId, exId, n, ex: EX[exId] };
 }
 
+function getPlan(ds) {
+  if (!isSprintDate(ds)) return null;
+  const dow = parseDate(ds).getDay();
+  if (dow === 0) return { rest: true, name: 'Отдых', focus: 'восстановление', blocks: [] };
+  const base = [1, 3, 5].includes(dow) ? DAY_A : DAY_B;
+  const week1 = ds < HARD_FROM;
+  const blocks = base.blocks.map(b => ({ ...b, items: b.items.map(([id, n]) => mkItem(b.id, id, n)) }));
+  if (dow === 1 || dow === 4) {
+    blocks.push({ ...LEGS, items: LEGS.items.map(([id, n]) => mkItem('legs', id, week1 ? 2 : n)) });
+  }
+  return { ...base, blocks };
+}
+
+// Последняя тренировка этого упражнения до даты (только выполненные подходы)
+function lastSession(exId, beforeDs) {
+  const dates = Object.keys(state.logs).filter(d => d < beforeDs).sort().reverse();
+  for (const d of dates) {
+    const sets = state.logs[d].sets || {};
+    for (const k in sets) {
+      if (k.split(':')[1] !== exId) continue;
+      const done = (sets[k] || []).filter(s => s.d);
+      if (done.length) return { date: d, reps: done.map(s => s.r), variant: (state.logs[d].variants || {})[exId] || '' };
+    }
+  }
+  return null;
+}
+
+function firstSession(exId) {
+  const dates = Object.keys(state.logs).filter(d => d >= state.config.startDate).sort();
+  for (const d of dates) {
+    const sets = state.logs[d].sets || {};
+    for (const k in sets) {
+      if (k.split(':')[1] !== exId) continue;
+      const done = (sets[k] || []).filter(s => s.d);
+      if (done.length) return { date: d, reps: done.map(s => s.r), variant: (state.logs[d].variants || {})[exId] || '' };
+    }
+  }
+  return null;
+}
+
+// Подходы на день. Повторы заранее заполнены прошлым результатом.
+function getSets(ds, item) {
+  const log = getLog(ds);
+  let arr = log.sets[item.key];
+  if (!arr || arr.length !== item.n) {
+    const prev = lastSession(item.exId, ds);
+    const def = item.ex.def || parseInt(item.ex.reps, 10) || 10;
+    const fresh = [];
+    for (let i = 0; i < item.n; i++) {
+      const old = arr && arr[i];
+      if (old) { fresh.push(old); continue; }
+      const r = prev ? (prev.reps[i] != null ? prev.reps[i] : prev.reps[prev.reps.length - 1]) : def;
+      fresh.push({ r: r, d: false });
+    }
+    arr = fresh;
+    log.sets[item.key] = arr;
+  }
+  return arr;
+}
+
+function peekSetsDone(ds, item) {
+  const l = state.logs[ds];
+  const arr = l && l.sets && l.sets[item.key];
+  return arr ? arr.filter(s => s.d).length : 0;
+}
+
+function blockProgress(ds, b) {
+  let done = 0, total = 0;
+  for (const it of b.items) { total += it.n; done += Math.min(it.n, peekSetsDone(ds, it)); }
+  return { done, total };
+}
+
+function dayProgress(ds) {
+  const plan = getPlan(ds);
+  if (!plan) {
+    const l = state.logs[ds];
+    const vals = l && l.exercises ? Object.values(l.exercises) : [];
+    const total = vals.length, done = vals.filter(Boolean).length;
+    return { done, total, pct: total ? done / total : 0, rest: false };
+  }
+  if (plan.rest) return { done: 0, total: 0, pct: 0, rest: true };
+  let done = 0, total = 0;
+  for (const b of plan.blocks) {
+    if (b.optional) continue;
+    const p = blockProgress(ds, b);
+    done += p.done; total += p.total;
+  }
+  return { done, total, pct: total ? done / total : 0, rest: false };
+}
+
+function doneSetsCount(ds) {
+  const l = state.logs[ds];
+  if (!l || !l.sets) return 0;
+  let n = 0;
+  for (const k in l.sets) n += (l.sets[k] || []).filter(s => s.d).length;
+  return n;
+}
+
+// ===== ПИТАНИЕ И ЭНЕРГИЯ =====
 function getMealTotal(meal) {
   return (meal.items || []).reduce((acc, item) => ({
     kcal: acc.kcal + (item.kcal || 0),
@@ -1321,349 +1292,599 @@ function getDayMacros(date) {
   if (!log || !log.meals) return { kcal: 0, p: 0, f: 0, c: 0, fib: 0 };
   return log.meals.reduce((acc, meal) => {
     const t = getMealTotal(meal);
-    return {
-      kcal: acc.kcal + t.kcal,
-      p: acc.p + t.p,
-      f: acc.f + t.f,
-      c: acc.c + t.c,
-      fib: acc.fib + t.fib
-    };
+    return { kcal: acc.kcal + t.kcal, p: acc.p + t.p, f: acc.f + t.f, c: acc.c + t.c, fib: acc.fib + t.fib };
   }, { kcal: 0, p: 0, f: 0, c: 0, fib: 0 });
 }
 
-// Примерные калории за блок тренировки (если выполнен полностью).
-const BLOCK_KCAL = {
-  'Утро · 20 мин': 180,             // бег/скакалка + подтягивания + вакуум
-  'День · до 30 мин': 220,          // силовой блок со своим весом
-  'Растяжка': 40
-};
+// Оценка расхода: обмен (Миффлин) × 1,2 + шаги сверх 4000 + бассейн + силовая
+function getExpenditure(ds) {
+  const c = state.config;
+  const log = state.logs[ds] || {};
+  const w = weightAvg(ds).avg || getLastWeight(ds) || c.startWeight;
+  const bmr = 10 * w + 6.25 * c.height - 5 * c.age + 5;
+  const base = Math.round(bmr * 1.2);
+  const steps = Math.round(Math.max(0, (log.steps || 0) - 4000) * w * 0.0005);
+  const swim = Math.round((log.swim || 0) * 0.2);
+  const train = Math.round(doneSetsCount(ds) * 6);
+  return { base, steps, swim, train, total: base + steps + swim + train };
+}
 
-function getBurnedCalories(date) {
-  const dow = parseDate(date).getDay();
-  const workout = WORKOUTS[dow];
-  if (!workout) return 0;
-  const log = state.logs[date];
-  if (!log || !log.exercises) return 0;
-  let total = 0;
-  let exerciseIdx = 0;
-  for (const [blockName, exs] of Object.entries(workout.blocks)) {
-    const blockTotal = exs.length;
-    let blockDone = 0;
-    for (const ex of exs) {
-      const id = `ex_${exerciseIdx++}`;
-      if (log.exercises[id]) blockDone++;
-    }
-    const blockKcal = BLOCK_KCAL[blockName] != null ? BLOCK_KCAL[blockName] : 100;
-    total += blockKcal * (blockTotal === 0 ? 0 : blockDone / blockTotal);
+// ===== ТАЙМЕР ОТДЫХА / ЗВУК / ЭКРАН =====
+let rest = null;
+let restInt = null;
+let audioCtx = null;
+let wakeLock = null;
+
+function ensureAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+
+function beep() {
+  try {
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    if (!audioCtx) return;
+    [0, 0.28].forEach(t => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.frequency.value = 880;
+      o.connect(g); g.connect(audioCtx.destination);
+      const st = audioCtx.currentTime + t;
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.exponentialRampToValueAtTime(0.35, st + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.2);
+      o.start(st); o.stop(st + 0.22);
+    });
+  } catch (e) {}
+}
+
+function startRest(sec) {
+  ensureAudio();
+  rest = { end: Date.now() + sec * 1000, total: sec, finished: false };
+  if (!restInt) restInt = setInterval(tickRest, 250);
+}
+
+function restLeft() {
+  return rest ? Math.max(0, Math.ceil((rest.end - Date.now()) / 1000)) : 0;
+}
+
+function tickRest() {
+  if (!rest) { clearInterval(restInt); restInt = null; return; }
+  const left = restLeft();
+  const t = document.getElementById('rest-time');
+  const bar = document.getElementById('rest-bar');
+  if (t && !rest.finished) t.textContent = fmtSec(left);
+  if (bar) bar.style.width = (left / rest.total * 100) + '%';
+  if (left === 0 && !rest.finished) {
+    rest.finished = true;
+    beep();
+    const card = document.getElementById('rest-card');
+    if (card) card.classList.add('finished', 'flash');
+    if (t) t.textContent = 'Пора';
+    setTimeout(() => {
+      if (rest && rest.finished) { rest = null; if (state.ui.wo) render(); }
+    }, 4000);
   }
-  return Math.round(total);
 }
 
-// Калории от шагов и плавания (идут в дефицит). Зависит от веса тела.
-function getActivityBurn(date) {
-  const log = state.logs[date];
-  if (!log) return { steps: 0, swim: 0, cardio: 0, total: 0 };
-  const w = getLastWeight() || 76;
-  const steps = log.steps || 0;
-  const swim = log.swim || 0;
-  const cardio = log.cardio || 0;                    // минуты бега/скакалки
-  const stepsKcal = Math.round(steps * w * 0.0005);  // ~380 ккал на 10 000 шагов при 76 кг
-  const swimKcal = Math.round(swim * 0.30);          // ~300 ккал на 1 км вольным стилем
-  const cardioKcal = Math.round(cardio * w * 0.135); // ~10 ккал/мин при 76 кг (бег/скакалка)
-  return { steps: stepsKcal, swim: swimKcal, cardio: cardioKcal, total: stepsKcal + swimKcal + cardioKcal };
+window.skipRest = function () { rest = null; render(); };
+
+async function requestWake() {
+  try {
+    if ('wakeLock' in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch (e) {}
+}
+function releaseWake() {
+  try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state.ui.wo) requestWake();
+});
+
+// ===== TOAST / SHEET =====
+function toast(msg) {
+  const old = document.getElementById('toast');
+  if (old) old.remove();
+  const d = document.createElement('div');
+  d.id = 'toast';
+  d.className = 'toast';
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => { if (d.parentNode) d.remove(); }, 2600);
 }
 
-// Полный расход за день: тренировка + шаги + плавание
-function getTotalBurn(date) {
-  return getBurnedCalories(date) + getActivityBurn(date).total;
-}
+function openSheet(sheet) { state.ui.sheet = sheet; renderModal(); }
+window.closeSheet = function () { state.ui.sheet = null; renderModal(); };
+function confirmSheet(title, text, actions) { openSheet({ type: 'confirm', title, text, actions }); }
+window.sheetAction = function (i) {
+  const sh = state.ui.sheet;
+  const a = sh && sh.actions ? sh.actions[i] : null;
+  state.ui.sheet = null;
+  renderModal();
+  if (a && a.fn) a.fn();
+};
+window.sheetData = function (k, v) { if (state.ui.sheet) state.ui.sheet.data[k] = v; };
 
 // ===== RENDER =====
 function render() {
+  const app = document.getElementById('app');
+  if (state.ui.wo) {
+    const html = renderWorkoutMode();
+    if (state.ui.wo) {
+      app.innerHTML = html;
+      renderModal();
+      return;
+    }
+  }
   const today = todayStr();
-  const selected = state.ui.selectedDate || today;
-  const dayNum = Math.max(1, daysBetween(state.config.startDate, today) + 1);
-
-  document.getElementById('app').innerHTML = `
-    <div class="header">
-      <div class="header-eyebrow">30-дневный протокол</div>
-      <h1 class="header-title">Трансформация</h1>
-      <div class="header-sub">День ${dayNum} из ${state.config.targetDays} · старт ${formatShortDate(state.config.startDate)} · 178 см</div>
-    </div>
-
+  const sel = state.ui.selectedDate || today;
+  const tab = state.ui.tab;
+  app.innerHTML = `
+    ${renderHeader()}
     <div class="tabbar">
-      <button class="tab ${state.ui.tab === 'workout' ? 'active' : ''}" onclick="switchTab('workout')">Тренировки</button>
-      <button class="tab ${state.ui.tab === 'nutrition' ? 'active' : ''}" onclick="switchTab('nutrition')">Питание</button>
-      <button class="tab ${state.ui.tab === 'habits' ? 'active' : ''}" onclick="switchTab('habits')">Привычки</button>
+      <button class="tab ${tab === 'today' ? 'active' : ''}" onclick="switchTab('today')">Сегодня</button>
+      <button class="tab ${tab === 'nutrition' ? 'active' : ''}" onclick="switchTab('nutrition')">Питание</button>
+      <button class="tab ${tab === 'progress' ? 'active' : ''}" onclick="switchTab('progress')">Прогресс</button>
+      <button class="tab ${tab === 'habits' ? 'active' : ''}" onclick="switchTab('habits')">Привычки</button>
     </div>
-
     <div id="page">
-      ${state.ui.tab === 'workout' ? renderWorkout(selected) : ''}
-      ${state.ui.tab === 'nutrition' ? renderNutrition(selected) : ''}
-      ${state.ui.tab === 'habits' ? renderHabits() : ''}
+      ${tab === 'today' ? renderToday(sel) : ''}
+      ${tab === 'nutrition' ? renderNutrition(sel) : ''}
+      ${tab === 'progress' ? renderProgress() : ''}
+      ${tab === 'habits' ? renderHabits() : ''}
     </div>
-
     <div class="bottom-zone">
       <button class="btn btn-secondary btn-sm" onclick="exportData()">Экспорт JSON</button>
       <button class="btn btn-secondary btn-sm" onclick="importData()">Импорт JSON</button>
       <button class="btn btn-danger btn-sm" onclick="resetAll()">Сбросить</button>
     </div>
-    <div style="text-align:center; margin-top:10px; font-size:12px; color:var(--text-dim);">
+    <div style="text-align:center; margin-top:10px; font-size:12px; color:var(--text-3);">
       версия ${APP_VERSION} ·
-      <button onclick="checkForUpdate(true)" style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;padding:0;text-decoration:underline;">Проверить обновление</button>
+      <button onclick="checkForUpdate(true)" style="background:none;border:none;color:var(--blue);font-size:12px;cursor:pointer;padding:0;text-decoration:underline;">Проверить обновление</button>
     </div>
   `;
-
   renderModal();
+}
+
+function renderHeader() {
+  const c = state.config;
+  const today = todayStr();
+  const n = daysBetween(c.startDate, today) + 1;
+  const end = addDays(c.startDate, c.targetDays - 1);
+  let sub;
+  if (n < 1) sub = `Старт ${formatShortDate(c.startDate)} · ${c.height} см`;
+  else if (n > c.targetDays) sub = `Спринт завершён · ${c.targetDays} дней · ${c.height} см`;
+  else sub = `День ${n} из ${c.targetDays} · старт ${formatShortDate(c.startDate)} · ${c.height} см`;
+  return `
+    <div class="header">
+      <div class="header-eyebrow">Спринт до ${formatLongDate(end)}</div>
+      <h1 class="header-title">Трансформация</h1>
+      <div class="header-sub">${sub}</div>
+    </div>`;
 }
 
 function renderDayStrip(selected) {
   const today = todayStr();
   const out = [];
   for (let i = -3; i <= 3; i++) {
-    const d = new Date();
-    d.setDate(d.getDate() + i);
-    const ds = dateStr(d);
-    const dayD = d.getDay();
+    const ds = addDays(today, i);
+    const d = parseDate(ds);
     const isToday = ds === today;
     const isSel = ds === selected;
-    const compl = getDayCompletion(ds);
-    const hasProgress = compl.done > 0;
+    const l = state.logs[ds];
+    const has = doneSetsCount(ds) > 0 || (l && l.meals && l.meals.length > 0);
     out.push(`
       <button class="day-pill ${isSel ? 'active' : ''}" onclick="selectDate('${ds}')">
-        ${DAY_NAMES_SHORT[dayD]} ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}${isToday ? ' · сегодня' : ''}${hasProgress ? '<span class="dot"></span>' : ''}
-      </button>
-    `);
+        ${DAY_NAMES_SHORT[d.getDay()]} ${formatShortDate(ds)}${isToday ? ' · сегодня' : ''}${has ? '<span class="dot"></span>' : ''}
+      </button>`);
   }
   return `<div class="day-strip">${out.join('')}</div>`;
 }
 
-function renderWorkout(selected) {
-  const today = todayStr();
-  const dayNum = Math.max(1, daysBetween(state.config.startDate, today) + 1);
-  const daysLeft = Math.max(0, state.config.targetDays - dayNum + 1);
-  const currentWeight = getLastWeight();
-  const weightDelta = currentWeight - state.config.startWeight;
-  const maxPullups = getMaxPullups();
-
-  const dow = parseDate(selected).getDay();
-  const workout = WORKOUTS[dow];
-  const log = getLog(selected);
-  const compl = getDayCompletion(selected);
-  const total = getTotalExercisesForDay(selected);
-
-  const calCells = [];
-  const startD = parseDate(state.config.startDate);
-  const todayD = parseDate(today);
-  for (let i = 0; i < state.config.targetDays; i++) {
-    const d = new Date(startD);
-    d.setDate(d.getDate() + i);
-    const ds = dateStr(d);
-    const c = getDayCompletion(ds);
-    const isToday = ds === today;
-    const isFuture = d > todayD;
-    let cls = 'cal-cell';
-    if (isFuture) cls += ' future';
-    if (c.pct >= 0.7) cls += ' done';
-    else if (c.pct > 0) cls += ' partial';
-    if (isToday) cls += ' today';
-    calCells.push(`<div class="${cls}" onclick="selectDate('${ds}')">${i + 1}</div>`);
-  }
-
-  let daysCompleted = 0;
-  for (let i = 0; i < dayNum; i++) {
-    const d = new Date(startD);
-    d.setDate(d.getDate() + i);
-    if (getDayCompletion(dateStr(d)).pct >= 0.7) daysCompleted++;
-  }
-  const progressPct = Math.round((daysCompleted / state.config.targetDays) * 100);
-
-  let exerciseIdx = 0;
-  const blocksHtml = Object.entries(workout.blocks).map(([blockName, exs]) => `
-    <div class="block">
-      <div class="block-title">${blockName}</div>
-      ${exs.map(ex => {
-        const id = `ex_${exerciseIdx++}`;
-        const done = !!log.exercises[id];
-        const text = typeof ex === 'string' ? ex : ex.t;
-        const hint = typeof ex === 'string' ? '' : (ex.h || '');
-        return `
-          <div class="exercise ${done ? 'done' : ''}" onclick="toggleExercise('${selected}', '${id}')">
-            <div class="checkbox"></div>
-            <div class="exercise-text">
-              <div>${escapeHtml(text)}</div>
-              ${hint ? `<div class="exercise-hint">${escapeHtml(hint)}</div>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `).join('');
-
+// ----- СЕГОДНЯ -----
+function renderStats(sel) {
+  const c = state.config;
+  const n = daysBetween(c.startDate, sel) + 1;
+  const inSprint = n >= 1 && n <= c.targetDays;
+  const wa = weightAvg(sel);
+  const last = getLastWeight(sel);
+  const wv = wa.count >= 3 ? wa.avg : (last != null ? last : c.startWeight);
+  const wLabel = wa.count >= 3 ? 'ср. 7 дней' : (last != null ? 'последний' : 'старт');
+  const wd = wv - c.startWeight;
+  const waist = waistEntries(sel);
+  const wLast = waist.length ? waist[waist.length - 1] : null;
+  const wDelta = waist.length > 1 ? wLast.v - waist[0].v : null;
   return `
-    <div class="stats">
+    <div class="stats" id="stats">
       <div class="stat">
         <div class="stat-label">День</div>
-        <div class="stat-value">${dayNum}<span class="stat-unit">/${state.config.targetDays}</span></div>
-        <div class="stat-delta">${daysLeft > 0 ? daysLeft + ' до финиша' : 'финиш'}</div>
+        <div class="stat-value">${inSprint ? n : '—'}<span class="stat-unit">/${c.targetDays}</span></div>
+        <div class="stat-delta">${inSprint ? (c.targetDays - n) + ' до финиша' : (n < 1 ? 'до старта' : 'финиш')}</div>
       </div>
       <div class="stat">
         <div class="stat-label">Вес</div>
-        <div class="stat-value"><span id="stat-weight-val">${currentWeight}</span><span class="stat-unit">кг</span></div>
-        <div id="stat-weight-delta" class="stat-delta ${weightDelta < 0 ? 'pos' : weightDelta > 0 ? 'neg' : ''}">${weightDelta === 0 ? '—' : (weightDelta > 0 ? '+' : '') + weightDelta.toFixed(1) + ' кг'}</div>
+        <div class="stat-value">${fmtNum(wv)}<span class="stat-unit">кг</span></div>
+        <div class="stat-delta ${wd < -0.05 ? 'pos' : wd > 0.05 ? 'neg' : ''}">${Math.abs(wd) < 0.05 ? wLabel : (wd > 0 ? '+' : '−') + fmtNum(Math.abs(wd)) + ' · ' + wLabel}</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Турник</div>
-        <div class="stat-value"><span id="stat-pullups-val">${maxPullups}</span><span class="stat-unit">макс</span></div>
-        <div class="stat-delta">цель: ${state.config.targetPullups}</div>
+        <div class="stat-label">Талия</div>
+        <div class="stat-value">${wLast ? fmtNum(wLast.v) : '—'}<span class="stat-unit">${wLast ? 'см' : ''}</span></div>
+        <div class="stat-delta ${wDelta != null && wDelta < 0 ? 'pos' : ''}">${wDelta != null ? (wDelta > 0 ? '+' : '−') + fmtNum(Math.abs(wDelta)) + ' см' : (wLast ? 'первый замер' : 'по субботам')}</div>
       </div>
-    </div>
+    </div>`;
+}
 
+function phaseTip(ds) {
+  if (ds < HARD_FROM) {
+    return `<div class="tip" style="margin:12px 0 0"><span class="tip-label">Неделя 1 · втягиваемся</span>Во всех подходах оставляй 2–3 повтора в запасе. С 7.11 последний подход каждого упражнения — до отказа.</div>`;
+  }
+  return `<div class="tip" style="margin:12px 0 0"><span class="tip-label">Режим</span>Последний подход каждого упражнения — до отказа или за 1 повтор до него. Подтягивания в день A — всегда 2–3 в запасе.</div>`;
+}
+
+function renderBlockCard(ds, plan, b, first) {
+  const prog = blockProgress(ds, b);
+  const rows = b.items.map((it, i) => {
+    const done = Math.min(it.n, peekSetsDone(ds, it));
+    let cls = '', inner = '';
+    if (done >= it.n) { cls = 'done'; inner = '✓'; }
+    else if (done > 0) { cls = 'partial'; inner = `${done}/${it.n}`; }
+    return `
+      <div class="ex-row ${cls === 'done' ? 'done' : ''}" onclick="startWorkout('${ds}','${b.id}',${i})">
+        <div class="ex-status ${cls}">${inner}</div>
+        <div class="ex-name">${escapeHtml(it.ex.name)}</div>
+        <div class="ex-sets">${it.n} × ${escapeHtml(it.ex.reps)}</div>
+      </div>`;
+  }).join('');
+  const allDone = prog.done >= prog.total;
+  const label = prog.done === 0 ? 'Начать' : (allDone ? 'Готово ✓' : `Продолжить · ${prog.done} из ${prog.total} подходов`);
+  const btnCls = (allDone || b.optional) ? 'btn btn-secondary btn-full' : 'btn btn-full';
+  let sub = '';
+  if (first) sub = `${plan.name} · ${plan.focus}`;
+  else if (b.optional) sub = 'Можно пропустить — не главное для верха тела';
+  return `
     <div class="card">
-      <div class="prog-row">
-        <span>Прогресс протокола</span>
-        <strong>${daysCompleted} / ${state.config.targetDays} · ${progressPct}%</strong>
+      <div class="card-head" style="margin-bottom:2px">
+        <div class="card-title">${escapeHtml(b.title)}</div>
+        <div class="card-meta">${escapeHtml(b.time)}</div>
       </div>
-      <div class="prog-bar"><div class="prog-fill green" style="width:${progressPct}%"></div></div>
-    </div>
+      ${sub ? `<div class="card-sub" style="margin-bottom:6px">${escapeHtml(sub)}</div>` : '<div style="height:6px"></div>'}
+      ${rows}
+      ${first ? phaseTip(ds) : ''}
+      <button class="${btnCls}" style="margin-top:12px" onclick="startWorkout('${ds}','${b.id}',null)">${label}</button>
+    </div>`;
+}
 
-    ${renderDayStrip(selected)}
-
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">${workout.name}</div>
-          <div class="card-sub">${DAY_NAMES_FULL[dow]} · ${formatShortDate(selected)}</div>
-        </div>
-        <div class="card-meta">${compl.done}/${total}</div>
-      </div>
-      ${workout.tip ? `<div class="tip"><span class="tip-label">Фокус дня</span>${escapeHtml(workout.tip)}</div>` : ''}
-      ${blocksHtml}
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">Замеры</div>
-        <div class="card-meta">${formatShortDate(selected)}</div>
-      </div>
-      <div class="field-grid-2">
-        <div class="field">
-          <label class="field-label">Вес, кг</label>
-          <input type="number" step="0.1" inputmode="decimal" class="input" placeholder="—"
-            value="${log.weight ?? ''}"
-            onchange="updateField('${selected}', 'weight', this.value, 'float')">
-        </div>
-        <div class="field">
-          <label class="field-label">Подтягиваний (макс)</label>
-          <input type="number" inputmode="numeric" class="input" placeholder="—"
-            value="${log.pullups ?? ''}"
-            onchange="updateField('${selected}', 'pullups', this.value, 'int')">
-        </div>
-      </div>
-      <div class="field">
-        <label class="field-label">Заметки</label>
-        <textarea class="notes" placeholder="Самочувствие, энергия, что пошло, что нет..."
-          onchange="updateField('${selected}', 'notes', this.value, 'str')">${escapeHtml(log.notes || '')}</textarea>
-      </div>
-    </div>
-
-    ${renderActivityCard(selected)}
-
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">Календарь</div>
-        <div class="card-meta">30 дней</div>
-      </div>
-      <div class="cal">${calCells.join('')}</div>
-      <div class="legend">
-        <span><span class="legend-dot" style="background:var(--green)"></span>готово</span>
-        <span><span class="legend-dot" style="background:rgba(52, 199, 89, 0.2)"></span>частично</span>
-        <span><span class="legend-dot" style="background:transparent; outline: 2px solid var(--text); outline-offset:-2px"></span>сегодня</span>
-      </div>
-    </div>
+function renderToday(sel) {
+  let planHtml = '';
+  if (!isSprintDate(sel)) {
+    const l = state.logs[sel];
+    const cnt = l && l.exercises ? Object.values(l.exercises).filter(Boolean).length : 0;
+    planHtml = `
+      <div class="card">
+        <div class="card-title">До спринта</div>
+        <div class="card-sub">Прошлая программа${cnt ? ` · отмечено упражнений: ${cnt}` : ''}. Записи сохранены, спринт начинается ${formatShortDate(state.config.startDate)}.</div>
+      </div>`;
+  } else {
+    const plan = getPlan(sel);
+    if (plan.rest) {
+      planHtml = `
+        <div class="card">
+          <div class="card-head"><div class="card-title">Воскресенье · отдых</div><div class="card-meta">без силовых</div></div>
+          <div class="tip" style="margin-bottom:0"><span class="tip-label">План</span>Бассейн 1 км спокойно, шаги как обычно. Мышцы растут именно сейчас. Итог недели — во вкладке «Прогресс».</div>
+        </div>`;
+    } else {
+      planHtml = plan.blocks.map((b, i) => renderBlockCard(sel, plan, b, i === 0)).join('');
+    }
+  }
+  return `
+    ${renderDayStrip(sel)}
+    ${renderStats(sel)}
+    ${planHtml}
+    ${renderActivityCard(sel)}
+    ${renderMeasureCard(sel)}
   `;
 }
 
-function renderActivityCard(selected) {
-  const log = getLog(selected);
-  const t = state.config;
+function renderActivityCard(sel) {
+  const log = getLog(sel);
+  const c = state.config;
   const steps = log.steps || 0;
   const swim = log.swim || 0;
-  const cardio = log.cardio || 0;
-  const burned = getBurnedCalories(selected);
-  const actBurn = getActivityBurn(selected);
-  const stepsPct = Math.min(100, Math.round((steps / t.targetSteps) * 100));
-
+  const plan = isSprintDate(sel) ? getPlan(sel) : null;
+  const swimT = plan && plan.rest ? 1000 : c.targetSwim;
+  const m = getDayMacros(sel);
+  const pLeft = Math.max(0, Math.round(c.targetProtein - m.p));
+  const kLeft = Math.round(c.targetKcal - m.kcal);
+  const stepsPct = Math.min(100, Math.round(steps / c.targetSteps * 100));
+  const swimPct = Math.min(100, Math.round(swim / swimT * 100));
+  const pPct = Math.min(100, Math.round(m.p / c.targetProtein * 100));
   return `
     <div class="card">
       <div class="card-head">
         <div class="card-title">Активность</div>
-        <div class="card-meta">${formatShortDate(selected)}</div>
+        <div class="card-meta">${formatShortDate(sel)}</div>
       </div>
-
       <div class="act-row">
         <div class="act-row-head">
           <div class="act-label">Шаги</div>
-          <div class="act-value">${steps.toLocaleString('ru-RU')} <span class="target">/ ${t.targetSteps.toLocaleString('ru-RU')}</span></div>
+          <div class="act-value">${steps.toLocaleString('ru-RU')} <span class="target">/ ${c.targetSteps.toLocaleString('ru-RU')}</span></div>
         </div>
         <div class="act-bar"><div class="act-bar-fill" style="width:${stepsPct}%; background:var(--blue)"></div></div>
         <div class="act-controls">
-          <input type="number" inputmode="numeric" class="act-input-inline" placeholder="шаги"
-            value="${steps || ''}" onchange="setSteps('${selected}', this.value)">
-          <button class="act-btn" onclick="addSteps('${selected}', 1000)">+1000</button>
-          <button class="act-btn" onclick="addSteps('${selected}', 5000)">+5000</button>
-          <button class="act-btn danger" onclick="resetSteps('${selected}')">↺</button>
+          <input type="number" inputmode="numeric" class="act-input-inline" placeholder="шаги" value="${steps || ''}" onchange="setNum('${sel}','steps',this.value)">
+          <button class="act-btn" onclick="addNum('${sel}','steps',1000)">+1000</button>
+          <button class="act-btn" onclick="addNum('${sel}','steps',5000)">+5000</button>
+          <button class="act-btn danger" onclick="setNum('${sel}','steps','')" aria-label="Сбросить шаги">↺</button>
         </div>
       </div>
-
       <div class="act-row">
         <div class="act-row-head">
           <div class="act-label">Бассейн</div>
-          <div class="act-value">${swim ? swim.toLocaleString('ru-RU') + ' м' : '<span style="color:var(--text-3); font-weight:400">опционально</span>'}</div>
+          <div class="act-value">${swim.toLocaleString('ru-RU')} <span class="target">/ ${swimT.toLocaleString('ru-RU')} м</span></div>
         </div>
+        <div class="act-bar"><div class="act-bar-fill" style="width:${swimPct}%; background:var(--blue)"></div></div>
         <div class="act-controls">
-          <input type="number" inputmode="numeric" class="act-input-inline" placeholder="метры"
-            value="${swim || ''}" onchange="setSwim('${selected}', this.value)">
-          <button class="act-btn" onclick="addSwim('${selected}', 500)">+ 500 м</button>
-          <button class="act-btn" onclick="addSwim('${selected}', 1000)">+ 1 км</button>
-          <button class="act-btn danger" onclick="resetSwim('${selected}')">↺</button>
+          <input type="number" inputmode="numeric" class="act-input-inline" placeholder="метры" value="${swim || ''}" onchange="setNum('${sel}','swim',this.value)">
+          <button class="act-btn" onclick="addNum('${sel}','swim',500)">+500 м</button>
+          <button class="act-btn" onclick="addNum('${sel}','swim',1500)">+1,5 км</button>
+          <button class="act-btn danger" onclick="setNum('${sel}','swim','')" aria-label="Сбросить бассейн">↺</button>
         </div>
       </div>
-
-      <div class="act-row">
+      <div class="act-row" style="cursor:pointer" onclick="switchTab('nutrition')">
         <div class="act-row-head">
-          <div class="act-label">Бег / скакалка</div>
-          <div class="act-value">${cardio ? cardio + ' мин' : '<span style="color:var(--text-3); font-weight:400">опционально</span>'}</div>
+          <div class="act-label">Осталось съесть</div>
+          <div class="act-value">${pLeft} г белка <span class="target">· ${kLeft >= 0 ? kLeft + ' ккал' : 'перебор ' + (-kLeft) + ' ккал'}</span></div>
         </div>
-        <div class="act-controls">
-          <input type="number" inputmode="numeric" class="act-input-inline" placeholder="минуты"
-            value="${cardio || ''}" onchange="setCardio('${selected}', this.value)">
-          <button class="act-btn" onclick="addCardio('${selected}', 10)">+ 10 мин</button>
-          <button class="act-btn" onclick="addCardio('${selected}', 20)">+ 20 мин</button>
-          <button class="act-btn danger" onclick="resetCardio('${selected}')">↺</button>
-        </div>
+        <div class="act-bar" style="margin-bottom:0"><div class="act-bar-fill" style="width:${pPct}%; background:var(--blue)"></div></div>
       </div>
+    </div>`;
+}
 
-      <div class="act-burn">
-        <div>
-          <div class="act-burn-label">Сожжено за день</div>
-          <div class="card-sub" style="margin-top:2px; font-size:11px">трен. ${burned} · шаги ${actBurn.steps} · бег/скак. ${actBurn.cardio} · бассейн ${actBurn.swim} ккал</div>
-        </div>
-        <div class="act-burn-value">~${burned + actBurn.total} ккал</div>
+function renderMeasureCard(sel) {
+  const log = getLog(sel);
+  const isSat = parseDate(sel).getDay() === 6;
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Замеры</div>
+        <div class="card-meta">${formatShortDate(sel)}</div>
       </div>
+      <div class="field-grid-2">
+        <div class="field">
+          <label class="field-label">Вес утром, кг</label>
+          <input type="number" step="0.1" inputmode="decimal" class="input" placeholder="—"
+            value="${log.weight ?? ''}" onchange="updateMeasure('${sel}','weight',this.value)">
+        </div>
+        <div class="field">
+          <label class="field-label">Талия по пупку, см${isSat ? ' · сегодня' : ''}</label>
+          <input type="number" step="0.5" inputmode="decimal" class="input" placeholder="${isSat ? 'замерь натощак' : 'по субботам'}"
+            value="${log.waist ?? ''}" onchange="updateMeasure('${sel}','waist',this.value)">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">Заметки</label>
+        <textarea class="notes" placeholder="Самочувствие, сон, что пошло, что нет..."
+          onchange="updateMeasure('${sel}','notes',this.value)">${escapeHtml(log.notes || '')}</textarea>
+      </div>
+    </div>`;
+}
+
+// ----- РЕЖИМ ТРЕНИРОВКИ -----
+function woContext() {
+  const wo = state.ui.wo;
+  const plan = getPlan(wo.date);
+  const block = plan && plan.blocks ? plan.blocks.find(b => b.id === wo.blockId) : null;
+  const item = block ? block.items[wo.idx] : null;
+  return { date: wo.date, plan, block, item, idx: wo.idx };
+}
+
+function renderWorkoutMode() {
+  const { date, block, item, idx } = woContext();
+  if (!item) { state.ui.wo = null; return ''; }
+  const sets = getSets(date, item);
+  const prev = lastSession(item.exId, date);
+  const log = getLog(date);
+  const variant = log.variants[item.exId] != null ? log.variants[item.exId] : (prev ? prev.variant : '');
+  const firstOpen = sets.findIndex(s => !s.d);
+  const segs = block.items.map((it, i) => {
+    const d = peekSetsDone(date, it);
+    const cls = d >= it.n ? 'done' : (i === idx ? 'cur' : '');
+    return `<div class="${cls}"></div>`;
+  }).join('');
+  const rows = sets.map((s, i) => {
+    const cls = s.d ? 'done' : (i === firstOpen ? 'active' : '');
+    return `
+      <div class="set-row ${cls}">
+        <span class="set-label">Подход ${i + 1}</span>
+        <button class="step-btn" onclick="adjReps(${i},-1)" aria-label="Минус повтор">−</button>
+        <span class="set-reps">${s.r}</span>
+        <button class="step-btn" onclick="adjReps(${i},1)" aria-label="Плюс повтор">+</button>
+        <button class="check" onclick="toggleSet(${i})" aria-label="${s.d ? 'Отменить подход' : 'Подход сделан'}">✓</button>
+      </div>`;
+  }).join('');
+  const next = block.items[idx + 1];
+  const prevTxt = prev ? `${formatShortDate(prev.date)} · ${prev.reps.join(' · ')}` : 'первый раз';
+  let restHtml = '';
+  if (rest) {
+    const left = restLeft();
+    restHtml = `
+      <div class="card rest-card ${rest.finished ? 'finished' : ''}" id="rest-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+          <div>
+            <div class="block-title" style="padding:0; margin-bottom:2px">Отдых</div>
+            <div class="rest-time" id="rest-time">${rest.finished ? 'Пора' : fmtSec(left)}</div>
+          </div>
+          <button class="btn btn-secondary" onclick="skipRest()">Пропустить</button>
+        </div>
+        <div class="act-bar" style="margin:10px 0 0; height:6px"><div class="act-bar-fill" id="rest-bar" style="width:${left / rest.total * 100}%; background:var(--blue); transition:none"></div></div>
+      </div>`;
+  }
+  return `
+    <div class="wo-top">
+      <button class="link-btn" onclick="exitWorkout()">‹ Сегодня</button>
+      <span class="card-meta">${escapeHtml(block.title)} · ${idx + 1} из ${block.items.length}</span>
+    </div>
+    <div class="wo-seg">${segs}</div>
+
+    <div class="card">
+      <div class="wo-title">${escapeHtml(item.ex.name)}</div>
+      <div class="wo-meta">${item.n} × ${escapeHtml(item.ex.reps)} · отдых ${item.ex.rest} с</div>
+      <div class="wo-tools">
+        <input type="text" class="input" placeholder="Вариант: угол, рюкзак, высота…" value="${escapeHtml(variant)}" onchange="saveVariant(this.value)">
+        <button class="btn btn-secondary" onclick="toggleHint()">Техника ${state.ui.woHint ? '↑' : '↓'}</button>
+      </div>
+      ${state.ui.woHint ? `<div class="wo-hint">${escapeHtml(item.ex.hint)}</div>` : ''}
+    </div>
+
+    <div class="card" style="padding:8px 18px 10px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:8px 0 6px; gap:10px">
+        <span class="block-title" style="padding:0; margin:0">Подходы</span>
+        <span style="font-size:12px; color:var(--text-2); font-feature-settings:'tnum'">в прошлый раз · ${escapeHtml(prevTxt)}</span>
+      </div>
+      ${rows}
+    </div>
+
+    ${restHtml}
+
+    <div class="tip" style="margin-bottom:10px">${date < HARD_FROM ? 'Неделя 1: оставляй 2–3 повтора в запасе.' : (item.exId === 'pullups' ? 'Подтягивания здесь — 2–3 повтора в запасе, не в отказ.' : 'Последний подход — до отказа или за 1 повтор до него.')}</div>
+
+    <div class="wo-next">
+      <span>${next ? 'Далее: ' + escapeHtml(next.ex.name) : 'Это последнее упражнение блока'}</span>
+      <span>${next ? next.n + ' × ' + escapeHtml(next.ex.reps) : ''}</span>
+    </div>
+    <div class="wo-nav">
+      ${idx > 0 ? `<button class="btn btn-secondary" style="width:56px" onclick="woGo(${idx - 1})" aria-label="Предыдущее упражнение">←</button>` : ''}
+      ${next
+        ? `<button class="btn" style="flex:1" onclick="woNext()">Следующее упражнение</button>`
+        : `<button class="btn" style="flex:1" onclick="woFinish()">Завершить блок</button>`}
     </div>
   `;
 }
 
+window.startWorkout = function (date, blockId, idx) {
+  const plan = getPlan(date);
+  if (!plan || plan.rest) return;
+  const b = plan.blocks.find(x => x.id === blockId);
+  if (!b) return;
+  if (idx == null) {
+    idx = b.items.findIndex(it => peekSetsDone(date, it) < it.n);
+    if (idx < 0) idx = 0;
+  }
+  state.ui.wo = { date, blockId, idx };
+  state.ui.woHint = false;
+  ensureAudio();
+  requestWake();
+  render();
+  window.scrollTo(0, 0);
+};
+
+window.exitWorkout = function () {
+  state.ui.wo = null;
+  rest = null;
+  releaseWake();
+  saveState();
+  render();
+  window.scrollTo(0, 0);
+};
+
+window.adjReps = function (i, d) {
+  const { date, item } = woContext();
+  const sets = getSets(date, item);
+  sets[i].r = Math.max(0, (sets[i].r || 0) + d);
+  saveState();
+  render();
+};
+
+window.toggleSet = function (i) {
+  const { date, block, item, idx } = woContext();
+  const sets = getSets(date, item);
+  sets[i].d = !sets[i].d;
+  if (sets[i].d) {
+    const lastOfBlock = idx === block.items.length - 1 && sets.every(s => s.d);
+    if (!lastOfBlock) startRest(item.ex.rest);
+    else rest = null;
+  }
+  saveState();
+  render();
+};
+
+window.saveVariant = function (v) {
+  const { date, item } = woContext();
+  getLog(date).variants[item.exId] = v.trim();
+  saveState();
+};
+
+window.toggleHint = function () { state.ui.woHint = !state.ui.woHint; render(); };
+
+window.woGo = function (i) {
+  state.ui.wo.idx = i;
+  state.ui.woHint = false;
+  render();
+  window.scrollTo(0, 0);
+};
+
+window.woNext = function () {
+  const { date, item, idx } = woContext();
+  const left = getSets(date, item).filter(s => !s.d).length;
+  if (left > 0) {
+    confirmSheet('Остались подходы',
+      `Не отмечено ${left} ${plural(left, 'подход', 'подхода', 'подходов')} из ${item.n}. Каждый тяжёлый подход — это стимул к росту.`,
+      [
+        { label: 'Доделать', primary: true },
+        { label: 'Всё равно дальше', fn: () => woGo(idx + 1) }
+      ]);
+    return;
+  }
+  woGo(idx + 1);
+};
+
+window.woFinish = function () {
+  const { date, block } = woContext();
+  const p = blockProgress(date, block);
+  const finish = () => {
+    const done = blockProgress(date, block).done;
+    exitWorkout();
+    toast(`${block.title}: ${done} ${plural(done, 'подход', 'подхода', 'подходов')} записано`);
+  };
+  if (p.done < p.total) {
+    const left = p.total - p.done;
+    confirmSheet('Завершить блок?',
+      `В блоке не отмечено ${left} ${plural(left, 'подход', 'подхода', 'подходов')}.`,
+      [
+        { label: 'Вернуться', primary: true },
+        { label: 'Завершить', fn: finish }
+      ]);
+    return;
+  }
+  finish();
+};
+
+// ----- ПИТАНИЕ -----
 function renderNutrition(selected) {
   const log = getLog(selected);
   const macros = getDayMacros(selected);
   const t = state.config;
   const meals = (log.meals || []).slice().sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-
   const pct = (val, target) => Math.min(100, Math.round((val / target) * 100));
   const kcalColor = macros.kcal > t.targetKcal * 1.1 ? 'var(--red)' :
-                    macros.kcal > t.targetKcal * 0.9 ? 'var(--green)' : 'var(--text)';
+                    macros.kcal > t.targetKcal * 0.9 ? 'var(--blue)' : 'var(--text)';
+  const pLeft = Math.max(0, Math.round(t.targetProtein - macros.p));
+  const kLeft = Math.round(t.targetKcal - macros.kcal);
+  const fibLeft = Math.max(0, Math.round(t.targetFiber - macros.fib));
+
+  const e = getExpenditure(selected);
+  const eaten = Math.round(macros.kcal);
+  const bal = eaten - e.total;
+  const balColor = eaten === 0 ? 'var(--text-3)' : bal < -900 ? 'var(--orange)' : bal < 0 ? 'var(--blue)' : 'var(--red)';
+
+  const prevDs = addDays(selected, -1);
+  const prevMeals = (state.logs[prevDs] && state.logs[prevDs].meals) || [];
+  const prevKcal = Math.round(getDayMacros(prevDs).kcal);
 
   return `
     ${renderDayStrip(selected)}
@@ -1679,7 +1900,7 @@ function renderNutrition(selected) {
       <div class="macro-grid">
         <div class="macro">
           <div class="macro-label">ККал</div>
-          <div class="macro-value">${Math.round(macros.kcal)}</div>
+          <div class="macro-value">${eaten}</div>
           <div class="macro-target">/ ${t.targetKcal}</div>
           <div class="macro-bar"><div class="macro-bar-fill" style="width:${pct(macros.kcal, t.targetKcal)}%; background:${kcalColor}"></div></div>
         </div>
@@ -1687,7 +1908,7 @@ function renderNutrition(selected) {
           <div class="macro-label">Белки</div>
           <div class="macro-value">${Math.round(macros.p)}</div>
           <div class="macro-target">/ ${t.targetProtein} г</div>
-          <div class="macro-bar"><div class="macro-bar-fill" style="width:${pct(macros.p, t.targetProtein)}%; background:var(--green)"></div></div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:${pct(macros.p, t.targetProtein)}%; background:var(--blue)"></div></div>
         </div>
         <div class="macro">
           <div class="macro-label">Жиры</div>
@@ -1699,50 +1920,49 @@ function renderNutrition(selected) {
           <div class="macro-label">Углеводы</div>
           <div class="macro-value">${Math.round(macros.c)}</div>
           <div class="macro-target">/ ${t.targetCarbs} г</div>
-          <div class="macro-bar"><div class="macro-bar-fill" style="width:${pct(macros.c, t.targetCarbs)}%; background:var(--blue)"></div></div>
+          <div class="macro-bar"><div class="macro-bar-fill" style="width:${pct(macros.c, t.targetCarbs)}%; background:var(--teal)"></div></div>
         </div>
       </div>
 
       <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
         <div class="macro-label" style="min-width:74px">Клетчатка</div>
-        <div class="act-bar" style="flex:1"><div class="act-bar-fill" style="width:${pct(macros.fib, t.targetFiber)}%; background:var(--purple)"></div></div>
+        <div class="act-bar" style="flex:1; margin-bottom:0"><div class="act-bar-fill" style="width:${pct(macros.fib, t.targetFiber)}%; background:var(--purple)"></div></div>
         <div class="macro-label" style="min-width:48px; text-align:right">${Math.round(macros.fib)} / ${t.targetFiber}</div>
       </div>
 
-      ${(() => {
-        const burned = getTotalBurn(selected);
-        const net = Math.round(macros.kcal) - burned;
-        const deficit = t.targetKcal - net;
-        const deficitColor = deficit > 0 ? 'var(--green)' : deficit < -200 ? 'var(--red)' : 'var(--text-2)';
-        return `
-        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--separator); display:flex; justify-content:space-around; text-align:center; gap:8px;">
-          <div>
-            <div class="macro-label">Съедено</div>
-            <div class="macro-value" style="font-size:16px">${Math.round(macros.kcal)}</div>
-          </div>
-          <div>
-            <div class="macro-label">Сжёг</div>
-            <div class="macro-value" style="font-size:16px; color:var(--orange)">${burned}</div>
-          </div>
-          <div>
-            <div class="macro-label">Нетто</div>
-            <div class="macro-value" style="font-size:16px">${net}</div>
-          </div>
-          <div>
-            <div class="macro-label">${deficit >= 0 ? 'Дефицит' : 'Профицит'}</div>
-            <div class="macro-value" style="font-size:16px; color:${deficitColor}">${deficit >= 0 ? '−' : '+'}${Math.abs(deficit)}</div>
-          </div>
+      <div class="remain">
+        <span>Осталось</span>
+        <strong>${pLeft} г белка · ${kLeft >= 0 ? kLeft + ' ккал' : 'перебор ' + (-kLeft) + ' ккал'}${fibLeft ? ' · ' + fibLeft + ' г клетч.' : ''}</strong>
+      </div>
+
+      <div class="energy">
+        <div>
+          <div class="macro-label">Съедено</div>
+          <div class="macro-value" style="font-size:16px">${eaten}</div>
         </div>
-        `;
-      })()}
+        <div>
+          <div class="macro-label">Расход ≈</div>
+          <div class="macro-value" style="font-size:16px">${e.total}</div>
+        </div>
+        <div>
+          <div class="macro-label">${bal <= 0 ? 'Дефицит' : 'Профицит'}</div>
+          <div class="macro-value" style="font-size:16px; color:${balColor}">${eaten === 0 ? '—' : (bal <= 0 ? '−' : '+') + Math.abs(bal)}</div>
+        </div>
+      </div>
+      <div class="energy-note">обмен ${e.base} · шаги ${e.steps} · бассейн ${e.swim} · силовая ${e.train} ккал. Оценка ±10%, цель — дефицит около 500.</div>
     </div>
+
+    <button class="btn btn-secondary btn-full" style="margin-bottom:12px; justify-content:space-between" onclick="repeatYesterday('${selected}')">
+      <span>↻ Повторить вчера</span>
+      <span style="font-weight:500; color:var(--text-2)">${prevMeals.length ? `${prevMeals.length} ${plural(prevMeals.length, 'приём', 'приёма', 'приёмов')} · ${prevKcal} ккал` : 'вчера пусто'}</span>
+    </button>
 
     <div class="card">
       <div class="card-head">
         <div class="card-title">Приёмы пищи</div>
         <button class="btn btn-sm" onclick="openAddMeal('${selected}')">+ Добавить</button>
       </div>
-      ${meals.length === 0 ? `<div class="empty">Пока ничего не записано<br>Жми "+ Добавить"</div>` : meals.map((m) => {
+      ${meals.length === 0 ? `<div class="empty">Пока ничего не записано<br>Жми «+ Добавить» или «Повторить вчера»</div>` : meals.map((m) => {
         const totals = getMealTotal(m);
         return `
         <div class="meal">
@@ -1759,7 +1979,7 @@ function renderNutrition(selected) {
             ${(m.items || []).map(item => `
               <div class="meal-item">
                 <span class="meal-item-name">${escapeHtml(item.foodName || '—')}</span>
-                <span class="meal-item-qty">${item.qty} ${item.unit || ''}</span>
+                <span class="meal-item-qty">${item.qty} ${escapeHtml(item.unit || '')}</span>
                 <span class="meal-item-kcal">${Math.round(item.kcal)} ккал</span>
               </div>
             `).join('')}
@@ -1773,8 +1993,8 @@ function renderNutrition(selected) {
               <button class="meal-action-btn danger" onclick="deleteMeal('${selected}', '${m.id}')">Удалить</button>
             </div>
           </div>
-        </div>
-      `;}).join('')}
+        </div>`;
+      }).join('')}
     </div>
 
     ${(() => {
@@ -1793,8 +2013,7 @@ function renderNutrition(selected) {
           <button class="act-btn" onclick="addWater('${selected}', 1000)">+ 1 л</button>
           <button class="act-btn danger" onclick="resetWater('${selected}')">↺ сброс</button>
         </div>
-      </div>
-      `;
+      </div>`;
     })()}
 
     <div class="card">
@@ -1802,46 +2021,291 @@ function renderNutrition(selected) {
         <div class="card-title">Цели КБЖУ</div>
         <div class="card-meta">в день</div>
       </div>
-      <div class="tip"><span class="tip-label">Стратегия</span>Рекомпозиция: лёгкий дефицит (~300 ккал ниже поддержки) + 2.1 г белка на кг. На таком режиме за месяц теряется жир и одновременно растут мышцы (особенно у новичков по нагрузке).</div>
+      <div class="tip"><span class="tip-label">Стратегия</span>Умеренный дефицит около 500 ккал, то есть −0,4…0,6 кг в неделю, и ~2,2 г белка на кг. Худеть быстрее не стоит — начнёшь терять мышцы. Смотри на среднее за неделю, а не на один день. Креатин добавит 0,5–1 кг воды в мышцах — это не жир.</div>
       <div class="field-grid-2">
         <div class="field">
           <label class="field-label">Калории</label>
-          <input type="number" inputmode="numeric" class="input" value="${t.targetKcal}"
-            onchange="updateConfig('targetKcal', this.value)">
+          <input type="number" inputmode="numeric" class="input" value="${t.targetKcal}" onchange="updateConfig('targetKcal', this.value)">
         </div>
         <div class="field">
           <label class="field-label">Белки, г</label>
-          <input type="number" inputmode="numeric" class="input" value="${t.targetProtein}"
-            onchange="updateConfig('targetProtein', this.value)">
+          <input type="number" inputmode="numeric" class="input" value="${t.targetProtein}" onchange="updateConfig('targetProtein', this.value)">
         </div>
         <div class="field">
           <label class="field-label">Жиры, г</label>
-          <input type="number" inputmode="numeric" class="input" value="${t.targetFat}"
-            onchange="updateConfig('targetFat', this.value)">
+          <input type="number" inputmode="numeric" class="input" value="${t.targetFat}" onchange="updateConfig('targetFat', this.value)">
         </div>
         <div class="field">
           <label class="field-label">Углеводы, г</label>
-          <input type="number" inputmode="numeric" class="input" value="${t.targetCarbs}"
-            onchange="updateConfig('targetCarbs', this.value)">
+          <input type="number" inputmode="numeric" class="input" value="${t.targetCarbs}" onchange="updateConfig('targetCarbs', this.value)">
         </div>
         <div class="field">
           <label class="field-label">Клетчатка, г</label>
-          <input type="number" inputmode="numeric" class="input" value="${t.targetFiber}"
-            onchange="updateConfig('targetFiber', this.value)">
+          <input type="number" inputmode="numeric" class="input" value="${t.targetFiber}" onchange="updateConfig('targetFiber', this.value)">
         </div>
-      </div>
-      <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--separator)">
         <div class="field">
-          <label class="field-label">Дата старта программы</label>
-          <input type="date" class="input" value="${t.startDate}"
-            onchange="updateStartDate(this.value)">
-          <div style="font-size:11px; color:var(--text-3); margin-top:6px; line-height:1.4">
-            Меняй если хочешь перезапустить отсчёт. История прошлых дней сохранится.
-          </div>
+          <label class="field-label">Шаги</label>
+          <input type="number" inputmode="numeric" class="input" value="${t.targetSteps}" onchange="updateConfig('targetSteps', this.value)">
         </div>
       </div>
     </div>
   `;
+}
+
+window.repeatYesterday = function (date) {
+  const prev = addDays(date, -1);
+  const src = (state.logs[prev] && state.logs[prev].meals) || [];
+  if (!src.length) { toast('Вчера ничего не записано'); return; }
+  const doCopy = () => {
+    const log = getLog(date);
+    src.forEach(m => {
+      const copy = JSON.parse(JSON.stringify(m));
+      copy.id = newId();
+      log.meals.push(copy);
+    });
+    saveState();
+    render();
+    toast(`Скопировано: ${src.length} ${plural(src.length, 'приём', 'приёма', 'приёмов')}`);
+  };
+  if (getLog(date).meals.length) {
+    confirmSheet('Повторить вчера',
+      `За этот день уже есть записи. Добавить к ним ${src.length} ${plural(src.length, 'приём', 'приёма', 'приёмов')} из вчера?`,
+      [{ label: 'Добавить', primary: true, fn: doCopy }, { label: 'Отмена' }]);
+  } else {
+    doCopy();
+  }
+};
+
+// ----- ПРОГРЕСС -----
+function weightChart() {
+  const c = state.config;
+  const n = c.targetDays;
+  const start = c.startDate;
+  const today = todayStr();
+  const W = 340, H = 190, padL = 8, padR = 30, padT = 14, padB = 26;
+  const sw = c.startWeight;
+  const weeks = (n - 1) / 7;
+  const lo = sw - 0.6 * weeks, hi = sw - 0.4 * weeks;
+
+  const pts = [];
+  const avg = [];
+  for (let i = 0; i < n; i++) {
+    const ds = addDays(start, i);
+    const l = state.logs[ds];
+    if (l && l.weight != null) pts.push({ i, w: l.weight });
+    if (ds <= today) {
+      const wa = weightAvg(ds);
+      if (wa.count >= 2) avg.push({ i, w: wa.avg });
+    }
+  }
+  const all = [sw, lo, ...pts.map(p => p.w)];
+  const minV = Math.floor(Math.min(...all) - 0.2);
+  const maxV = Math.ceil(Math.max(...all) + 0.2);
+  const x = i => padL + i * (W - padL - padR) / (n - 1);
+  const y = v => padT + (maxV - v) / (maxV - minV) * (H - padT - padB);
+
+  let grid = '';
+  for (let v = minV; v <= maxV; v++) {
+    grid += `<line x1="0" y1="${y(v)}" x2="${W}" y2="${y(v)}" stroke="rgba(0,0,0,0.06)"/>`;
+    grid += `<text x="${W}" y="${y(v) - 3}" text-anchor="end" font-size="10" fill="#86868b">${v}</text>`;
+  }
+  const ticks = [0, 7, 14, n - 1].map((i, k) => {
+    const anchor = k === 0 ? 'start' : (k === 3 ? 'end' : 'middle');
+    return `<text x="${x(i)}" y="${H - 6}" text-anchor="${anchor}" font-size="10" fill="#86868b">${formatShortDate(addDays(start, i))}</text>`;
+  }).join('');
+  const band = `<polygon points="${x(0)},${y(sw)} ${x(n - 1)},${y(hi)} ${x(n - 1)},${y(lo)}" fill="#007aff" fill-opacity="0.10"/>`;
+  const mid = `<line x1="${x(0)}" y1="${y(sw)}" x2="${x(n - 1)}" y2="${y((hi + lo) / 2)}" stroke="#007aff" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  const dots = pts.map(p => `<circle cx="${x(p.i)}" cy="${y(p.w)}" r="2.6" fill="#c7c7cc"/>`).join('');
+  const line = avg.length > 1 ? `<polyline points="${avg.map(p => `${x(p.i)},${y(p.w)}`).join(' ')}" fill="none" stroke="#007aff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+  const startDot = `<circle cx="${x(0)}" cy="${y(sw)}" r="4.5" fill="#007aff"/>`;
+  const endLbl = `<text x="${x(n - 1) - 2}" y="${y(hi) - 6}" text-anchor="end" font-size="10.5" font-weight="600" fill="#1d1d1f">${fmtNum(hi)}–${fmtNum(lo)}</text>`;
+
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Вес по дням, среднее за 7 дней и целевой коридор" font-family="-apple-system, sans-serif">${grid}${band}${mid}${dots}${line}${startDot}${endLbl}${ticks}</svg>`;
+}
+
+function renderProgress() {
+  const c = state.config;
+  const today = todayStr();
+  const end = addDays(c.startDate, c.targetDays - 1);
+  const ref = today > end ? end : today;
+  const wa = weightAvg(ref);
+  const last = getLastWeight(ref);
+  const cur = wa.count >= 3 ? wa.avg : last;
+  const delta = cur != null ? cur - c.startWeight : null;
+
+  // Талия
+  const waist = waistEntries().filter(e => e.date >= c.startDate);
+  const waistHtml = waist.length ? waist.map((e, i) => {
+    const d = i ? e.v - waist[0].v : null;
+    return `<div class="habit-entry"><span class="habit-entry-date">${formatShortDate(e.date)}</span><span class="habit-entry-detail"></span><span class="habit-entry-amount">${fmtNum(e.v)} см${d != null ? ` <span style="color:${d < 0 ? 'var(--blue)' : 'var(--text-3)'}; font-weight:500">${d > 0 ? '+' : '−'}${fmtNum(Math.abs(d))}</span>` : ''}</span></div>`;
+  }).join('') : `<div class="empty" style="padding:12px">Первый замер — в ближайшую субботу утром натощак, по пупку.</div>`;
+
+  // Сила
+  const strRows = STRENGTH_KEYS.map(id => {
+    const f = firstSession(id);
+    const l = lastSession(id, '9999-12-31');
+    const fb = f ? Math.max(...f.reps) : null;
+    const lb = l ? Math.max(...l.reps) : null;
+    const same = f && l && f.date === l.date;
+    const d = (fb != null && lb != null && !same) ? lb - fb : null;
+    const varChanged = f && l && !same && f.variant !== l.variant && l.variant;
+    return `
+      <div class="trow">
+        <span>${escapeHtml(EX[id].name)}${varChanged ? `<span class="sub">сейчас: ${escapeHtml(l.variant)}</span>` : ''}</span>
+        <span class="num ${fb == null ? 'muted' : ''}">${fb != null ? fb : '—'}</span>
+        <span class="num ${lb == null || same ? 'muted' : ''}">${lb != null && !same ? lb : '—'}</span>
+        <span class="num ${d > 0 ? 'up' : 'muted'}">${d != null ? (d > 0 ? '+' + d : d) : '—'}</span>
+      </div>`;
+  }).join('');
+
+  // Недели
+  let weeksHtml = '';
+  for (let w = 0; w * 7 < c.targetDays; w++) {
+    const from = addDays(c.startDate, w * 7);
+    if (from > today) break;
+    const to = addDays(from, Math.min(6, c.targetDays - 1 - w * 7));
+    let sets = 0, protDays = 0, days = 0, swim = 0, stepsSum = 0, stepsDays = 0;
+    const ws = [];
+    for (let ds = from; ds <= to && ds <= today; ds = addDays(ds, 1)) {
+      days++;
+      sets += doneSetsCount(ds);
+      const l = state.logs[ds];
+      if (l) {
+        if (l.meals && l.meals.length && getDayMacros(ds).p >= c.targetProtein * 0.95) protDays++;
+        swim += l.swim || 0;
+        if (l.steps) { stepsSum += l.steps; stepsDays++; }
+        if (l.weight != null) ws.push(l.weight);
+      }
+    }
+    const avgW = ws.length ? ws.reduce((a, b) => a + b, 0) / ws.length : null;
+    weeksHtml += `
+      <div class="card">
+        <div class="card-head" style="margin-bottom:0">
+          <div class="card-title">Неделя ${w + 1}</div>
+          <div class="card-meta">${formatShortDate(from)}–${formatShortDate(to)}${to > today ? ' · идёт' : ''}</div>
+        </div>
+        <div class="week-grid">
+          <div class="week-cell"><div class="week-num">${sets}</div><div class="week-label">подходов</div></div>
+          <div class="week-cell"><div class="week-num">${protDays}/${days}</div><div class="week-label">дней с белком</div></div>
+          <div class="week-cell"><div class="week-num">${fmtNum(swim / 1000)}</div><div class="week-label">км в бассейне</div></div>
+          <div class="week-cell"><div class="week-num">${avgW != null ? fmtNum(avgW) : '—'}</div><div class="week-label">средний вес</div></div>
+        </div>
+        ${stepsDays ? `<div class="card-sub" style="margin-top:10px">Шагов в среднем: ${Math.round(stepsSum / stepsDays).toLocaleString('ru-RU')}</div>` : ''}
+      </div>`;
+  }
+
+  // Календарь
+  const calCells = [];
+  for (let i = 0; i < c.targetDays; i++) {
+    const ds = addDays(c.startDate, i);
+    const p = dayProgress(ds);
+    let cls = 'cal-cell';
+    if (ds > today) cls += ' future';
+    if (p.rest) {
+      const l = state.logs[ds];
+      cls += (l && l.swim) ? ' done' : ' rest';
+    } else if (p.pct >= 0.7) cls += ' done';
+    else if (p.pct > 0) cls += ' partial';
+    if (ds === today) cls += ' today';
+    calCells.push(`<div class="${cls}" onclick="openDay('${ds}')">${parseDate(ds).getDate()}</div>`);
+  }
+
+  return `
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Старт</div>
+        <div class="stat-value">${fmtNum(c.startWeight)}<span class="stat-unit">кг</span></div>
+        <div class="stat-delta">${formatShortDate(c.startDate)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Сейчас</div>
+        <div class="stat-value">${cur != null ? fmtNum(cur) : '—'}<span class="stat-unit">кг</span></div>
+        <div class="stat-delta">${wa.count >= 3 ? 'ср. 7 дней' : (last != null ? 'последний' : 'нет данных')}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Изменение</div>
+        <div class="stat-value" style="color:${delta != null && delta < -0.05 ? 'var(--blue)' : 'var(--text)'}">${delta != null && Math.abs(delta) >= 0.05 ? (delta > 0 ? '+' : '−') + fmtNum(Math.abs(delta)) : '—'}</div>
+        <div class="stat-delta">цель −1,5…2 кг</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="margin-bottom:0">
+        <div class="card-title">Вес</div>
+        <div class="card-meta">линия — среднее за 7 дней</div>
+      </div>
+      ${weightChart()}
+      <div class="card-sub" style="margin-top:6px">Коридор −0,4…−0,6 кг в неделю. Ниже коридора — растёт риск потерять мышцы.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="margin-bottom:6px">
+        <div class="card-title">Талия</div>
+        <div class="card-meta">по субботам</div>
+      </div>
+      ${waistHtml}
+    </div>
+
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px">
+        <div class="card-title">Сила</div>
+        <div class="card-meta">лучший подход</div>
+      </div>
+      <div class="trow head"><span>Упражнение</span><span class="num">Старт</span><span class="num">Сейчас</span><span class="num">Δ</span></div>
+      ${strRows}
+      <div class="card-sub" style="margin-top:8px">Если стало легко и ты усложнил вариант, повторы могут упасть — это тоже прогресс.</div>
+    </div>
+
+    ${weeksHtml}
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Календарь</div>
+        <div class="card-meta">${c.targetDays} дней</div>
+      </div>
+      <div class="cal">${calCells.join('')}</div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:var(--blue)"></span>готово</span>
+        <span><span class="legend-dot" style="background:rgba(0,122,255,0.18)"></span>частично</span>
+        <span><span class="legend-dot" style="border:1px dashed var(--separator-strong)"></span>отдых</span>
+      </div>
+    </div>
+  `;
+}
+
+window.openDay = function (ds) {
+  state.ui.selectedDate = ds;
+  state.ui.tab = 'today';
+  render();
+  window.scrollTo(0, 0);
+};
+
+// ----- ПРИВЫЧКИ -----
+function renderMilestones(daysWithout, milestones) {
+  const hours = daysWithout * 24;
+  const next = milestones.find(m => hours < m.h);
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Что происходит с организмом</div>
+        <div class="card-meta">ВОЗ, NHS</div>
+      </div>
+      ${next ? `
+        <div class="milestone-next">
+          <div class="milestone-next-label">Следующая веха · ${escapeHtml(next.t)}</div>
+          <div class="milestone-next-text">${escapeHtml(next.d)}</div>
+        </div>` : ''}
+      <div class="milestone-list">
+        ${milestones.map(m => `
+          <div class="milestone ${hours >= m.h ? 'done' : ''}">
+            <div class="milestone-dot"></div>
+            <div class="milestone-body">
+              <div class="milestone-time">${escapeHtml(m.t)}</div>
+              <div class="milestone-desc">${escapeHtml(m.d)}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
 }
 
 function renderHabits() {
@@ -1857,23 +2321,14 @@ function renderHabits() {
 function renderSmoking() {
   const today = todayStr();
   const events = state.habits.smoking || [];
-
-  let daysWithout = 0;
   const sortedDates = events.map(e => e.date).sort();
-  const lastSmoked = sortedDates.length > 0 ? sortedDates[sortedDates.length - 1] : null;
-  if (lastSmoked) {
-    daysWithout = Math.max(0, daysBetween(lastSmoked, today));
-  } else {
-    daysWithout = daysBetween(state.config.startDate, today);
-  }
+  const lastSmoked = sortedDates.length ? sortedDates[sortedDates.length - 1] : null;
+  const daysWithout = Math.max(0, daysBetween(lastSmoked || state.config.startDate, today));
 
-  const thirtyAgo = new Date();
-  thirtyAgo.setDate(thirtyAgo.getDate() - 30);
-  const thirtyAgoStr = dateStr(thirtyAgo);
+  const thirtyAgoStr = addDays(today, -30);
   const recentEvents = events.filter(e => e.date >= thirtyAgoStr);
   const totalCigs = recentEvents.reduce((a, e) => a + (e.count || 0), 0);
   const cleanDays = 30 - new Set(recentEvents.map(e => e.date)).size;
-
   const todayCount = events.filter(e => e.date === today).reduce((a, e) => a + (e.count || 0), 0);
   const recent = events.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 20);
 
@@ -1881,9 +2336,8 @@ function renderSmoking() {
     <div class="card">
       <div class="habit-big">
         <div class="habit-big-num">${daysWithout}</div>
-        <div class="habit-big-label">${daysWithout === 1 ? 'день' : daysWithout >= 2 && daysWithout <= 4 ? 'дня' : 'дней'} без курения</div>
+        <div class="habit-big-label">${plural(daysWithout, 'день', 'дня', 'дней')} без курения</div>
       </div>
-
       <div class="habit-stats">
         <div class="habit-stat">
           <div class="habit-stat-num">${totalCigs}</div>
@@ -1894,11 +2348,11 @@ function renderSmoking() {
           <div class="habit-stat-label">чистых дней из 30</div>
         </div>
       </div>
-
       <button class="btn btn-full" onclick="logSmoking()">
-        ${todayCount > 0 ? `Сегодня уже: ${todayCount} · добавить ещё` : 'Курил — записать (+1)'}
+        ${todayCount > 0 ? `Сегодня уже: ${todayCount} · добавить ещё` : 'Курил сегодня (+1)'}
       </button>
-      ${todayCount > 0 ? `<button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="undoSmoking()">Отменить последнюю (-1)</button>` : ''}
+      ${todayCount > 0 ? `<button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="undoSmoking()">Отменить последнюю (−1)</button>` : ''}
+      <button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="openSmokeSheet()">Записать за другой день</button>
     </div>
 
     ${renderMilestones(daysWithout, SMOKING_MILESTONES)}
@@ -1909,14 +2363,13 @@ function renderSmoking() {
         <div class="card-meta">последние записи</div>
       </div>
       <div class="habit-list">
-        ${recent.length === 0 ? `<div class="empty">Пока нет записей.<br>Хороший знак.</div>` : recent.map((e) => `
+        ${recent.length === 0 ? `<div class="empty">Пока нет записей.<br>Хороший знак.</div>` : recent.map(e => `
           <div class="habit-entry">
             <span class="habit-entry-date">${formatShortDate(e.date)}</span>
-            <span class="habit-entry-detail">${e.date === today ? 'сегодня' : ''}</span>
+            <span class="habit-entry-detail">${e.date === today ? 'сегодня' : DAY_NAMES_SHORT[parseDate(e.date).getDay()]}</span>
             <span class="habit-entry-amount">${e.count} шт</span>
-            <button class="meal-action-btn danger" style="margin-left:10px" onclick="deleteSmoking(${events.indexOf(e)})">×</button>
-          </div>
-        `).join('')}
+            <button class="meal-action-btn danger" style="margin-left:10px" onclick="deleteSmoking(${events.indexOf(e)})" aria-label="Удалить запись">×</button>
+          </div>`).join('')}
       </div>
     </div>
   `;
@@ -1925,36 +2378,32 @@ function renderSmoking() {
 function renderAlcohol() {
   const today = todayStr();
   const events = state.habits.alcohol || [];
-  const thirtyAgo = new Date();
-  thirtyAgo.setDate(thirtyAgo.getDate() - 30);
-  const thirtyAgoStr = dateStr(thirtyAgo);
+  const thirtyAgoStr = addDays(today, -30);
   const recentEvents = events.filter(e => e.date >= thirtyAgoStr);
   const drinkingDays = new Set(recentEvents.map(e => e.date)).size;
-  const totalDrinks = recentEvents.reduce((a, e) => a + (parseFloat(e.amount) || 0), 0);
-
-  const lastDate = events.length > 0 ? events.map(e => e.date).sort().reverse()[0] : null;
-  const daysSince = lastDate ? daysBetween(lastDate, today) : null;
+  const weekAgo = addDays(today, -6);
+  const thisWeek = events.filter(e => e.date >= weekAgo).length;
+  const lastDate = events.length ? events.map(e => e.date).sort().reverse()[0] : null;
+  const daysSince = lastDate ? Math.max(0, daysBetween(lastDate, today)) : null;
   const recent = events.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
   return `
     <div class="card">
       <div class="habit-big">
         <div class="habit-big-num">${daysSince === null ? '∞' : daysSince}</div>
-        <div class="habit-big-label">${daysSince === null ? 'пока нет записей' : daysSince === 1 ? 'день без алкоголя' : daysSince >= 2 && daysSince <= 4 ? 'дня без алкоголя' : 'дней без алкоголя'}</div>
+        <div class="habit-big-label">${daysSince === null ? 'пока нет записей' : plural(daysSince, 'день', 'дня', 'дней') + ' без алкоголя'}</div>
       </div>
-
       <div class="habit-stats">
+        <div class="habit-stat">
+          <div class="habit-stat-num">${thisWeek}<span style="font-size:13px; color:var(--text-3); font-weight:500"> / 1</span></div>
+          <div class="habit-stat-label">за последние 7 дней</div>
+        </div>
         <div class="habit-stat">
           <div class="habit-stat-num">${drinkingDays}</div>
           <div class="habit-stat-label">дней с алкоголем (30 дн)</div>
         </div>
-        <div class="habit-stat">
-          <div class="habit-stat-num">${totalDrinks % 1 === 0 ? totalDrinks : totalDrinks.toFixed(1)}</div>
-          <div class="habit-stat-label">порций за 30 дней</div>
-        </div>
       </div>
-
-      <button class="btn btn-full" onclick="addAlcohol()">+ Добавить запись</button>
+      <button class="btn btn-full" onclick="openAlcoholSheet()">+ Добавить запись</button>
     </div>
 
     ${renderMilestones(daysSince === null ? daysBetween(state.config.startDate, today) : daysSince, ALCOHOL_MILESTONES)}
@@ -1965,30 +2414,133 @@ function renderAlcohol() {
         <div class="card-meta">последние записи</div>
       </div>
       <div class="habit-list">
-        ${recent.length === 0 ? `<div class="empty">Пока нет записей</div>` : recent.map((e) => `
+        ${recent.length === 0 ? `<div class="empty">Пока нет записей</div>` : recent.map(e => `
           <div class="habit-entry">
             <span class="habit-entry-date">${formatShortDate(e.date)}</span>
             <span class="habit-entry-detail">${escapeHtml(e.drink || '—')}</span>
             <span class="habit-entry-amount">${escapeHtml(String(e.amount || ''))}</span>
-            <button class="meal-action-btn danger" style="margin-left:10px" onclick="deleteAlcohol(${events.indexOf(e)})">×</button>
-          </div>
-        `).join('')}
+            <button class="meal-action-btn danger" style="margin-left:10px" onclick="deleteAlcohol(${events.indexOf(e)})" aria-label="Удалить запись">×</button>
+          </div>`).join('')}
       </div>
     </div>
   `;
 }
 
-// ===== MODAL =====
+window.openSmokeSheet = function () {
+  openSheet({ type: 'smoke', title: 'Записать сигареты', data: { date: addDays(todayStr(), -1), count: 1 } });
+};
+window.saveSmokeSheet = function () {
+  const d = state.ui.sheet.data;
+  const count = parseInt(d.count, 10);
+  if (!d.date || !count || count < 1) { toast('Укажи дату и количество'); return; }
+  if (d.date > todayStr()) { toast('Дата из будущего'); return; }
+  const ex = state.habits.smoking.find(e => e.date === d.date);
+  if (ex) ex.count = (ex.count || 0) + count;
+  else state.habits.smoking.push({ date: d.date, count });
+  saveState();
+  state.ui.sheet = null;
+  render();
+  toast(`Записано: ${formatShortDate(d.date)}, ${count} шт`);
+};
+
+window.openAlcoholSheet = function () {
+  const dr = DRINKS[0];
+  openSheet({ type: 'alcohol', title: 'Алкоголь', data: { date: todayStr(), preset: dr.id, drink: dr.drink, amount: dr.amount, addKcal: true } });
+};
+window.alcoholPreset = function (id) {
+  const sh = state.ui.sheet;
+  const dr = DRINKS.find(x => x.id === id) || DRINKS[0];
+  sh.data.preset = dr.id;
+  sh.data.drink = dr.drink;
+  sh.data.amount = dr.amount;
+  renderModal();
+};
+window.saveAlcoholSheet = function () {
+  const d = state.ui.sheet.data;
+  const dr = DRINKS.find(x => x.id === d.preset) || DRINKS[DRINKS.length - 1];
+  const drink = (d.drink || '').trim();
+  if (!d.date || !drink) { toast('Укажи дату и что пил'); return; }
+  state.habits.alcohol.push({ date: d.date, drink, amount: (d.amount || '').trim() });
+  if (d.addKcal && dr.kcal > 0) {
+    getLog(d.date).meals.push({
+      id: newId(), name: dr.label, time: '',
+      items: [{ foodName: dr.label, qty: 1, unit: 'порция', kcal: dr.kcal, p: dr.p, f: dr.f, c: dr.c, fib: 0 }]
+    });
+  }
+  saveState();
+  state.ui.sheet = null;
+  render();
+  toast(d.addKcal && dr.kcal > 0 ? `Записано, +${dr.kcal} ккал в дневник` : 'Записано');
+};
+
+// ===== MODAL / SHEET RENDER =====
 function renderModal() {
   const root = document.getElementById('modal-root');
-  if (!state.ui.modal) {
-    root.innerHTML = '';
-    return;
-  }
+  let html = '';
+  if (state.ui.modal && state.ui.modal.type === 'addMeal') html += renderAddMealModal(state.ui.modal.data);
+  if (state.ui.sheet) html += renderSheetHtml();
+  root.innerHTML = html;
+}
 
-  if (state.ui.modal.type === 'addMeal') {
-    root.innerHTML = renderAddMealModal(state.ui.modal.data);
+function renderSheetHtml() {
+  const sh = state.ui.sheet;
+  let body = '';
+  if (sh.type === 'confirm') {
+    body = `
+      <div class="sheet-text">${escapeHtml(sh.text)}</div>
+      <div class="sheet-actions">
+        ${sh.actions.map((a, i) => `<button class="btn btn-full ${a.primary ? '' : (a.danger ? 'btn-danger' : 'btn-secondary')}" onclick="sheetAction(${i})">${escapeHtml(a.label)}</button>`).join('')}
+      </div>`;
+  } else if (sh.type === 'smoke') {
+    body = `
+      <div class="field">
+        <label class="field-label">Дата</label>
+        <input type="date" class="input" value="${sh.data.date}" max="${todayStr()}" onchange="sheetData('date', this.value)">
+      </div>
+      <div class="field">
+        <label class="field-label">Сколько сигарет</label>
+        <input type="number" inputmode="numeric" class="input" value="${sh.data.count}" oninput="sheetData('count', this.value)">
+      </div>
+      <div class="sheet-actions"><button class="btn btn-full" onclick="saveSmokeSheet()">Записать</button></div>`;
+  } else if (sh.type === 'alcohol') {
+    const dr = DRINKS.find(x => x.id === sh.data.preset) || DRINKS[0];
+    body = `
+      <div class="field">
+        <label class="field-label">Дата</label>
+        <input type="date" class="input" value="${sh.data.date}" max="${todayStr()}" onchange="sheetData('date', this.value)">
+      </div>
+      <div class="field">
+        <label class="field-label">Что</label>
+        <select class="input" onchange="alcoholPreset(this.value)">
+          ${DRINKS.map(x => `<option value="${x.id}" ${x.id === dr.id ? 'selected' : ''}>${escapeHtml(x.label)}</option>`).join('')}
+        </select>
+      </div>
+      ${dr.id === 'other' ? `
+      <div class="field">
+        <label class="field-label">Напиток</label>
+        <input type="text" class="input" value="${escapeHtml(sh.data.drink)}" placeholder="Например: сидр" oninput="sheetData('drink', this.value)">
+      </div>` : ''}
+      <div class="field">
+        <label class="field-label">Сколько</label>
+        <input type="text" class="input" value="${escapeHtml(sh.data.amount)}" placeholder="0,5 л, 2 бокала…" oninput="sheetData('amount', this.value)">
+      </div>
+      ${dr.kcal > 0 ? `
+      <label class="check-line">
+        <input type="checkbox" ${sh.data.addKcal ? 'checked' : ''} onchange="sheetData('addKcal', this.checked)">
+        Добавить ${dr.kcal} ккал в дневник этого дня
+      </label>` : ''}
+      <div class="sheet-actions"><button class="btn btn-full" onclick="saveAlcoholSheet()">Записать</button></div>`;
   }
+  return `
+    <div class="modal-overlay" onclick="if(event.target===this)closeSheet()">
+      <div class="modal">
+        <div class="modal-head">
+          <div class="modal-title">${escapeHtml(sh.title)}</div>
+          <button class="modal-close" onclick="closeSheet()" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="modal-body">${body}</div>
+      </div>
+    </div>`;
 }
 
 function renderAddMealModal(data) {
@@ -1998,7 +2550,7 @@ function renderAddMealModal(data) {
       <div class="modal">
         <div class="modal-head">
           <div class="modal-title">Добавить приём пищи</div>
-          <button class="modal-close" onclick="closeModal()">✕</button>
+          <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
         </div>
         <div class="modal-body">
           <div class="food-search-tabs">
@@ -2011,19 +2563,14 @@ function renderAddMealModal(data) {
           ${tab === 'quick' ? renderQuickTab(data) : ''}
         </div>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
-function renderTemplatesTab(data) {
+function renderTemplatesTab() {
   return `
     <div class="tpl-grid">
       ${TEMPLATES.map((t, i) => {
-        // Calculate template total
-        const items = t.items.map(it => {
-          const f = FOODS.find(ff => ff.name === it.foodName);
-          return f ? calcItem(f, it.qty) : null;
-        }).filter(Boolean);
+        const items = templateItems(t);
         const totalKcal = items.reduce((a, x) => a + x.kcal, 0);
         const totalP = items.reduce((a, x) => a + x.p, 0);
         return `
@@ -2031,15 +2578,13 @@ function renderTemplatesTab(data) {
             <span class="tpl-emoji">${t.emoji}</span>
             <div class="tpl-name">${escapeHtml(t.name)}</div>
             <div class="tpl-kcal">${Math.round(totalKcal)} ккал · ${Math.round(totalP)} г белка</div>
-          </button>
-        `;
+          </button>`;
       }).join('')}
     </div>
-  `;
+    <div class="card-sub" style="text-align:center">Граммовку можно поправить: добавь из базы и удали лишнее</div>`;
 }
 
 function renderDatabaseTab(data) {
-  // If a food is selected, show qty selector
   if (data.selectedFood) {
     const f = data.selectedFood;
     const qty = data.qty || (f.unit === 'г' || f.unit === 'мл' ? 100 : 1);
@@ -2060,11 +2605,9 @@ function renderDatabaseTab(data) {
       </div>
       <button class="btn btn-full" onclick="addFoodToDraft()">Добавить</button>
       <button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="backToDatabase()">← Назад к списку</button>
-      ${renderDraft(data)}
-    `;
+      ${renderDraft(data)}`;
   }
 
-  // Создание своего продукта
   if (data.creatingFood) {
     const cf = data.newFood || { name: '', kcal: '', p: '', f: '', c: '', fib: '', per: 100, unit: 'г' };
     return `
@@ -2072,90 +2615,66 @@ function renderDatabaseTab(data) {
         <div class="preview-name" style="margin-bottom:12px">Новый продукт</div>
         <div class="field">
           <label class="field-label">Название</label>
-          <input type="text" class="input" placeholder="Например: Сыр Чеддер"
-            value="${escapeHtml(cf.name)}" oninput="updateNewFood('name', this.value)">
+          <input type="text" class="input" placeholder="Например: Сыр Чеддер" value="${escapeHtml(cf.name)}" oninput="updateNewFood('name', this.value)">
         </div>
         <div class="field-grid-2">
           <div class="field">
             <label class="field-label">Единица</label>
             <select class="input" onchange="updateNewFood('unit', this.value)">
-              <option value="г" ${cf.unit==='г'?'selected':''}>г (100 г)</option>
-              <option value="мл" ${cf.unit==='мл'?'selected':''}>мл (100 мл)</option>
-              <option value="шт" ${cf.unit==='шт'?'selected':''}>штука</option>
-              <option value="порция" ${cf.unit==='порция'?'selected':''}>порция</option>
-              <option value="ст.л." ${cf.unit==='ст.л.'?'selected':''}>ст. ложка</option>
-              <option value="ч.л." ${cf.unit==='ч.л.'?'selected':''}>ч. ложка</option>
+              <option value="г" ${cf.unit === 'г' ? 'selected' : ''}>г (100 г)</option>
+              <option value="мл" ${cf.unit === 'мл' ? 'selected' : ''}>мл (100 мл)</option>
+              <option value="шт" ${cf.unit === 'шт' ? 'selected' : ''}>штука</option>
+              <option value="порция" ${cf.unit === 'порция' ? 'selected' : ''}>порция</option>
+              <option value="ст.л." ${cf.unit === 'ст.л.' ? 'selected' : ''}>ст. ложка</option>
+              <option value="ч.л." ${cf.unit === 'ч.л.' ? 'selected' : ''}>ч. ложка</option>
             </select>
           </div>
           <div class="field">
             <label class="field-label">КБЖУ за</label>
-            <input type="number" inputmode="numeric" class="input"
-              value="${cf.per}" onchange="updateNewFood('per', this.value)">
+            <input type="number" inputmode="numeric" class="input" value="${cf.per}" onchange="updateNewFood('per', this.value)">
           </div>
         </div>
         <div class="field-grid-2">
           <div class="field">
             <label class="field-label">Калории</label>
-            <input type="number" inputmode="numeric" class="input" placeholder="ккал"
-              value="${cf.kcal}" oninput="updateNewFood('kcal', this.value)">
+            <input type="number" inputmode="numeric" class="input" placeholder="ккал" value="${cf.kcal}" oninput="updateNewFood('kcal', this.value)">
           </div>
           <div class="field">
             <label class="field-label">Белки, г</label>
-            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г"
-              value="${cf.p}" oninput="updateNewFood('p', this.value)">
+            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г" value="${cf.p}" oninput="updateNewFood('p', this.value)">
           </div>
           <div class="field">
             <label class="field-label">Жиры, г</label>
-            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г"
-              value="${cf.f}" oninput="updateNewFood('f', this.value)">
+            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г" value="${cf.f}" oninput="updateNewFood('f', this.value)">
           </div>
           <div class="field">
             <label class="field-label">Углеводы, г</label>
-            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г"
-              value="${cf.c}" oninput="updateNewFood('c', this.value)">
+            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г" value="${cf.c}" oninput="updateNewFood('c', this.value)">
           </div>
           <div class="field">
             <label class="field-label">Клетчатка, г</label>
-            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г"
-              value="${cf.fib || ''}" oninput="updateNewFood('fib', this.value)">
+            <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="г" value="${cf.fib || ''}" oninput="updateNewFood('fib', this.value)">
           </div>
         </div>
       </div>
       <button class="btn btn-full" onclick="saveNewFood()">Сохранить продукт</button>
-      <button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="cancelNewFood()">← Отмена</button>
-    `;
+      <button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="cancelNewFood()">← Отмена</button>`;
   }
 
-  // Search
   const search = (data.search || '').toLowerCase().trim();
   const allFoods = getAllFoods();
-  let filtered = allFoods;
-  if (search) {
-    filtered = allFoods.filter(f => {
-      if (f.name.toLowerCase().includes(search)) return true;
-      for (const m of (f.match || [])) {
-        if (m.includes(search) || search.includes(m)) return true;
-      }
-      return false;
-    });
-  }
-
-  // Group by category
+  const filtered = !search ? allFoods : allFoods.filter(f => {
+    if (f.name.toLowerCase().includes(search)) return true;
+    return (f.match || []).some(m => m.includes(search) || search.includes(m));
+  });
   const byCat = {};
-  for (const f of filtered) {
-    if (!byCat[f.cat]) byCat[f.cat] = [];
-    byCat[f.cat].push(f);
-  }
-
-  // Кастомная категория для customFoods
-  const customCat = { id: 'custom', name: 'Мои продукты', emoji: '⭐' };
-  const cats = [customCat, ...FOOD_CATEGORIES];
+  for (const f of filtered) (byCat[f.cat] = byCat[f.cat] || []).push(f);
+  const cats = [{ id: 'custom', name: 'Мои продукты', emoji: '⭐' }, ...FOOD_CATEGORIES];
 
   return `
     ${renderDraft(data)}
     <div class="search-row">
-      <input type="text" class="input search-input" placeholder="🔍 Поиск продукта..."
-        value="${escapeHtml(data.search || '')}" oninput="updateSearch(this.value)">
+      <input type="text" class="input search-input" placeholder="🔍 Поиск продукта..." value="${escapeHtml(data.search || '')}" oninput="updateSearch(this.value)">
       <button class="btn btn-sm" onclick="startCreateFood()">+ Свой</button>
     </div>
     ${filtered.length === 0 ? `<div class="empty">Ничего не найдено<br><button class="btn btn-sm" style="margin-top:10px" onclick="startCreateFood()">Создать «${escapeHtml(search)}»</button></div>` : ''}
@@ -2165,21 +2684,17 @@ function renderDatabaseTab(data) {
         <div class="food-item" onclick="selectFoodByObj(${escapeHtml(JSON.stringify(f.name))})">
           <div class="food-item-info">
             <div class="food-item-name">${escapeHtml(f.name)}${f.custom ? ' <span style="color:var(--purple); font-size:11px">★</span>' : ''}</div>
-            <div class="food-item-meta">${f.kcal} ккал · ${f.p}Б ${f.f}Ж ${f.c}У · за ${f.per} ${f.unit}</div>
+            <div class="food-item-meta">${f.kcal} ккал · ${f.p}Б ${f.f}Ж ${f.c}У · за ${f.unit === 'г' || f.unit === 'мл' ? f.per + ' ' : '1 '}${escapeHtml(f.unit)}</div>
           </div>
-          <button class="food-item-add">+</button>
-        </div>
-      `).join('')}
-    `).join('')}
-  `;
+          <button class="food-item-add" aria-label="Добавить">+</button>
+        </div>`).join('')}
+    `).join('')}`;
 }
 
 function renderDraft(data) {
   const draft = data.draft || [];
   if (draft.length === 0) return '';
-  const totals = draft.reduce((a, x) => ({
-    kcal: a.kcal + x.kcal, p: a.p + x.p, f: a.f + x.f, c: a.c + x.c
-  }), { kcal: 0, p: 0, f: 0, c: 0 });
+  const totals = draft.reduce((a, x) => ({ kcal: a.kcal + x.kcal, p: a.p + x.p, f: a.f + x.f, c: a.c + x.c }), { kcal: 0, p: 0, f: 0, c: 0 });
   return `
     <div class="preview-box" style="margin-bottom:16px">
       <div class="preview-name">Черновик приёма пищи</div>
@@ -2187,11 +2702,10 @@ function renderDraft(data) {
         ${draft.map((it, i) => `
           <div class="meal-item">
             <span class="meal-item-name">${escapeHtml(it.foodName)}</span>
-            <span class="meal-item-qty">${it.qty} ${it.unit}</span>
+            <span class="meal-item-qty">${it.qty} ${escapeHtml(it.unit)}</span>
             <span class="meal-item-kcal">${Math.round(it.kcal)} ккал</span>
-            <button class="meal-action-btn danger" onclick="removeDraftItem(${i})">×</button>
-          </div>
-        `).join('')}
+            <button class="meal-action-btn danger" onclick="removeDraftItem(${i})" aria-label="Убрать">×</button>
+          </div>`).join('')}
       </div>
       <div class="preview-kcal">${Math.round(totals.kcal)} ккал</div>
       <div class="preview-macros">
@@ -2211,301 +2725,174 @@ function renderDraft(data) {
       </div>
     </div>
     <button class="btn btn-full" onclick="saveDraftMeal()">Сохранить приём пищи</button>
-    <div style="height:16px"></div>
-  `;
+    <div style="height:16px"></div>`;
 }
 
 function renderQuickTab(data) {
   const q = data.quick || { name: '', kcal: '', p: '', f: '', c: '', fib: '' };
-  const time = data.mealTime || (() => {
-    const n = new Date();
-    return `${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
-  })();
+  const time = data.mealTime || '';
   return `
     <div class="tip" style="margin-bottom:14px">
       <span class="tip-label">Идея</span>
-      Спроси у ChatGPT КБЖУ блюда (по фото или описанию) — он выдаст цифры, включая клетчатку. Забей их сюда: одно блюдо = одна запись.
+      Спроси у Claude КБЖУ блюда по фото или описанию — забей цифры сюда, одно блюдо = одна запись.
     </div>
     <div class="field">
       <label class="field-label">Что съел</label>
-      <input type="text" class="input" id="quickName" placeholder="Шницель с картофелем · Суп с лапшой · ..."
-        value="${escapeHtml(q.name)}" oninput="updateQuickField('name', this.value)">
+      <input type="text" class="input" placeholder="Шницель с картофелем · Суп с лапшой · ..." value="${escapeHtml(q.name)}" oninput="updateQuickField('name', this.value)">
     </div>
     <div class="field-grid-2">
       <div class="field">
         <label class="field-label">Калории, ккал</label>
-        <input type="number" inputmode="numeric" class="input" id="quickKcal" placeholder="0"
-          value="${q.kcal}" oninput="updateQuickField('kcal', this.value)">
+        <input type="number" inputmode="numeric" class="input" placeholder="0" value="${q.kcal}" oninput="updateQuickField('kcal', this.value)">
       </div>
       <div class="field">
         <label class="field-label">Время</label>
-        <input type="time" class="input" value="${escapeHtml(time)}"
-          oninput="updateDraftMeta('mealTime', this.value)">
+        <input type="time" class="input" value="${escapeHtml(time)}" oninput="updateDraftMeta('mealTime', this.value)">
       </div>
     </div>
     <div class="field-grid-2">
       <div class="field">
         <label class="field-label">Белки, г</label>
-        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0"
-          value="${q.p}" oninput="updateQuickField('p', this.value)">
+        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0" value="${q.p}" oninput="updateQuickField('p', this.value)">
       </div>
       <div class="field">
         <label class="field-label">Жиры, г</label>
-        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0"
-          value="${q.f}" oninput="updateQuickField('f', this.value)">
+        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0" value="${q.f}" oninput="updateQuickField('f', this.value)">
       </div>
     </div>
     <div class="field-grid-2">
       <div class="field">
         <label class="field-label">Углеводы, г</label>
-        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0"
-          value="${q.c}" oninput="updateQuickField('c', this.value)">
+        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0" value="${q.c}" oninput="updateQuickField('c', this.value)">
       </div>
       <div class="field">
         <label class="field-label">Клетчатка, г</label>
-        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0"
-          value="${q.fib || ''}" oninput="updateQuickField('fib', this.value)">
+        <input type="number" inputmode="decimal" step="0.1" class="input" placeholder="0" value="${q.fib || ''}" oninput="updateQuickField('fib', this.value)">
       </div>
     </div>
     <div class="preview-box" id="quickPreview" style="margin-top:14px">
       <div class="preview-name">${escapeHtml(q.name || 'Запись')}</div>
       <div class="preview-kcal">${q.kcal || 0} ккал</div>
       <div class="preview-macros">
-        <span>Б ${q.p || 0} г</span>
-        <span>Ж ${q.f || 0} г</span>
-        <span>У ${q.c || 0} г</span>
-        <span>Кл ${q.fib || 0} г</span>
+        <span>Б ${q.p || 0} г</span><span>Ж ${q.f || 0} г</span><span>У ${q.c || 0} г</span><span>Кл ${q.fib || 0} г</span>
       </div>
     </div>
-    <button class="btn btn-full" style="margin-top:14px" onclick="saveQuickMeal()">Сохранить</button>
-  `;
+    <button class="btn btn-full" style="margin-top:14px" onclick="saveQuickMeal()">Сохранить</button>`;
 }
 
 // ===== ACTIONS =====
-window.switchTab = function(tab) { state.ui.tab = tab; render(); };
-window.switchHabitTab = function(tab) { state.ui.habitTab = tab; render(); };
-window.selectDate = function(date) { state.ui.selectedDate = date; render(); };
+window.switchTab = function (tab) { state.ui.tab = tab; render(); window.scrollTo(0, 0); };
+window.switchHabitTab = function (tab) { state.ui.habitTab = tab; render(); };
+window.selectDate = function (date) { state.ui.selectedDate = date; render(); };
 
-window.toggleExercise = function(date, id) {
+window.updateMeasure = function (date, field, value) {
   const log = getLog(date);
-  log.exercises[id] = !log.exercises[id];
-  saveState(); render();
-};
-
-window.updateField = function(date, field, value, type) {
-  const log = getLog(date);
-  if (type === 'float') log[field] = value === '' ? null : parseFloat(value);
-  else if (type === 'int') log[field] = value === '' ? null : parseInt(value);
-  else log[field] = value;
+  if (field === 'notes') log.notes = value;
+  else {
+    const v = parseFloat(String(value).replace(',', '.'));
+    log[field] = isNaN(v) ? null : v;
+  }
   saveState();
-  // Точечный апдейт верхних статов без полного render — иначе ввод слетает
-  if (field === 'weight') {
-    const el = document.getElementById('stat-weight-val');
-    const delta = document.getElementById('stat-weight-delta');
-    const cw = getLastWeight();
-    const wd = cw - state.config.startWeight;
-    if (el) el.textContent = cw;
-    if (delta) {
-      delta.textContent = wd === 0 ? '—' : (wd > 0 ? '+' : '') + wd.toFixed(1) + ' кг';
-      delta.className = 'stat-delta ' + (wd < 0 ? 'pos' : wd > 0 ? 'neg' : '');
-    }
-  }
-  if (field === 'pullups') {
-    const el = document.getElementById('stat-pullups-val');
-    if (el) el.textContent = getMaxPullups();
-  }
+  // Точечно обновляем статистику, не перерисовывая поля ввода
+  const st = document.getElementById('stats');
+  if (st) st.outerHTML = renderStats(state.ui.selectedDate || todayStr());
 };
 
-window.updateConfig = function(key, value) {
+window.updateConfig = function (key, value) {
   state.config[key] = parseFloat(value) || 0;
   saveState(); render();
 };
 
-window.updateStartDate = function(value) {
-  if (!value) return;
-  state.config.startDate = value;
-  saveState();
-  render();
+window.setNum = function (date, field, value) {
+  const log = getLog(date);
+  const v = parseInt(value, 10);
+  log[field] = isNaN(v) ? null : v;
+  saveState(); render();
+};
+window.addNum = function (date, field, n) {
+  const log = getLog(date);
+  log[field] = (log[field] || 0) + n;
+  saveState(); render();
 };
 
-window.addWater = function(date, ml) {
+window.addWater = function (date, ml) {
   const log = getLog(date);
   log.water = (log.water || 0) + ml;
   saveState(); render();
 };
-
-window.resetWater = function(date) {
-  const log = getLog(date);
-  log.water = 0;
+window.resetWater = function (date) {
+  getLog(date).water = 0;
   saveState(); render();
 };
 
-window.addSteps = function(date, n) {
-  const log = getLog(date);
-  log.steps = (log.steps || 0) + n;
-  saveState(); render();
-};
-
-window.addSwim = function(date, m) {
-  const log = getLog(date);
-  log.swim = (log.swim || 0) + m;
-  saveState(); render();
-};
-
-window.setSteps = function(date, value) {
-  const log = getLog(date);
-  log.steps = value === '' ? null : parseInt(value);
-  saveState(); render();
-};
-
-window.setSwim = function(date, value) {
-  const log = getLog(date);
-  log.swim = value === '' ? null : parseInt(value);
-  saveState(); render();
-};
-
-window.resetSteps = function(date) {
-  const log = getLog(date);
-  log.steps = null;
-  saveState(); render();
-};
-
-window.resetSwim = function(date) {
-  const log = getLog(date);
-  log.swim = null;
-  saveState(); render();
-};
-
-window.addCardio = function(date, min) {
-  const log = getLog(date);
-  log.cardio = (log.cardio || 0) + min;
-  saveState(); render();
-};
-
-window.setCardio = function(date, value) {
-  const log = getLog(date);
-  log.cardio = value === '' ? null : parseInt(value);
-  saveState(); render();
-};
-
-window.resetCardio = function(date) {
-  const log = getLog(date);
-  log.cardio = null;
-  saveState(); render();
-};
-
-// ===== MODAL CONTROL =====
-window.openAddMeal = function(date) {
+// ===== MEAL MODAL =====
+window.openAddMeal = function (date) {
   const now = new Date();
-  const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   state.ui.modal = {
     type: 'addMeal',
-    data: {
-      date: date,
-      tab: 'templates',
-      draft: [],
-      mealName: '',
-      mealTime: time,
-      selectedFood: null,
-      text: '',
-      parsed: []
-    }
+    data: { date, tab: 'templates', draft: [], mealName: '', mealTime: time, selectedFood: null }
   };
   renderModal();
 };
 
-window.closeModal = function() {
-  state.ui.modal = null;
-  renderModal();
-};
+window.closeModal = function () { state.ui.modal = null; renderModal(); };
 
-window.setModalTab = function(tab) {
+window.setModalTab = function (tab) {
   state.ui.modal.data.tab = tab;
   state.ui.modal.data.selectedFood = null;
   renderModal();
 };
 
-window.applyTemplate = function(idx) {
+window.applyTemplate = function (idx) {
   const t = TEMPLATES[idx];
-  const items = t.items.map(it => {
-    const f = FOODS.find(ff => ff.name === it.foodName);
-    return f ? calcItem(f, it.qty) : null;
-  }).filter(Boolean);
-
   const date = state.ui.modal.data.date;
-  const log = getLog(date);
-  log.meals.push({
-    id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-    name: t.name,
-    time: t.time,
-    items: items
-  });
+  getLog(date).meals.push({ id: newId(), name: t.name, time: t.time, items: templateItems(t) });
   saveState();
-  closeModal();
+  state.ui.modal = null;
   render();
+  toast(`Добавлено: ${t.name}`);
 };
 
-window.selectFoodFromDb = function(idx) {
-  const f = FOODS[idx];
-  state.ui.modal.data.selectedFood = f;
-  state.ui.modal.data.qty = (f.unit === 'г' || f.unit === 'мл') ? 100 : 1;
-  renderModal();
-};
-
-window.selectFoodByObj = function(name) {
-  const all = getAllFoods();
-  const f = all.find(x => x.name === name);
+window.selectFoodByObj = function (name) {
+  const f = getAllFoods().find(x => x.name === name);
   if (!f) return;
   state.ui.modal.data.selectedFood = f;
   state.ui.modal.data.qty = (f.unit === 'г' || f.unit === 'мл') ? 100 : 1;
   renderModal();
 };
 
-window.updateSearch = function(val) {
+window.updateSearch = function (val) {
   state.ui.modal.data.search = val;
-  // Inline update without full re-render to keep focus
-  const root = document.getElementById('modal-root');
-  if (root) {
-    const focused = document.activeElement;
-    const wasFocused = focused && focused.classList.contains('search-input');
-    const cursorPos = wasFocused ? focused.selectionStart : null;
-    renderModal();
-    if (wasFocused) {
-      const newInput = document.querySelector('.search-input');
-      if (newInput) {
-        newInput.focus();
-        if (cursorPos !== null) newInput.setSelectionRange(cursorPos, cursorPos);
-      }
+  const focused = document.activeElement;
+  const wasFocused = focused && focused.classList.contains('search-input');
+  const cursorPos = wasFocused ? focused.selectionStart : null;
+  renderModal();
+  if (wasFocused) {
+    const newInput = document.querySelector('.search-input');
+    if (newInput) {
+      newInput.focus();
+      if (cursorPos !== null) newInput.setSelectionRange(cursorPos, cursorPos);
     }
   }
 };
 
-window.startCreateFood = function() {
+window.startCreateFood = function () {
   state.ui.modal.data.creatingFood = true;
-  const search = state.ui.modal.data.search || '';
-  state.ui.modal.data.newFood = {
-    name: search, kcal: '', p: '', f: '', c: '', fib: '', per: 100, unit: 'г'
-  };
+  state.ui.modal.data.newFood = { name: state.ui.modal.data.search || '', kcal: '', p: '', f: '', c: '', fib: '', per: 100, unit: 'г' };
   renderModal();
 };
-
-window.updateNewFood = function(field, value) {
-  if (!state.ui.modal.data.newFood) return;
-  state.ui.modal.data.newFood[field] = value;
+window.updateNewFood = function (field, value) {
+  if (state.ui.modal.data.newFood) state.ui.modal.data.newFood[field] = value;
 };
-
-window.cancelNewFood = function() {
+window.cancelNewFood = function () {
   state.ui.modal.data.creatingFood = false;
   state.ui.modal.data.newFood = null;
   renderModal();
 };
-
-window.saveNewFood = function() {
+window.saveNewFood = function () {
   const cf = state.ui.modal.data.newFood;
-  if (!cf || !cf.name || cf.kcal === '') {
-    alert('Заполни хотя бы название и калории');
-    return;
-  }
+  if (!cf || !cf.name || cf.kcal === '') { toast('Заполни хотя бы название и калории'); return; }
   const food = {
     name: cf.name.trim(),
     kcal: parseFloat(cf.kcal) || 0,
@@ -2518,25 +2905,21 @@ window.saveNewFood = function() {
     cat: 'custom',
     match: [cf.name.toLowerCase().trim()]
   };
-  if (!state.customFoods) state.customFoods = [];
   state.customFoods.push(food);
   saveState();
-  state.ui.modal.data.creatingFood = false;
-  state.ui.modal.data.newFood = null;
-  state.ui.modal.data.selectedFood = food;
-  state.ui.modal.data.qty = (food.unit === 'г' || food.unit === 'мл') ? 100 : 1;
+  const d = state.ui.modal.data;
+  d.creatingFood = false;
+  d.newFood = null;
+  d.selectedFood = { ...food, custom: true };
+  d.qty = (food.unit === 'г' || food.unit === 'мл') ? 100 : 1;
   renderModal();
 };
 
-window.backToDatabase = function() {
-  state.ui.modal.data.selectedFood = null;
-  renderModal();
-};
+window.backToDatabase = function () { state.ui.modal.data.selectedFood = null; renderModal(); };
 
-window.updateModalQty = function(val) {
+window.updateModalQty = function (val) {
   const qty = parseFloat(val) || 0;
   state.ui.modal.data.qty = qty;
-  // Точечный апдейт preview без полной перерисовки модалки (иначе ввод слетает)
   const f = state.ui.modal.data.selectedFood;
   if (!f) return;
   const item = calcItem(f, qty);
@@ -2545,155 +2928,96 @@ window.updateModalQty = function(val) {
     const kcalEl = previewBox.querySelector('.preview-kcal');
     const macrosEl = previewBox.querySelector('.preview-macros');
     if (kcalEl) kcalEl.textContent = item.kcal + ' ккал';
-    if (macrosEl) macrosEl.innerHTML =
-      `<span>Б ${item.p} г</span><span>Ж ${item.f} г</span><span>У ${item.c} г</span>`;
+    if (macrosEl) macrosEl.innerHTML = `<span>Б ${item.p} г</span><span>Ж ${item.f} г</span><span>У ${item.c} г</span>`;
   }
 };
 
-window.addFoodToDraft = function() {
+window.addFoodToDraft = function () {
   const d = state.ui.modal.data;
   if (!d.selectedFood || !d.qty) return;
-  const item = calcItem(d.selectedFood, d.qty);
-  if (!d.draft) d.draft = [];
-  d.draft.push(item);
+  (d.draft = d.draft || []).push(calcItem(d.selectedFood, d.qty));
   d.selectedFood = null;
   renderModal();
 };
+window.removeDraftItem = function (idx) { state.ui.modal.data.draft.splice(idx, 1); renderModal(); };
+window.updateDraftMeta = function (field, value) { state.ui.modal.data[field] = value; };
 
-window.removeDraftItem = function(idx) {
-  state.ui.modal.data.draft.splice(idx, 1);
-  renderModal();
-};
-
-window.updateDraftMeta = function(field, value) {
-  state.ui.modal.data[field] = value;
-};
-
-window.saveDraftMeal = function() {
+window.saveDraftMeal = function () {
   const d = state.ui.modal.data;
-  if (!d.draft || d.draft.length === 0) {
-    alert('Добавь хотя бы один продукт');
-    return;
-  }
-  const log = getLog(d.date);
-  log.meals.push({
-    id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-    name: d.mealName || 'Приём пищи',
-    time: d.mealTime || '',
-    items: d.draft
-  });
+  if (!d.draft || d.draft.length === 0) { toast('Добавь хотя бы один продукт'); return; }
+  getLog(d.date).meals.push({ id: newId(), name: d.mealName || 'Приём пищи', time: d.mealTime || '', items: d.draft });
   saveState();
-  closeModal();
+  state.ui.modal = null;
   render();
 };
 
-window.updateQuickField = function(field, value) {
+window.updateQuickField = function (field, value) {
   const d = state.ui.modal.data;
   if (!d.quick) d.quick = { name: '', kcal: '', p: '', f: '', c: '', fib: '' };
   d.quick[field] = value;
-  // Точечный апдейт превью без перерисовки всей формы
   const preview = document.getElementById('quickPreview');
   if (preview) {
     const q = d.quick;
     preview.innerHTML = `
       <div class="preview-name">${escapeHtml(q.name || 'Запись')}</div>
-      <div class="preview-kcal">${q.kcal || 0} ккал</div>
+      <div class="preview-kcal">${escapeHtml(q.kcal || 0)} ккал</div>
       <div class="preview-macros">
-        <span>Б ${q.p || 0} г</span>
-        <span>Ж ${q.f || 0} г</span>
-        <span>У ${q.c || 0} г</span>
-        <span>Кл ${q.fib || 0} г</span>
-      </div>
-    `;
+        <span>Б ${escapeHtml(q.p || 0)} г</span><span>Ж ${escapeHtml(q.f || 0)} г</span><span>У ${escapeHtml(q.c || 0)} г</span><span>Кл ${escapeHtml(q.fib || 0)} г</span>
+      </div>`;
   }
 };
 
-window.saveQuickMeal = function() {
+window.saveQuickMeal = function () {
   const d = state.ui.modal.data;
   const q = d.quick || {};
   const kcal = parseFloat(q.kcal) || 0;
-  if (kcal === 0 && !q.p && !q.f && !q.c) {
-    alert('Введи хотя бы калории');
-    return;
-  }
-  const log = getLog(d.date);
-  log.meals.push({
-    id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+  if (kcal === 0 && !q.p && !q.f && !q.c) { toast('Введи хотя бы калории'); return; }
+  getLog(d.date).meals.push({
+    id: newId(),
     name: q.name || 'Приём пищи',
     time: d.mealTime || '',
     items: [{
-      foodName: q.name || 'Свободный ввод',
-      qty: 1,
-      unit: 'порция',
-      kcal: kcal,
-      p: parseFloat(q.p) || 0,
-      f: parseFloat(q.f) || 0,
-      c: parseFloat(q.c) || 0,
-      fib: parseFloat(q.fib) || 0
+      foodName: q.name || 'Свободный ввод', qty: 1, unit: 'порция', kcal,
+      p: parseFloat(q.p) || 0, f: parseFloat(q.f) || 0, c: parseFloat(q.c) || 0, fib: parseFloat(q.fib) || 0
     }]
   });
   saveState();
-  closeModal();
+  state.ui.modal = null;
   render();
 };
 
-window.deleteMeal = function(date, mealId) {
+window.deleteMeal = function (date, mealId) {
   const log = getLog(date);
   const idx = log.meals.findIndex(m => m.id === mealId);
   if (idx !== -1) log.meals.splice(idx, 1);
-  saveState();
-  render();
+  saveState(); render();
 };
 
-// ===== HABITS =====
-window.logSmoking = function() {
+// ===== HABITS ACTIONS =====
+window.logSmoking = function () {
   const today = todayStr();
-  const existingToday = state.habits.smoking.find(e => e.date === today);
-  if (existingToday) existingToday.count = (existingToday.count || 0) + 1;
+  const ex = state.habits.smoking.find(e => e.date === today);
+  if (ex) ex.count = (ex.count || 0) + 1;
   else state.habits.smoking.push({ date: today, count: 1 });
   saveState(); render();
 };
-
-window.undoSmoking = function() {
+window.undoSmoking = function () {
   const today = todayStr();
-  const existingToday = state.habits.smoking.find(e => e.date === today);
-  if (existingToday) {
-    existingToday.count = (existingToday.count || 0) - 1;
-    if (existingToday.count <= 0) {
-      const idx = state.habits.smoking.indexOf(existingToday);
-      state.habits.smoking.splice(idx, 1);
-    }
+  const ex = state.habits.smoking.find(e => e.date === today);
+  if (ex) {
+    ex.count = (ex.count || 0) - 1;
+    if (ex.count <= 0) state.habits.smoking.splice(state.habits.smoking.indexOf(ex), 1);
   }
   saveState(); render();
 };
+window.deleteSmoking = function (idx) { state.habits.smoking.splice(idx, 1); saveState(); render(); };
+window.deleteAlcohol = function (idx) { state.habits.alcohol.splice(idx, 1); saveState(); render(); };
 
-window.deleteSmoking = function(idx) {
-  state.habits.smoking.splice(idx, 1);
-  saveState(); render();
-};
-
-window.addAlcohol = function() {
-  const today = todayStr();
-  const date = prompt('Дата (YYYY-MM-DD), пусто = сегодня:', today);
-  const finalDate = date || today;
-  const drink = prompt('Что пил? (Например: Пиво, Вино, Виски)');
-  if (!drink) return;
-  const amount = prompt('Сколько? (Например: 500 мл, 2 бокала)');
-  if (amount === null) return;
-  state.habits.alcohol.push({ date: finalDate, drink, amount });
-  saveState(); render();
-};
-
-window.deleteAlcohol = function(idx) {
-  state.habits.alcohol.splice(idx, 1);
-  saveState(); render();
-};
-
-// ===== EXPORT =====
-window.exportData = function() {
+// ===== EXPORT / IMPORT / RESET =====
+window.exportData = function () {
   const data = JSON.stringify({
-    config: state.config, logs: state.logs, habits: state.habits,
-    exportedAt: new Date().toISOString()
+    config: state.config, logs: state.logs, habits: state.habits, customFoods: state.customFoods,
+    appVersion: APP_VERSION, exportedAt: new Date().toISOString()
   }, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -2704,7 +3028,7 @@ window.exportData = function() {
   URL.revokeObjectURL(url);
 };
 
-window.importData = function() {
+window.importData = function () {
   const input = document.createElement('input');
   input.type = 'file';
   input.accept = '.json,application/json';
@@ -2715,31 +3039,15 @@ window.importData = function() {
     reader.onload = (ev) => {
       try {
         const data = JSON.parse(ev.target.result);
-        const importedStart = data.config && data.config.startDate;
-        const currentStart = state.config.startDate;
-
         if (data.logs) state.logs = data.logs;
         if (data.config) state.config = { ...state.config, ...data.config };
         if (data.habits) state.habits = { smoking: [], alcohol: [], ...data.habits };
         if (data.customFoods) state.customFoods = data.customFoods;
-
-        // Спрашиваем про дату старта, если она отличается
-        if (importedStart && importedStart !== currentStart) {
-          const today = todayStr();
-          const useToday = confirm(
-            `В импортированных данных дата старта программы: ${importedStart}\n\n` +
-            `OK = начать заново с сегодня (${today}). История сохранится, но день 1 = сегодня.\n` +
-            `Отмена = оставить дату ${importedStart} из импорта.`
-          );
-          if (useToday) {
-            state.config.startDate = today;
-          }
-        }
-
+        migrate();
         saveState(); render();
-        alert('Данные импортированы.');
+        toast('Данные импортированы');
       } catch (err) {
-        alert('Ошибка импорта: ' + err.message);
+        toast('Ошибка импорта: ' + err.message);
       }
     };
     reader.readAsText(file);
@@ -2747,22 +3055,25 @@ window.importData = function() {
   input.click();
 };
 
-window.resetAll = function() {
-  if (!confirm('Сбросить все данные? Это нельзя отменить.\nСовет: сначала сделай экспорт JSON.')) return;
-  state.logs = {};
-  state.habits = { smoking: [], alcohol: [] };
-  state.ui.selectedDate = null;
-  saveState(); render();
+window.resetAll = function () {
+  confirmSheet('Сбросить все данные?', 'Это нельзя отменить. Сначала сделай экспорт JSON.', [
+    { label: 'Отмена', primary: true },
+    { label: 'Сбросить', danger: true, fn: () => {
+      state.logs = {};
+      state.habits = { smoking: [], alcohol: [] };
+      state.ui.selectedDate = null;
+      saveState(); render();
+      toast('Данные сброшены');
+    } }
+  ]);
 };
 
 // ===== ОБНОВЛЕНИЕ ПРИЛОЖЕНИЯ =====
-// Принудительная перезагрузка мимо кэша (данные в localStorage не трогаются).
-window.hardReload = function() {
+window.hardReload = function () {
   location.replace(location.pathname + '?v=' + Date.now());
 };
 
-// Тянет с сервера свежий index.html, читает его версию и сравнивает с текущей.
-window.checkForUpdate = async function(manual) {
+window.checkForUpdate = async function (manual) {
   try {
     const res = await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
     const text = await res.text();
@@ -2770,16 +3081,22 @@ window.checkForUpdate = async function(manual) {
     const remote = m ? m[1] : null;
     if (remote && remote !== APP_VERSION) {
       if (manual) {
-        if (confirm('Доступна новая версия (' + remote + ').\nТекущая: ' + APP_VERSION + '.\nОбновить сейчас? Данные сохранятся.')) hardReload();
+        confirmSheet('Новая версия', `Доступна версия ${remote}, у тебя ${APP_VERSION}. Данные сохранятся.`, [
+          { label: 'Обновить', primary: true, fn: hardReload },
+          { label: 'Позже' }
+        ]);
       } else {
         showUpdateBanner(remote);
       }
       return;
     }
-    if (manual) alert('У тебя последняя версия (' + APP_VERSION + ').');
+    if (manual) toast(`У тебя последняя версия (${APP_VERSION})`);
   } catch (e) {
     if (manual) {
-      if (confirm('Не удалось проверить обновление (нет сети?).\nПерезагрузить страницу принудительно?')) hardReload();
+      confirmSheet('Не удалось проверить', 'Возможно, нет сети. Перезагрузить страницу принудительно?', [
+        { label: 'Перезагрузить', primary: true, fn: hardReload },
+        { label: 'Отмена' }
+      ]);
     }
   }
 };
@@ -2788,14 +3105,15 @@ function showUpdateBanner(remote) {
   if (document.getElementById('updateBanner')) return;
   const div = document.createElement('div');
   div.id = 'updateBanner';
-  div.style.cssText = 'position:sticky;top:0;z-index:9999;background:var(--accent,#2563eb);color:#fff;padding:11px 14px;text-align:center;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:center;';
-  div.innerHTML = 'Доступна новая версия (' + remote + ')'
+  div.style.cssText = 'position:sticky;top:0;z-index:999;background:var(--blue);color:#fff;padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:center;';
+  div.innerHTML = 'Доступна новая версия (' + escapeHtml(remote) + ')'
     + '<button onclick="hardReload()" style="background:#fff;color:#111;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;">Обновить</button>'
-    + '<button onclick="this.parentNode.remove()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;">×</button>';
+    + '<button onclick="this.parentNode.remove()" aria-label="Скрыть" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;">×</button>';
   document.body.insertBefore(div, document.body.firstChild);
 }
 
 loadState();
+migrate();
 render();
 checkForUpdate(false); // тихая проверка обновления при запуске
 </script>
