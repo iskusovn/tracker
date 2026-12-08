@@ -188,7 +188,11 @@ button { font-family: inherit; cursor: pointer; }
 .wo-meta { font-size: 13px; color: var(--text-2); margin-top: 4px; font-feature-settings: "tnum"; }
 .wo-tools { display: flex; gap: 8px; margin-top: 12px; }
 .wo-tools .input { flex: 1; padding: 10px 12px; font-size: 14px; }
-.wo-hint { font-size: 13px; color: var(--text-2); line-height: 1.45; margin-top: 10px; }
+.wo-hint { font-size: 13px; color: var(--text-2); line-height: 1.5; margin-top: 10px; white-space: pre-line; }
+.wo-hint b { color: var(--text); font-weight: 600; }
+.set-unit { font-size: 12px; font-weight: 500; color: var(--text-3); margin-left: 1px; }
+.step-btn.play-btn { color: var(--blue); font-size: 15px; }
+.place-seg { margin: 10px 0 4px; }
 .set-row {
   display: flex; align-items: center; gap: 10px;
   padding: 8px; margin: 0 -8px; border-radius: 10px;
@@ -748,26 +752,25 @@ const STORAGE_KEY = 'transformation_v4';   // не менять: в этом к�
 
 // Версия приложения. При каждом обновлении кода — увеличивается.
 // По ней приложение понимает, что на GitHub лежит более свежая сборка.
-const APP_VERSION = '2026.10.31-1';
+const APP_VERSION = '2026.12.08-1';
 
-// ===== СПРИНТ 31.10 – 23.11 =====
-const PROGRAM_ID = 'sprint-2026-11';
-const SPRINT_START = '2026-10-31';
-const HARD_FROM = '2026-11-07';            // с этой даты последний подход — в отказ
+// ===== СПРИНТ 9.12 – 31.12: живот + верх тела =====
+const PROGRAM_ID = 'sprint-2026-12';
+const SPRINT_START = '2026-12-09';
 
 const SPRINT_DEFAULTS = {
   startDate: SPRINT_START,
-  targetDays: 24,
-  startWeight: 74.5,
+  targetDays: 23,
+  startWeight: 71.5,
   height: 178,
   age: 30,
-  targetKcal: 2150,
-  targetProtein: 165,
+  targetKcal: 2100,
+  targetProtein: 160,
   targetFat: 60,
-  targetCarbs: 235,
-  targetFiber: 35,
+  targetCarbs: 230,
+  targetFiber: 30,
   targetWater: 3000,
-  targetSteps: 12000,
+  targetSteps: 11000,
   targetSwim: 1500
 };
 
@@ -834,6 +837,9 @@ const FOODS = [
   { name: 'Хлеб белый', kcal: 265, p: 8, f: 3.2, c: 50, fib: 2.7, per: 100, unit: 'г', cat: 'grain', match: ['хлеб белый', 'батон', 'белый хлеб'] },
   { name: 'Лаваш тонкий', kcal: 270, p: 9, f: 1, c: 56, fib: 2.2, per: 100, unit: 'г', cat: 'grain', match: ['лаваш'] },
   { name: 'Булгур варёный', kcal: 83, p: 3, f: 0.2, c: 19, fib: 4.5, per: 100, unit: 'г', cat: 'grain', match: ['булгур'] },
+  { name: 'Чечевица варёная', kcal: 116, p: 9, f: 0.4, c: 20, fib: 7.9, per: 100, unit: 'г', cat: 'grain', match: ['чечевица', 'чечевичный', 'сочиво', 'sočivo'] },
+  { name: 'Нут варёный', kcal: 164, p: 8.9, f: 2.6, c: 27, fib: 7.6, per: 100, unit: 'г', cat: 'grain', match: ['нут', 'хумус', 'leblebija'] },
+  { name: 'Фасоль варёная', kcal: 127, p: 8.7, f: 0.5, c: 23, fib: 6.4, per: 100, unit: 'г', cat: 'grain', match: ['фасоль', 'пасуль', 'pasulj'] },
 
   // 🥬 ОВОЩИ
   { name: 'Овощи микс (замороженные)', kcal: 40, p: 2.5, f: 0.4, c: 7, fib: 3, per: 100, unit: 'г', cat: 'veggies', match: ['овощи', 'овощи микс', 'замороженные овощи', 'смесь овощей'] },
@@ -887,11 +893,21 @@ const FOODS = [
 
 // Шаблоны быстрого добавления — под однообразный рацион
 const TEMPLATES = [
-  { emoji: '🍳', name: 'Завтрак: 4 яйца + ситни сир', time: '08:30', items: [
-    { foodName: 'Яйцо (большое)', qty: 4 },
-    { foodName: 'Ситни сир', qty: 100 },
+  { emoji: '🍳', name: 'Завтрак: 2 яйца + посни сир + овсянка', time: '08:30', items: [
+    { foodName: 'Яйцо (большое)', qty: 2 },
+    { foodName: 'Посни сир', qty: 200 },
     { foodName: 'Помидор', qty: 150 },
-    { foodName: 'Огурец', qty: 100 }
+    { foodName: 'Огурец', qty: 100 },
+    { foodName: 'Овсянка сухая', qty: 40 }
+  ] },
+  { emoji: '🥣', name: 'Обед: чечевица + овощи', time: '13:30', items: [
+    { foodName: 'Чечевица варёная', qty: 300 },
+    { foodName: 'Овощи микс (замороженные)', qty: 250 },
+    { foodName: 'Оливковое масло', qty: 1 },
+    { foodName: 'Яблоко (среднее)', qty: 1 }
+  ] },
+  { emoji: '🍎', name: 'Перекус: 2 яблока', time: '17:00', items: [
+    { foodName: 'Яблоко (среднее)', qty: 2 }
   ] },
   { emoji: '🥣', name: 'Завтрак: овсянка + протеин', time: '08:30', items: [
     { foodName: 'Овсянка сухая', qty: 60 },
@@ -914,7 +930,7 @@ const TEMPLATES = [
   ] },
   { emoji: '🍗', name: 'Ужин: грудка + рис + овощи', time: '20:00', items: [
     { foodName: 'Куриная грудка (готовая)', qty: 250 },
-    { foodName: 'Рис варёный', qty: 200 },
+    { foodName: 'Рис варёный', qty: 180 },
     { foodName: 'Овощи микс (замороженные)', qty: 300 }
   ] },
   { emoji: '🍗', name: 'Ужин: курица целиком + рис', time: '20:00', items: [
@@ -934,57 +950,207 @@ const DRINKS = [
 ];
 
 // ===== ПРОГРАММА ТРЕНИРОВОК =====
-// Каждое упражнение: name, reps (диапазон), rest (сек), hint (техника), key (в таблице силы), def (повторы по умолчанию)
+// Упражнение: name, reps (что показывать), rest (сек), def (повторы/секунды по умолчанию),
+// timed (держать по времени), light (лёгкие подходы без отказа), hint (техника)
 const EX = {
-  dips:        { name: 'Брусья', reps: '6–15', rest: 120, key: true,
-                 hint: 'Корпус чуть вперёд, опускайся до 90° в локтях — глубже не надо, бережём плечи. Легко — рюкзак с гирей. Нет брусьев — отжимания с ногами на скамье.' },
-  barExt:      { name: 'Разгибания на перекладине', reps: '8–15', rest: 90, key: true,
-                 hint: 'Французский жим своим весом. Перекладина на уровне пояса, руки на ширине плеч, тело прямое. Сгибай только локти, опуская голову под перекладину. Ниже перекладина — тяжелее.' },
-  pullups:     { name: 'Подтягивания', reps: '2–3 в запасе', rest: 120, def: 5,
-                 hint: 'Средний хват. Это поддержка спины — не до отказа. Если 0–2 раза: негативы, запрыгни наверх и опускайся 4–5 секунд.' },
-  legRaise:    { name: 'Подъём ног в висе', reps: '8–15', rest: 60,
-                 hint: 'Без раскачки. Колени к груди, подкручивая таз. Стало легко — прямые ноги.' },
-  deficitPush: { name: 'Отжимания с дефицитом', reps: '8–15', rest: 90, key: true,
-                 hint: 'Руки на двух стульях или стопках книг, грудь уходит ниже кистей. Легко — ноги на возвышение или рюкзак на спину.' },
-  lateral:     { name: 'Махи гирями в стороны', reps: '15–25', rest: 60,
-                 hint: 'Локти чуть согнуты, до уровня плеч, вниз 2–3 секунды. В последнем подходе добивай неполными повторами.' },
-  chinups:     { name: 'Подтягивания обратным хватом', reps: '6–12', rest: 120, key: true,
-                 hint: 'Ладони к себе, на ширине плеч. Подбородок над перекладиной, вниз до прямых рук. Не выходит — негативы по 4–5 секунд.' },
-  barCurl:     { name: 'Сгибания на низкой перекладине', reps: '8–15', rest: 90, key: true,
-                 hint: 'Хват снизу, тело прямое, пятки на земле. Сгибай только локти — лоб к перекладине. Ниже перекладина и горизонтальнее тело — тяжелее.' },
-  pike:        { name: 'Пайк-отжимания', reps: '6–12', rest: 90, key: true,
-                 hint: 'Таз высоко, макушка к полу между кистями. Сложнее — ноги на стул.' },
-  lateralLean: { name: 'Махи в стороны с наклоном', reps: '15–25', rest: 60,
-                 hint: 'Одной рукой держись за дверной косяк, корпус отклонён в сторону. Растяжение внизу сильнее — это и нужно.' },
-  rearDelt:    { name: 'Махи на заднюю дельту', reps: '15–25', rest: 60,
-                 hint: 'Корпус почти параллельно полу, руки разводи в стороны, не раскачивайся.' },
-  diamond:     { name: 'Алмазные отжимания', reps: '8–15', rest: 90,
-                 hint: 'Кисти ромбом под грудью, локти вдоль тела.' },
-  crunch:      { name: 'Скручивания с гирей', reps: '10–20', rest: 60,
-                 hint: 'Гиря на груди, отрывай лопатки, поясница прижата. Вниз медленно.' },
-  bulgarian:   { name: 'Болгарские выпады', reps: '8–15 / ногу', rest: 90,
-                 hint: 'Задняя нога на стуле, гири в руках, колено над стопой.' },
-  slRdl:       { name: 'Румынская тяга на одной ноге', reps: '10–15 / ногу', rest: 60,
-                 hint: 'Две гири, спина прямая, таз назад, колено опорной ноги слегка согнуто.' }
+  // ----- ПЛОЩАДКА -----
+  chinups: { name: 'Подтягивания обратным хватом', reps: 'запас 1', rest: 120, def: 7,
+    hint: `Работают: широчайшие, бицепс, середина спины.
+Исходное: хват снизу (ладони к себе) на ширине плеч. Вис на прямых руках, лопатки чуть опущены вниз, ноги вместе, пресс и ягодицы напряжены — тело не раскачивается.
+Вверх: тяни локти вниз к рёбрам и грудь к перекладине, пока подбородок не окажется выше неё. Выдох на подъёме.
+Вниз: 2–3 с до полностью прямых рук. Полная амплитуда внизу обязательна — именно там растягиваются бицепс и широчайшие.
+Запас 1: заканчиваешь подход, когда ещё один чистый повтор сделаешь, а второй — уже нет.
+Ошибки: мах ногами, вытягивание шеи к перекладине, «полуповторы» без выпрямления рук.
+Усложнение: 4 × 10 → вниз за 3 с → рюкзак с одной гирей.` },
+
+  chinupsLight: { name: 'Подтягивания обратным хватом · лёгкие', reps: 'половина максимума', rest: 60, def: 4, light: true,
+    hint: `Это тренировка навыка, а не мышц.
+Сколько: половина от твоего максимума. Максимум 8 — делаешь по 4.
+Как: медленно, идеально чисто, полная амплитуда, без отказа и без усталости.
+Зачем: техника закрепляется, а спина и бицепс восстанавливаются к следующему дню A.` },
+
+  legRaise: { name: 'Подъём ног в висе', reps: '10–15', rest: 60, def: 10,
+    hint: `Работают: прямая мышца живота (особенно низ), сгибатели бедра.
+Исходное: вис хватом сверху на ширине плеч, лопатки опущены, корпус неподвижен.
+Вверх: подкрути таз и подтяни колени к груди. Работа идёт за счёт скругления поясницы, а не просто подъёма бёдер. Вверху пауза 1 с.
+Вниз: медленно, 2–3 с. Если тело качается — дождись остановки перед следующим повтором.
+Ошибки: мах ногами, рывок, ноги падают вниз.
+Усложнение: колени → полусогнутые ноги → прямые ноги до параллели с полом.` },
+
+  dips: { name: 'Брусья', reps: 'запас 1', rest: 120, def: 8,
+    hint: `Работают: нижняя часть груди, трицепс, передняя дельта.
+Исходное: упор на прямых руках, плечи опущены вниз от ушей, ноги согнуты и скрещены.
+Вниз: наклони корпус вперёд на 20–30° — так больше работает грудь. Локти уходят назад и чуть в стороны (~45°). Опускайся до 90° в локтях или чуть ниже, пока нет боли спереди в плече. 2–3 с.
+Вверх: выжми себя до прямых рук, плечи не поднимаются к ушам.
+Ошибки: слишком глубоко через боль, плечи к ушам, раскачка, корпус строго вертикально (тогда это почти только трицепс).
+Усложнение: 4 × 12 → вниз за 3 с → рюкзак с одной гирей → с двумя.` },
+
+  // ----- ДОМА ВМЕСТО ПЛОЩАДКИ -----
+  doorRow: { name: 'Тяга полотенца в двери', reps: 'запас 1', rest: 90, def: 10,
+    hint: `Замена подтягиваний: те же широчайшие, середина спины и бицепс.
+Установка: завяжи толстый узел на полотенце или простыне. Просунь его в щель между дверью и косяком СО СТОРОНЫ ПЕТЕЛЬ, на уровне пояса, узлом на другую сторону, и плотно закрой дверь.
+Безопасность: дверь должна открываться ОТ тебя — тогда тяга прижимает её к косяку. Если дверь открывается к тебе — не делай, она откроется.
+Исходное: концы полотенца в руках, стопы близко к двери, отклонись назад на прямых руках, тело — прямая линия.
+Движение: сведи лопатки и тяни грудь к двери, локти идут назад вдоль корпуса. Пауза 1 с.
+Вниз: 2–3 с до прямых рук.
+Тяжелее: стопы ближе к двери (тело горизонтальнее), пауза 2 с, потом — одной рукой.` },
+
+  doorRowLight: { name: 'Тяга полотенца в двери · лёгкая', reps: 'половина максимума', rest: 60, def: 6, light: true,
+    hint: `Замена лёгких подтягиваний.
+Установка как у основной тяги: узел со стороны петель, дверь открывается от тебя.
+Как: стой вертикальнее, делай половину от максимума, чисто и без отказа.` },
+
+  backpackRow: { name: 'Тяга рюкзака одной рукой', reps: '10–15 / руку', rest: 60, def: 12,
+    hint: `Работают: широчайшие, середина спины, бицепс.
+Рюкзак: обе гири + бутылки с водой, 12–15 кг. Затяни лямки, чтобы груз не болтался.
+Исходное: колено и ладонь свободной стороны на стуле или кровати, спина прямая и почти параллельна полу. Рюкзак в вытянутой руке под плечом.
+Вверх: тяни рюкзак к поясу, локоть скользит назад вдоль тела, лопатка сводится к позвоночнику. Пауза 1 с.
+Вниз: 2 с до полного растяжения.
+Ошибки: разворот корпуса, рывок, тяга к груди вместо пояса.` },
+
+  chairDips: { name: 'Брусья между стульями', reps: 'запас 1', rest: 120, def: 8,
+    hint: `Замена брусьев.
+Установка: два тяжёлых устойчивых стула спинками внутрь или угол кухонной столешницы, ширина чуть больше плеч.
+Проверка: перед подходом с силой качни каждый стул рукой. Двигается — не делай.
+Техника как на брусьях: корпус вперёд на 20–30°, вниз до 90° в локтях за 2–3 с, ноги согнуты и не касаются пола.
+Нет надёжных стульев: отжимания с ногами на стуле, руки на гирях для глубины, 4 × запас 1. Запиши это в поле «Вариант».` },
+
+  lyingLegRaise: { name: 'Подъём ног лёжа', reps: '12–20', rest: 60, def: 12,
+    hint: `Замена подъёма ног в висе.
+Исходное: лёжа на спине, руками держись за ножку дивана за головой или положи ладони под таз.
+Вверх: подними прямые или слегка согнутые ноги до вертикали, в конце оторви таз от пола на пару сантиметров.
+Вниз: 3 с, пятки не касаются пола.
+Главное: поясница всё время прижата к полу. Отрывается — сгибай ноги сильнее.` },
+
+  // ----- ДЕНЬ A · ДОМА -----
+  curl: { name: 'Сгибания с гирями', reps: '12–20', rest: 75, def: 12,
+    hint: `Работает: бицепс.
+Исходное: стоя, гири в опущенных руках, ладони вперёд, локти прижаты к бокам.
+Вверх: сгибай только в локтях, в конце чуть доверни кисть мизинцем наружу. Доводи до полного сокращения у плеча, локти не уходят вперёд.
+Вниз: 3 с до прямых рук — медленный негатив с лёгким весом важнее количества.
+Последний подход — до отказа: когда чистые повторы кончились, добей 3–5 неполных в нижней половине.
+Ошибки: раскачка корпусом, локти вперёд, быстрый сброс вниз.
+Усложнение: верх диапазона во всех подходах → 6 кг → вниз за 4 с → пауза 1–2 с вверху.` },
+
+  tricepsExt: { name: 'Разгибания на трицепс лёжа', reps: '12–20', rest: 60, def: 12,
+    hint: `Работает: трицепс, особенно длинная головка — она даёт объём руки сзади.
+Исходное: лёжа на полу, гиря в каждой руке, руки вертикально над плечами, ладони смотрят друг на друга.
+Вниз: сгибай только локти, опуская гири к вискам и чуть за голову. Плечи неподвижны и слегка наклонены назад к голове — так трицепс работает в растяжении. 2–3 с.
+Вверх: разогни руки до конца, сожми трицепс.
+Ошибки: локти разъезжаются в стороны, движение плечом вместо локтя.
+Безопасность: гири над лицом — держи крепко, не работай через силу в последнем повторе.
+Усложнение: верх диапазона → 6 кг → вниз за 4 с.` },
+
+  hammer: { name: '«Молотки»', reps: '12–20', rest: 60, def: 12,
+    hint: `Работают: плечевая и плечелучевая мышцы. Они делают руку толще сбоку и визуально «поднимают» бицепс.
+Исходное: стоя, ладони смотрят друг на друга (нейтральный хват), локти прижаты.
+Вверх: сгибай до плеча, не разворачивая кисть.
+Вниз: 2–3 с.
+Можно поочерёдно — так легче держать корпус неподвижным.` },
+
+  rearDelt: { name: 'Махи на заднюю дельту', reps: '15–25', rest: 60, def: 15,
+    hint: `Работают: задняя дельта, верх спины. Дают плечам объём сзади и выпрямляют осанку.
+Исходное: наклон вперёд почти параллельно полу, колени согнуты, спина прямая. Гири под грудью, локти чуть согнуты.
+Движение: разводи руки в стороны и немного назад, ведя локтями, до уровня корпуса. Думай «развести руки широко», а не «свести лопатки».
+Вниз: 2 с. Мизинцы чуть выше больших пальцев.
+Ошибки: раскачка корпусом, подъём плеч к ушам.` },
+
+  isoHold: { name: 'Удержание гирь в сгибании 90°', reps: 'до отказа', rest: 0, def: 40, timed: true,
+    hint: `Финишер на бицепс.
+Как: согни руки до 90° в локтях (предплечья параллельно полу), локти у корпуса. Держи, пока руки не начнут опускаться.
+Таймер: нажми ▶. Не можешь больше — жми «Готово», время запишется само.` },
+
+  // ----- ДЕНЬ B · ДОМА -----
+  deficitPush: { name: 'Отжимания с дефицитом', reps: 'запас 1', rest: 90, def: 10,
+    hint: `Работают: грудь, трицепс, передняя дельта. Главное упражнение на грудь.
+Исходное: руки на гирях (или стопках книг) чуть шире плеч, гиря стоит ровно. Тело — прямая линия от пяток до макушки, ягодицы и пресс напряжены.
+Вниз: 3 с, локти под углом ~45° к корпусу. Опускайся, пока грудь не уйдёт ниже кистей — в этом смысл дефицита: грудь растягивается сильнее.
+Вверх: мощно выжми до прямых рук.
+Ошибки: провисший таз, локти в стороны на 90°, неполная амплитуда.
+Усложнение: 4 × 15 → пауза 1 с внизу → ноги на стуле → рюкзак с одной гирей → с двумя.` },
+
+  pike: { name: 'Пайк-отжимания', reps: '8–12', rest: 90, def: 10,
+    hint: `Работают: передняя и средняя дельта, трицепс, верх груди. Это жим над головой своим весом.
+Исходное: ноги на стуле, руки на полу на ширине плеч, таз высоко — корпус как можно вертикальнее.
+Вниз: макушка опускается к полу перед кистями, кисти и голова образуют треугольник. Локти уходят вперёд-в стороны (~45°). 2–3 с.
+Вверх: выжми до прямых рук.
+Ошибки: таз опускается, и упражнение превращается в обычное отжимание.
+Усложнение: 3 × 12 → ноги выше → руки на гирях (дефицит).` },
+
+  lateralLean: { name: 'Махи в стороны с наклоном', reps: '15–25 / руку', rest: 45, def: 15,
+    hint: `Работает: средняя дельта — ширина плеч. Широкие плечи визуально уменьшают талию.
+Исходное: одной рукой держись за дверной косяк, стопы у косяка, корпус отклонён в сторону на 15–20°. Свободная рука с гирей перед бедром.
+Вверх: поднимай руку в сторону до уровня плеча, локоть чуть согнут и выше кисти.
+Вниз: 2–3 с. Наклон даёт нагрузку в самом низу амплитуды — дельта работает дольше.
+Последний подход: добей неполными повторами до жжения.
+Ошибки: подъём выше плеча, помощь корпусом, плечо к уху.
+Усложнение: верх диапазона → 6 кг → вниз за 4 с.` },
+
+  diamond: { name: 'Алмазные отжимания', reps: 'запас 1', rest: 60, def: 9,
+    hint: `Работают: трицепс, внутренняя часть груди.
+Исходное: кисти под грудью, большие и указательные пальцы образуют ромб. Тело прямое.
+Вниз: 2 с, локти идут назад вдоль корпуса, а не в стороны. Грудь почти касается кистей.
+Вверх: до прямых рук, акцент на разгибании локтя.
+Болят запястья: поставь кисти чуть шире — это узкие отжимания.
+Усложнение: 3 × 15 → вниз за 3 с → ноги на стуле → рюкзак.` },
+
+  // ----- ПРЕСС · В ТЕЧЕНИЕ ДНЯ -----
+  plank: { name: 'Планка', reps: '45–90 с', rest: 45, def: 45, timed: true,
+    hint: `Что даёт: силу и выносливость глубоких мышц живота и кора. Корпус лучше держится в отжиманиях и брусьях, живот подтянут в осанке.
+Чего не даёт: не сжигает жир с живота и почти не растит мышцы пресса. За рельеф отвечают подъёмы ног и скручивания, за плоский живот — дефицит калорий.
+Исходное: упор на предплечьях, локти под плечами, стопы вместе.
+Как держать: подкрути таз (копчик к пяткам), сожми ягодицы, втяни пупок и дыши ровно. Тело — прямая линия, поясница не прогибается, таз не задирается.
+Прогрессия: дошёл до 90 с — не удлиняй, а усложняй. RKC-планка: локти ближе к лицу, всё напряжено на максимум, 20–30 с. Или рюкзак на спине.
+Таймер: нажми ▶ у подхода — когда время выйдет, подход отметится сам.` },
+
+  crunch: { name: 'Скручивания', reps: '15–20', rest: 60, def: 15,
+    hint: `Работает: прямая мышца живота, особенно верх.
+Исходное: лёжа на спине, колени согнуты, стопы на полу. Руки скрещены на груди, а когда 20 повторов даются легко — гиря на груди.
+Вверх: скругляй верх спины, отрывая лопатки. Рёбра тянутся к тазу, поясница остаётся на полу. Выдох вверху, пауза 1 с.
+Вниз: медленно, 2 с.
+Ошибки: тянуть голову руками, рывок, подъём всего корпуса до сидения.` },
+
+  reverseCrunch: { name: 'Обратные скручивания', reps: '12–15', rest: 60, def: 12,
+    hint: `Работает: низ прямой мышцы живота.
+Исходное: лёжа на спине, руки вдоль тела, колени согнуты под 90°, бёдра вертикально.
+Движение: подкручивай таз, отрывая его от пола и подтягивая колени к груди. Пауза 1 с.
+Вниз: медленно, ноги не падают.
+Ошибки: мах ногами, движение только в бёдрах без отрыва таза.` },
+
+  // ----- НОГИ · ПО ЖЕЛАНИЮ -----
+  bulgarian: { name: 'Болгарские выпады', reps: '8–15 / ногу', rest: 90, def: 10,
+    hint: `Задняя нога носком на стуле, гири в руках. Опускайся вертикально вниз, пока колено задней ноги почти не коснётся пола. Колено передней ноги над стопой, корпус слегка наклонён вперёд. Вверх через пятку передней ноги.` },
+  slRdl: { name: 'Румынская тяга на одной ноге', reps: '10–15 / ногу', rest: 60, def: 12,
+    hint: `Две гири в руках, опорное колено слегка согнуто. Отводи таз назад и наклоняйся с прямой спиной, свободная нога уходит назад на одной линии с корпусом. Опускайся до растяжения задней поверхности бедра, вверх — толкая таз вперёд.` }
 };
 
+// Блоки дня. Элемент: [упражнение, подходы, замены дома]
 const DAY_A = {
-  code: 'A', name: 'Тренировка A', focus: 'грудь, трицепс, плечи, пресс',
+  code: 'A', name: 'День A', focus: 'спина и руки',
   blocks: [
-    { id: 'am', title: 'Утро · площадка', time: '~20 мин', items: [['dips', 3], ['barExt', 3], ['pullups', 2], ['legRaise', 3]] },
-    { id: 'pm', title: 'Днём · дома', time: '~20 мин', items: [['deficitPush', 3], ['lateral', 3]] }
+    { id: 'am', title: 'Утро · площадка', homeTitle: 'Утро · дома вместо площадки', time: '~20 мин', homeable: true,
+      items: [['chinups', 4, [['doorRow', 4], ['backpackRow', 2]]], ['legRaise', 3, [['lyingLegRaise', 3]]]] },
+    { id: 'pm', title: 'Днём · дома', time: '~25 мин',
+      items: [['curl', 4], ['tricepsExt', 3], ['hammer', 3], ['rearDelt', 3], ['isoHold', 1]] }
   ]
 };
 const DAY_B = {
-  code: 'B', name: 'Тренировка B', focus: 'руки, плечи, пресс',
+  code: 'B', name: 'День B', focus: 'грудь, плечи, трицепс',
   blocks: [
-    { id: 'am', title: 'Утро · площадка', time: '~20 мин', items: [['chinups', 3], ['barCurl', 3], ['legRaise', 2]] },
-    { id: 'pm', title: 'Днём · дома', time: '~25 мин', items: [['pike', 3], ['lateralLean', 3], ['rearDelt', 3], ['diamond', 2], ['crunch', 2]] }
+    { id: 'am', title: 'Утро · площадка', homeTitle: 'Утро · дома вместо площадки', time: '~20 мин', homeable: true,
+      items: [['dips', 4, [['chairDips', 4]]], ['chinupsLight', 2, [['doorRowLight', 2]]]] },
+    { id: 'pm', title: 'Днём · дома', time: '~25 мин',
+      items: [['deficitPush', 4], ['pike', 3], ['lateralLean', 4], ['diamond', 3]] }
   ]
+};
+const CORE = {
+  A:   { id: 'core', title: 'Пресс · в течение дня', time: '~4 мин', items: [['plank', 3]] },
+  B:   { id: 'core', title: 'Пресс · в течение дня', time: '~10 мин', items: [['plank', 3], ['crunch', 3], ['reverseCrunch', 3]] },
+  SUN: { id: 'core', title: 'Пресс · в течение дня', time: '~4 мин', items: [['plank', 3]] }
 };
 const LEGS = { id: 'legs', title: 'Ноги · по желанию', time: '~10 мин', optional: true, items: [['bulgarian', 3], ['slRdl', 3]] };
 
-const STRENGTH_KEYS = ['dips', 'deficitPush', 'barExt', 'chinups', 'barCurl', 'pike'];
+const STRENGTH_KEYS = ['chinups', 'dips', 'deficitPush', 'pike', 'curl', 'tricepsExt', 'doorRow'];
 
 let state = {
   config: { ...SPRINT_DEFAULTS },
@@ -1048,6 +1214,11 @@ function formatLongDate(ds) {
   const d = parseDate(ds);
   return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
 }
+// Техника: экранируем и выделяем подписи вида «Исходное:» в начале строки
+function formatHint(h) {
+  return escapeHtml(h || '').replace(/^([А-ЯЁA-Z«][^:\n]{1,28}):/gm, '<b>$1:</b>');
+}
+
 function escapeHtml(s) {
   if (s == null) return '';
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1126,8 +1297,6 @@ function saveState() {
 function migrate() {
   if (state.config.programId === PROGRAM_ID) return;
   Object.assign(state.config, SPRINT_DEFAULTS, { programId: PROGRAM_ID });
-  const sm = state.habits.smoking || (state.habits.smoking = []);
-  if (!sm.some(e => e.date === '2026-10-31')) sm.push({ date: '2026-10-31', count: 1 });
   saveState();
 }
 
@@ -1178,16 +1347,30 @@ function mkItem(blockId, exId, n) {
   return { key: blockId + ':' + exId, exId, n, ex: EX[exId] };
 }
 
+// Где делается блок: 'out' — площадка, 'home' — домашние замены. Хранится в логе дня.
+function getPlace(ds, blockId) {
+  const l = state.logs[ds];
+  return (l && l.place && l.place[blockId]) || 'out';
+}
+
+function buildBlock(ds, b) {
+  const place = b.homeable ? getPlace(ds, b.id) : 'out';
+  const items = [];
+  for (const [id, n, alt] of b.items) {
+    if (place === 'home' && alt) alt.forEach(([aid, an]) => items.push(mkItem(b.id, aid, an)));
+    else items.push(mkItem(b.id, id, n));
+  }
+  return { ...b, place, title: place === 'home' && b.homeTitle ? b.homeTitle : b.title, items };
+}
+
 function getPlan(ds) {
   if (!isSprintDate(ds)) return null;
   const dow = parseDate(ds).getDay();
-  if (dow === 0) return { rest: true, name: 'Отдых', focus: 'восстановление', blocks: [] };
+  if (dow === 0) return { rest: true, name: 'Отдых', focus: 'восстановление', blocks: [buildBlock(ds, CORE.SUN)] };
   const base = [1, 3, 5].includes(dow) ? DAY_A : DAY_B;
-  const week1 = ds < HARD_FROM;
-  const blocks = base.blocks.map(b => ({ ...b, items: b.items.map(([id, n]) => mkItem(b.id, id, n)) }));
-  if (dow === 1 || dow === 4) {
-    blocks.push({ ...LEGS, items: LEGS.items.map(([id, n]) => mkItem('legs', id, week1 ? 2 : n)) });
-  }
+  const blocks = base.blocks.map(b => buildBlock(ds, b));
+  blocks.push(buildBlock(ds, CORE[base.code]));
+  if (dow === 1 || dow === 4) blocks.push(buildBlock(ds, LEGS));
   return { ...base, blocks };
 }
 
@@ -1342,9 +1525,42 @@ function beep() {
 
 function startRest(sec) {
   ensureAudio();
-  rest = { end: Date.now() + sec * 1000, total: sec, finished: false };
+  if (!sec) { rest = null; return; }
+  rest = { kind: 'rest', end: Date.now() + sec * 1000, total: sec, finished: false };
   if (!restInt) restInt = setInterval(tickRest, 250);
 }
+
+// Таймер удержания (планка, изометрия): по окончании сам отмечает подход
+window.startHold = function (i) {
+  const { date, item } = woContext();
+  const sets = getSets(date, item);
+  const sec = Math.max(5, sets[i].r || item.ex.def || 30);
+  ensureAudio();
+  rest = { kind: 'hold', end: Date.now() + sec * 1000, total: sec, finished: false,
+           date, key: item.key, setIdx: i, restSec: item.ex.rest };
+  if (!restInt) restInt = setInterval(tickRest, 250);
+  render();
+};
+
+function completeHold(seconds) {
+  const r = rest;
+  if (!r || r.kind !== 'hold') return;
+  const arr = state.logs[r.date] && state.logs[r.date].sets[r.key];
+  if (arr && arr[r.setIdx]) {
+    if (seconds != null) arr[r.setIdx].r = seconds;
+    arr[r.setIdx].d = true;
+  }
+  saveState();
+  rest = null;
+  if (arr && arr.some(s => !s.d)) startRest(r.restSec);
+  if (state.ui.wo) render();
+}
+
+window.finishHold = function () {
+  if (!rest || rest.kind !== 'hold') return;
+  const held = Math.max(1, Math.round(rest.total - (rest.end - Date.now()) / 1000));
+  completeHold(Math.min(held, rest.total));
+};
 
 function restLeft() {
   return rest ? Math.max(0, Math.ceil((rest.end - Date.now()) / 1000)) : 0;
@@ -1357,6 +1573,11 @@ function tickRest() {
   const bar = document.getElementById('rest-bar');
   if (t && !rest.finished) t.textContent = fmtSec(left);
   if (bar) bar.style.width = (left / rest.total * 100) + '%';
+  if (left === 0 && !rest.finished && rest.kind === 'hold') {
+    beep();
+    completeHold(null);
+    return;
+  }
   if (left === 0 && !rest.finished) {
     rest.finished = true;
     beep();
@@ -1496,9 +1717,8 @@ function renderStats(sel) {
   const wv = wa.count >= 3 ? wa.avg : (last != null ? last : c.startWeight);
   const wLabel = wa.count >= 3 ? 'ср. 7 дней' : (last != null ? 'последний' : 'старт');
   const wd = wv - c.startWeight;
-  const waist = waistEntries(sel);
-  const wLast = waist.length ? waist[waist.length - 1] : null;
-  const wDelta = waist.length > 1 ? wLast.v - waist[0].v : null;
+  const plan = isSprintDate(sel) ? getPlan(sel) : null;
+  const dp = plan ? dayProgress(sel) : null;
   return `
     <div class="stats" id="stats">
       <div class="stat">
@@ -1512,18 +1732,25 @@ function renderStats(sel) {
         <div class="stat-delta ${wd < -0.05 ? 'pos' : wd > 0.05 ? 'neg' : ''}">${Math.abs(wd) < 0.05 ? wLabel : (wd > 0 ? '+' : '−') + fmtNum(Math.abs(wd)) + ' · ' + wLabel}</div>
       </div>
       <div class="stat">
-        <div class="stat-label">Талия</div>
-        <div class="stat-value">${wLast ? fmtNum(wLast.v) : '—'}<span class="stat-unit">${wLast ? 'см' : ''}</span></div>
-        <div class="stat-delta ${wDelta != null && wDelta < 0 ? 'pos' : ''}">${wDelta != null ? (wDelta > 0 ? '+' : '−') + fmtNum(Math.abs(wDelta)) + ' см' : (wLast ? 'первый замер' : 'по субботам')}</div>
+        <div class="stat-label">Подходы</div>
+        <div class="stat-value">${dp && !dp.rest ? dp.done : '—'}<span class="stat-unit">${dp && !dp.rest ? '/' + dp.total : ''}</span></div>
+        <div class="stat-delta ${dp && !dp.rest && dp.done >= dp.total && dp.total ? 'pos' : ''}">${!dp ? 'до старта' : dp.rest ? 'отдых' : (dp.done >= dp.total ? 'день закрыт' : 'сегодня')}</div>
       </div>
     </div>`;
 }
 
-function phaseTip(ds) {
-  if (ds < HARD_FROM) {
-    return `<div class="tip" style="margin:12px 0 0"><span class="tip-label">Неделя 1 · втягиваемся</span>Во всех подходах оставляй 2–3 повтора в запасе. С 7.11 последний подход каждого упражнения — до отказа.</div>`;
-  }
-  return `<div class="tip" style="margin:12px 0 0"><span class="tip-label">Режим</span>Последний подход каждого упражнения — до отказа или за 1 повтор до него. Подтягивания в день A — всегда 2–3 в запасе.</div>`;
+function phaseTip(ds, plan) {
+  const extra = plan.code === 'B' ? ' Подтягивания в день B — лёгкие, для навыка.' : '';
+  return `<div class="tip" style="margin:12px 0 0"><span class="tip-label">Режим</span>«Запас 1» — заканчиваешь подход, когда остался ровно один чистый повтор. Упражнения с гирями — последний подход до отказа.${extra}</div>`;
+}
+
+function placeSeg(ds, b) {
+  if (!b.homeable) return '';
+  return `
+    <div class="seg place-seg">
+      <button class="seg-btn ${b.place !== 'home' ? 'active' : ''}" onclick="setPlace('${ds}','${b.id}','out')">Площадка</button>
+      <button class="seg-btn ${b.place === 'home' ? 'active' : ''}" onclick="setPlace('${ds}','${b.id}','home')">Дома</button>
+    </div>`;
 }
 
 function renderBlockCard(ds, plan, b, first) {
@@ -1546,6 +1773,8 @@ function renderBlockCard(ds, plan, b, first) {
   let sub = '';
   if (first) sub = `${plan.name} · ${plan.focus}`;
   else if (b.optional) sub = 'Можно пропустить — не главное для верха тела';
+  else if (b.id === 'core') sub = 'В любой момент дня, можно частями';
+  if (b.homeable && b.place === 'home') sub = (sub ? sub + ' · ' : '') + 'замены без турника и брусьев';
   return `
     <div class="card">
       <div class="card-head" style="margin-bottom:2px">
@@ -1553,8 +1782,9 @@ function renderBlockCard(ds, plan, b, first) {
         <div class="card-meta">${escapeHtml(b.time)}</div>
       </div>
       ${sub ? `<div class="card-sub" style="margin-bottom:6px">${escapeHtml(sub)}</div>` : '<div style="height:6px"></div>'}
+      ${placeSeg(ds, b)}
       ${rows}
-      ${first ? phaseTip(ds) : ''}
+      ${first ? phaseTip(ds, plan) : ''}
       <button class="${btnCls}" style="margin-top:12px" onclick="startWorkout('${ds}','${b.id}',null)">${label}</button>
     </div>`;
 }
@@ -1575,8 +1805,10 @@ function renderToday(sel) {
       planHtml = `
         <div class="card">
           <div class="card-head"><div class="card-title">Воскресенье · отдых</div><div class="card-meta">без силовых</div></div>
-          <div class="tip" style="margin-bottom:0"><span class="tip-label">План</span>Бассейн 1 км спокойно, шаги как обычно. Мышцы растут именно сейчас. Итог недели — во вкладке «Прогресс».</div>
-        </div>`;
+          <div class="tip"><span class="tip-label">План</span>Бассейн 1,5–2 км спокойно и длинная прогулка. Мышцы растут именно сейчас. Итог недели — во вкладке «Прогресс».</div>
+          <div class="tip" style="margin-bottom:0"><span class="tip-label">Фото недели</span>Утром натощак: спереди, сбоку, сзади. То же место, тот же свет, руки опущены, телефон на уровне груди.</div>
+        </div>
+        ${plan.blocks.map(b => renderBlockCard(sel, plan, b, false)).join('')}`;
     } else {
       planHtml = plan.blocks.map((b, i) => renderBlockCard(sel, plan, b, i === 0)).join('');
     }
@@ -1596,7 +1828,7 @@ function renderActivityCard(sel) {
   const steps = log.steps || 0;
   const swim = log.swim || 0;
   const plan = isSprintDate(sel) ? getPlan(sel) : null;
-  const swimT = plan && plan.rest ? 1000 : c.targetSwim;
+  const swimT = c.targetSwim;
   const m = getDayMacros(sel);
   const pLeft = Math.max(0, Math.round(c.targetProtein - m.p));
   const kLeft = Math.round(c.targetKcal - m.kcal);
@@ -1647,25 +1879,18 @@ function renderActivityCard(sel) {
 
 function renderMeasureCard(sel) {
   const log = getLog(sel);
-  const isSat = parseDate(sel).getDay() === 6;
   return `
     <div class="card">
       <div class="card-head">
-        <div class="card-title">Замеры</div>
+        <div class="card-title">Вес</div>
         <div class="card-meta">${formatShortDate(sel)}</div>
       </div>
-      <div class="field-grid-2">
-        <div class="field">
-          <label class="field-label">Вес утром, кг</label>
-          <input type="number" step="0.1" inputmode="decimal" class="input" placeholder="—"
-            value="${log.weight ?? ''}" onchange="updateMeasure('${sel}','weight',this.value)">
-        </div>
-        <div class="field">
-          <label class="field-label">Талия по пупку, см${isSat ? ' · сегодня' : ''}</label>
-          <input type="number" step="0.5" inputmode="decimal" class="input" placeholder="${isSat ? 'замерь натощак' : 'по субботам'}"
-            value="${log.waist ?? ''}" onchange="updateMeasure('${sel}','waist',this.value)">
-        </div>
+      <div class="field">
+        <label class="field-label">Утром после туалета, до еды, кг</label>
+        <input type="number" step="0.1" inputmode="decimal" class="input" placeholder="—"
+          value="${log.weight ?? ''}" onchange="updateMeasure('${sel}','weight',this.value)">
       </div>
+      <div class="card-sub" style="margin:-2px 0 12px">Смотри на среднее за 7 дней: один замер прыгает на ±1 кг от соли и воды.</div>
       <div class="field">
         <label class="field-label">Заметки</label>
         <textarea class="notes" placeholder="Самочувствие, сон, что пошло, что нет..."
@@ -1691,6 +1916,7 @@ function renderWorkoutMode() {
   const log = getLog(date);
   const variant = log.variants[item.exId] != null ? log.variants[item.exId] : (prev ? prev.variant : '');
   const firstOpen = sets.findIndex(s => !s.d);
+  const timed = !!item.ex.timed;
   const segs = block.items.map((it, i) => {
     const d = peekSetsDone(date, it);
     const cls = d >= it.n ? 'done' : (i === idx ? 'cur' : '');
@@ -1700,10 +1926,11 @@ function renderWorkoutMode() {
     const cls = s.d ? 'done' : (i === firstOpen ? 'active' : '');
     return `
       <div class="set-row ${cls}">
-        <span class="set-label">Подход ${i + 1}</span>
-        <button class="step-btn" onclick="adjReps(${i},-1)" aria-label="Минус повтор">−</button>
-        <span class="set-reps">${s.r}</span>
-        <button class="step-btn" onclick="adjReps(${i},1)" aria-label="Плюс повтор">+</button>
+        <span class="set-label">${timed ? '№ ' + (i + 1) : 'Подход ' + (i + 1)}</span>
+        <button class="step-btn" onclick="adjReps(${i},-1)" aria-label="Меньше">−</button>
+        <span class="set-reps">${s.r}${timed ? '<span class="set-unit">с</span>' : ''}</span>
+        <button class="step-btn" onclick="adjReps(${i},1)" aria-label="Больше">+</button>
+        ${timed && !s.d ? `<button class="step-btn play-btn" onclick="startHold(${i})" aria-label="Запустить таймер">▶&#xFE0E;</button>` : ''}
         <button class="check" onclick="toggleSet(${i})" aria-label="${s.d ? 'Отменить подход' : 'Подход сделан'}">✓</button>
       </div>`;
   }).join('');
@@ -1716,10 +1943,12 @@ function renderWorkoutMode() {
       <div class="card rest-card ${rest.finished ? 'finished' : ''}" id="rest-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px">
           <div>
-            <div class="block-title" style="padding:0; margin-bottom:2px">Отдых</div>
+            <div class="block-title" style="padding:0; margin-bottom:2px">${rest.kind === 'hold' ? 'Держи' : 'Отдых'}</div>
             <div class="rest-time" id="rest-time">${rest.finished ? 'Пора' : fmtSec(left)}</div>
           </div>
-          <button class="btn btn-secondary" onclick="skipRest()">Пропустить</button>
+          ${rest.kind === 'hold'
+            ? `<button class="btn" onclick="finishHold()">Готово</button>`
+            : `<button class="btn btn-secondary" onclick="skipRest()">Пропустить</button>`}
         </div>
         <div class="act-bar" style="margin:10px 0 0; height:6px"><div class="act-bar-fill" id="rest-bar" style="width:${left / rest.total * 100}%; background:var(--blue); transition:none"></div></div>
       </div>`;
@@ -1738,7 +1967,7 @@ function renderWorkoutMode() {
         <input type="text" class="input" placeholder="Вариант: угол, рюкзак, высота…" value="${escapeHtml(variant)}" onchange="saveVariant(this.value)">
         <button class="btn btn-secondary" onclick="toggleHint()">Техника ${state.ui.woHint ? '↑' : '↓'}</button>
       </div>
-      ${state.ui.woHint ? `<div class="wo-hint">${escapeHtml(item.ex.hint)}</div>` : ''}
+      ${state.ui.woHint ? `<div class="wo-hint">${formatHint(item.ex.hint)}</div>` : ''}
     </div>
 
     <div class="card" style="padding:8px 18px 10px">
@@ -1751,7 +1980,11 @@ function renderWorkoutMode() {
 
     ${restHtml}
 
-    <div class="tip" style="margin-bottom:10px">${date < HARD_FROM ? 'Неделя 1: оставляй 2–3 повтора в запасе.' : (item.exId === 'pullups' ? 'Подтягивания здесь — 2–3 повтора в запасе, не в отказ.' : 'Последний подход — до отказа или за 1 повтор до него.')}</div>
+    <div class="tip" style="margin-bottom:10px">${item.ex.timed
+      ? 'Нажми ▶ — таймер отсчитает время и сам отметит подход. Не держишь дальше — «Готово», запишется реальное время.'
+      : item.ex.light
+        ? 'Лёгкие подходы: половина максимума, чисто и без отказа.'
+        : 'Запас 1 — заканчиваешь, когда остался ровно один чистый повтор. С гирями последний подход — до отказа.'}</div>
 
     <div class="wo-next">
       <span>${next ? 'Далее: ' + escapeHtml(next.ex.name) : 'Это последнее упражнение блока'}</span>
@@ -1768,7 +2001,7 @@ function renderWorkoutMode() {
 
 window.startWorkout = function (date, blockId, idx) {
   const plan = getPlan(date);
-  if (!plan || plan.rest) return;
+  if (!plan) return;
   const b = plan.blocks.find(x => x.id === blockId);
   if (!b) return;
   if (idx == null) {
@@ -1795,9 +2028,18 @@ window.exitWorkout = function () {
 window.adjReps = function (i, d) {
   const { date, item } = woContext();
   const sets = getSets(date, item);
-  sets[i].r = Math.max(0, (sets[i].r || 0) + d);
+  const step = item.ex.timed ? 5 : 1;
+  sets[i].r = Math.max(0, (sets[i].r || 0) + d * step);
   saveState();
   render();
+};
+
+window.setPlace = function (ds, blockId, place) {
+  const log = getLog(ds);
+  log.place = { ...(log.place || {}), [blockId]: place };
+  saveState();
+  render();
+  toast(place === 'home' ? 'Утро дома: замены без турника и брусьев' : 'Утро на площадке');
 };
 
 window.toggleSet = function (i) {
@@ -2133,13 +2375,6 @@ function renderProgress() {
   const cur = wa.count >= 3 ? wa.avg : last;
   const delta = cur != null ? cur - c.startWeight : null;
 
-  // Талия
-  const waist = waistEntries().filter(e => e.date >= c.startDate);
-  const waistHtml = waist.length ? waist.map((e, i) => {
-    const d = i ? e.v - waist[0].v : null;
-    return `<div class="habit-entry"><span class="habit-entry-date">${formatShortDate(e.date)}</span><span class="habit-entry-detail"></span><span class="habit-entry-amount">${fmtNum(e.v)} см${d != null ? ` <span style="color:${d < 0 ? 'var(--blue)' : 'var(--text-3)'}; font-weight:500">${d > 0 ? '+' : '−'}${fmtNum(Math.abs(d))}</span>` : ''}</span></div>`;
-  }).join('') : `<div class="empty" style="padding:12px">Первый замер — в ближайшую субботу утром натощак, по пупку.</div>`;
-
   // Сила
   const strRows = STRENGTH_KEYS.map(id => {
     const f = firstSession(id);
@@ -2236,14 +2471,6 @@ function renderProgress() {
       </div>
       ${weightChart()}
       <div class="card-sub" style="margin-top:6px">Коридор −0,4…−0,6 кг в неделю. Ниже коридора — растёт риск потерять мышцы.</div>
-    </div>
-
-    <div class="card">
-      <div class="card-head" style="margin-bottom:6px">
-        <div class="card-title">Талия</div>
-        <div class="card-meta">по субботам</div>
-      </div>
-      ${waistHtml}
     </div>
 
     <div class="card">
@@ -2395,7 +2622,7 @@ function renderAlcohol() {
       </div>
       <div class="habit-stats">
         <div class="habit-stat">
-          <div class="habit-stat-num">${thisWeek}<span style="font-size:13px; color:var(--text-3); font-weight:500"> / 1</span></div>
+          <div class="habit-stat-num">${thisWeek}<span style="font-size:13px; color:var(--text-3); font-weight:500"> / 0</span></div>
           <div class="habit-stat-label">за последние 7 дней</div>
         </div>
         <div class="habit-stat">
