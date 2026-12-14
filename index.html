@@ -752,15 +752,15 @@ const STORAGE_KEY = 'transformation_v4';   // не менять: в этом к�
 
 // Версия приложения. При каждом обновлении кода — увеличивается.
 // По ней приложение понимает, что на GitHub лежит более свежая сборка.
-const APP_VERSION = '2026.12.09-2';
+const APP_VERSION = '2026.12.14-1';
 
-// ===== СПРИНТ 9.12 – 31.12: живот + верх тела =====
-const PROGRAM_ID = 'sprint-2026-12';
-const SPRINT_START = '2026-12-09';
+// ===== СПРИНТ 14.12 – 10.01: живот + верх тела =====
+const PROGRAM_ID = 'sprint-2026-12-14';
+const SPRINT_START = '2026-12-14';
 
 const SPRINT_DEFAULTS = {
   startDate: SPRINT_START,
-  targetDays: 23,
+  targetDays: 28,
   startWeight: 71.5,
   height: 178,
   age: 30,
@@ -1287,6 +1287,10 @@ function saveState() {
 function migrate() {
   if (state.config.programId === PROGRAM_ID) return;
   Object.assign(state.config, SPRINT_DEFAULTS, { programId: PROGRAM_ID });
+  // Стартовый вес — последний записанный за неделю до старта, если он есть
+  const recent = Object.keys(state.logs)
+    .filter(d => d >= addDays(SPRINT_START, -7) && d <= todayStr() && state.logs[d].weight != null).sort();
+  if (recent.length) state.config.startWeight = state.logs[recent[recent.length - 1]].weight;
   saveState();
 }
 
@@ -2450,7 +2454,7 @@ function renderProgress() {
       <div class="stat">
         <div class="stat-label">Изменение</div>
         <div class="stat-value" style="color:${delta != null && delta < -0.05 ? 'var(--blue)' : 'var(--text)'}">${delta != null && Math.abs(delta) >= 0.05 ? (delta > 0 ? '+' : '−') + fmtNum(Math.abs(delta)) : '—'}</div>
-        <div class="stat-delta">цель −1,5…2 кг</div>
+        <div class="stat-delta">цель −${fmtNum(0.4 * (c.targetDays - 1) / 7)}…${fmtNum(0.6 * (c.targetDays - 1) / 7)} кг</div>
       </div>
     </div>
 
